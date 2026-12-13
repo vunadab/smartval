@@ -62,3 +62,6 @@ html.dark .chk-ok { color: #34d399; } html.dark .chk-warn { color: #fbbf24; } ht
   #print-area table, #print-area tr, #print-area img { page-break-inside: avoid; break-inside: avoid; }
   #print-area th { background: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* v5.2.3: nền OSM chuẩn, chế độ tối dùng bộ lọc màu */
+.leaflet-tile-pane .osm-dark{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9)}
