@@ -189,9 +189,10 @@ async function handleScanSoDo(ev) {
   const file = ev.target.files && ev.target.files[0]; if (!file) return;
   const lbl = $('ocr-btn-label'); lbl.textContent = 'Đang đọc...';
   try {
-    const dataUrl = await resizeToDataUrl(file, 1600, 0.85);
-    const raw = await callGemini([{ text: 'Đọc ảnh Giấy chứng nhận quyền sử dụng đất Việt Nam. CHỈ trả JSON: {"soTo":string|null,"soThua":string|null,"dienTichDat":number|null,"dienTichNongNghiep":number|null,"phuongXa":string|null,"duong":string|null,"dienTichSan":number|null}. Trường nào không thấy rõ thì để null, KHÔNG đoán. KHÔNG trích CCCD, họ tên, ngày sinh.' }, { inlineData: { mimeType: 'image/jpeg', data: dataUrl.split(',')[1] } }]);
-    const d = extractJsonBlock(raw), filled = [];
+    // v5.3: đọc chữ NGAY TRÊN MÁY (Tesseract.js) — ảnh sổ đỏ không gửi đi đâu, không cần API key
+    let first = true;
+    const res = await SVOCR.ocrSoDoFile(file, m => { if (first && /load|initial/i.test(m.status)) { lbl.textContent = 'Nạp bộ đọc chữ (lần đầu ~10 giây)...'; first = false; } else if (m.status === 'recognizing text') lbl.textContent = 'Đang đọc ' + Math.round((m.progress || 0) * 100) + '%'; });
+    const d = res.fields, filled = [];
     const setF = (id, v, label) => { if (v != null && v !== '') { $(id).value = v; $(id).classList.add('field-ai'); filled.push(label + ': ' + v); } };
     setF('sub-to', d.soTo, 'Tờ'); setF('sub-thua', d.soThua, 'Thửa');
     if (SV.num(d.dienTichDat) > 0) setF('sub-area', SV.num(d.dienTichDat), 'DT đất');
@@ -200,8 +201,8 @@ async function handleScanSoDo(ev) {
     if (d.duong) setF('sub-street', SV.cleanStr(d.duong, 120), 'Đường');
     if (SV.num(d.dienTichSan) > 0) setF('sub-build-area', SV.num(d.dienTichSan), 'DT sàn');
     const b = $('ocr-check-banner'); b.classList.remove('hidden');
-    b.innerHTML = `<b>AI đọc từ ảnh — chuyên viên PHẢI đối chiếu với bản gốc:</b> ${filled.length ? esc(filled.join(' · ')) : 'không đọc được trường nào'} <span class="block mt-1">Các ô viền vàng là dữ liệu do AI điền.</span>`;
-    onLocationChanged(); showToast(filled.length ? 'Đã đọc sổ đỏ — hãy đối chiếu bản gốc' : 'AI không đọc được thông tin');
+    b.innerHTML = `<b>Đọc chữ trên máy (ảnh không gửi đi đâu) — chuyên viên PHẢI đối chiếu với bản gốc:</b> ${filled.length ? esc(filled.join(' · ')) : 'không đọc được trường nào — chụp thẳng, đủ sáng, rõ nét hơn'}${d.notes && d.notes.length ? ' <span class="block mt-1 text-amber-300">⚠ ' + esc(d.notes.join(' · ')) + '</span>' : ''} <span class="block mt-1">Các ô viền vàng là dữ liệu do máy điền. Họ tên / CCCD không được trích.</span>`;
+    onLocationChanged(); showToast(filled.length ? 'Đã đọc sổ đỏ — hãy đối chiếu bản gốc' : 'Không đọc được — chụp thẳng, đủ sáng, rõ nét hơn');
   } catch (e) { showToast(e.message, 5000); } finally { lbl.textContent = 'Quét Sổ đỏ'; ev.target.value = ''; }
 }
 
