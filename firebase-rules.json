@@ -1,0 +1,43 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "smartval_acl": {
+      "roles": {
+        "$key": { ".read": "auth != null && auth.token.email.toLowerCase().replace('.', ',') === $key", ".write": false }
+      }
+    },
+    "smartval_prod": {
+      ".read": false,
+      "framework": {
+        ".read": "auth != null && root.child('smartval_acl/roles').child(auth.token.email.toLowerCase().replace('.', ',')).exists()",
+        ".write": "auth != null && root.child('smartval_acl/roles').child(auth.token.email.toLowerCase().replace('.', ',')).val() === 'admin'"
+      },
+      "config": {
+        ".read": "auth != null && root.child('smartval_acl/roles').child(auth.token.email.toLowerCase().replace('.', ',')).exists()",
+        ".write": "auth != null && root.child('smartval_acl/roles').child(auth.token.email.toLowerCase().replace('.', ',')).val() === 'admin'"
+      },
+      "comparables": {
+        ".read": "auth != null && root.child('smartval_acl/roles').child(auth.token.email.toLowerCase().replace('.', ',')).exists()",
+        "$id": {
+          ".write": "auth != null && root.child('smartval_acl/roles').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && (root.child('smartval_acl/roles').child(auth.token.email.toLowerCase().replace('.', ',')).val() === 'admin' || (!data.exists() && newData.child('createdByUid').val() === auth.uid) || (data.exists() && data.child('createdByUid').val() === auth.uid && (!newData.exists() || newData.child('createdByUid').val() === auth.uid)))",
+          ".validate": "!newData.exists() || (newData.hasChildren(['street','landArea','askingPrice','lat','lng','infoDate','createdByUid']) && newData.child('landArea').isNumber() && newData.child('landArea').val() > 0 && newData.child('askingPrice').isNumber() && newData.child('askingPrice').val() > 0 && newData.child('lat').isNumber() && newData.child('lng').isNumber() && newData.child('street').isString() && newData.child('street').val().length <= 160)"
+        }
+      },
+      "valuations": {
+        ".read": "auth != null && root.child('smartval_acl/roles').child(auth.token.email.toLowerCase().replace('.', ',')).exists()",
+        "$id": {
+          ".write": "auth != null && root.child('smartval_acl/roles').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && (root.child('smartval_acl/roles').child(auth.token.email.toLowerCase().replace('.', ',')).val() === 'admin' || (!data.exists() && newData.child('createdByUid').val() === auth.uid) || (data.exists() && data.child('createdByUid').val() === auth.uid && (!newData.exists() || newData.child('createdByUid').val() === auth.uid)))",
+          ".validate": "!newData.exists() || (newData.hasChildren(['title','total','createdByUid']) && newData.child('total').isNumber())"
+        }
+      },
+      "hazards": {
+        ".read": "auth != null && root.child('smartval_acl/roles').child(auth.token.email.toLowerCase().replace('.', ',')).exists()",
+        "$id": {
+          ".write": "auth != null && root.child('smartval_acl/roles').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && (root.child('smartval_acl/roles').child(auth.token.email.toLowerCase().replace('.', ',')).val() === 'admin' || (!data.exists() && newData.child('createdByUid').val() === auth.uid) || (data.exists() && data.child('createdByUid').val() === auth.uid && (!newData.exists() || newData.child('createdByUid').val() === auth.uid)))",
+          ".validate": "!newData.exists() || (newData.hasChildren(['type','lat','lng','createdByUid']) && newData.child('lat').isNumber() && newData.child('lng').isNumber())"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "smartval_acl": {
+    "roles": {
+      "truongphong@gmail,com": "admin",
+      "quantri@gmail,com": "admin",
+      "nhanvien1@gmail,com": "staff",
+      "nhanvien2@gmail,com": "staff"
+    }
+  }
+}

@@ -1,0 +1,7272 @@
+[
+  {
+    "id": "tk-1",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Quốc lộ 1A",
+    "segment": "Từ Cầu Ông Trang đến Bến xe",
+    "ubndPrice": 16416000,
+    "oldNabPrice": 22000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "tk-2",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Phan Bội Châu",
+    "segment": "Từ Bến xe đến Đường Nguyễn Du",
+    "ubndPrice": 33061000,
+    "oldNabPrice": 50000000,
+    "unitPrice": 50000000
+  },
+  {
+    "id": "tk-3",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Hùng Vương",
+    "segment": "Từ Đường Phan Bội Châu đến Đường Trưng Nữ Vương",
+    "ubndPrice": 22342000,
+    "oldNabPrice": 42000000,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "tk-4",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Du",
+    "segment": "Từ Đường Trưng Nữ Vương đến Đường Bạch Đằng",
+    "ubndPrice": 27002000,
+    "oldNabPrice": 55000000,
+    "unitPrice": 55000000
+  },
+  {
+    "id": "tk-5",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trần Quý Cáp",
+    "segment": "Từ Đường Phan Bội Châu đến Đường Hùng Vương",
+    "ubndPrice": 27648000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 37000000
+  },
+  {
+    "id": "tk-6",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trần Quý Cáp",
+    "segment": "Từ Đường Hùng Vương đến Đường Lý Thường Kiệt",
+    "ubndPrice": 23501000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "tk-7",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trần Quý Cáp",
+    "segment": "Từ Đường Lý Thường Kiệt đến Đường Hà Huy Tập",
+    "ubndPrice": 20736000,
+    "oldNabPrice": 21000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "tk-8",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trưng Nữ Vương",
+    "segment": "Từ Đường Bạch Đằng đến Đường Phan Bội Châu",
+    "ubndPrice": 24818000,
+    "oldNabPrice": 32000000,
+    "unitPrice": 32000000
+  },
+  {
+    "id": "tk-9",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trưng Nữ Vương",
+    "segment": "Từ Đường Phan Bội Châu đến Đường Lý Thường Kiệt",
+    "ubndPrice": 30932000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 42000000
+  },
+  {
+    "id": "tk-10",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trưng Nữ Vương",
+    "segment": "Từ Đường Lý Thường Kiệt đến Đường Hà Huy Tập",
+    "ubndPrice": 22797000,
+    "oldNabPrice": 32000000,
+    "unitPrice": 32000000
+  },
+  {
+    "id": "tk-11",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trưng Nữ Vương",
+    "segment": "Từ Đường Hà Huy Tập đến Đường Nguyễn Hoàng",
+    "ubndPrice": 10348000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-12",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trưng Nữ Vương",
+    "segment": "Từ Đường Nguyễn Hoàng đến Giáp Công ty Phước Kỳ Nam",
+    "ubndPrice": 10348000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-13",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Lý Thường Kiệt",
+    "segment": "Từ Đường Hà Huy Tập đến Đường Trưng Nữ Vương",
+    "ubndPrice": 15985000,
+    "oldNabPrice": 26000000,
+    "unitPrice": 26000000
+  },
+  {
+    "id": "tk-14",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Hoàng",
+    "segment": "Từ Đường Phan Bội Châu đến Đường Trưng Nữ Vương",
+    "ubndPrice": 9786000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-15",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trần Phú",
+    "segment": "Từ Nhà bảo tàng Tỉnh Quảng Nam (cũ) đến Đường Phan Bội Châu,",
+    "ubndPrice": 22607000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "tk-16",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trần Phú",
+    "segment": "Từ Đường Phan Bội Châu đến Đường Hùng Vương",
+    "ubndPrice": 26777000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 38000000
+  },
+  {
+    "id": "tk-17",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trần Phú",
+    "segment": "Từ Đường Hùng Vương đến Đường Nguyễn Hoàng",
+    "ubndPrice": 22937000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "tk-18",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trần Phú (nối dài)",
+    "segment": "Từ Đường Nguyễn Hoàng đến Hết ngã ba trục chính Khu công nghiệp Thuận Yên",
+    "ubndPrice": 10942000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-19",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trần Phú (nối dài)",
+    "segment": "Từ Ngã ba trục chính KCN Thuận Yên đến Giáp ranh huyện Phú Ninh (cũ) - Đường mới",
+    "ubndPrice": 8970000,
+    "oldNabPrice": 10000000,
+    "unitPrice": 11000000
+  },
+  {
+    "id": "tk-20",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trần Hưng Đạo",
+    "segment": "Từ Đường Phan Bội Châu đến Đường Hùng Vương",
+    "ubndPrice": 27725000,
+    "oldNabPrice": 37000000,
+    "unitPrice": 38000000
+  },
+  {
+    "id": "tk-21",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trần Hưng Đạo",
+    "segment": "Từ Đường Hùng Vương đến Đường Lý Thường Kiệt",
+    "ubndPrice": 24838000,
+    "oldNabPrice": 32000000,
+    "unitPrice": 32000000
+  },
+  {
+    "id": "tk-22",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trần Hưng Đạo",
+    "segment": "Từ Đường Lý Thường Kiệt đến Đường Hà Huy Tập",
+    "ubndPrice": 18228000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "tk-23",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Chí Thanh",
+    "segment": "Trọn đường",
+    "ubndPrice": 23358000,
+    "oldNabPrice": 38000000,
+    "unitPrice": 38000000
+  },
+  {
+    "id": "tk-24",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Hà Huy Tập",
+    "segment": "Từ Đường Phan Bội Châu đến Đường Giang Văn Minh",
+    "ubndPrice": 12630000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-25",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Hà Huy Tập",
+    "segment": "Từ Đường Trưng Nữ Vương đến Đường Đặng Văn Ngữ",
+    "ubndPrice": 13457000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-26",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Hà Huy Tập",
+    "segment": "Từ Đường Đặng Văn Ngữ đến Cuối tuyến",
+    "ubndPrice": 9606000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-27",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Văn Trỗi",
+    "segment": "Từ Đường Phan Bội Châu đến Cầu Nguyễn Văn Trỗi",
+    "ubndPrice": 23017000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "tk-28",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Văn Trỗi",
+    "segment": "Từ Phường Quảng Phú đến Cầu Vĩnh Bình",
+    "ubndPrice": 10885000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "tk-29",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Văn Trỗi",
+    "segment": "Từ Cầu Vĩnh Bình đến Đường Đà Nẵng",
+    "ubndPrice": 7439000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-30",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Đặng Dung",
+    "segment": "Từ Đường Trưng Nữ Vương đến Đường Trần Hưng Đạo",
+    "ubndPrice": 17122000,
+    "oldNabPrice": 27000000,
+    "unitPrice": 28000000
+  },
+  {
+    "id": "tk-31",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trương Chí Cương",
+    "segment": "Trọn đường",
+    "ubndPrice": 19738000,
+    "oldNabPrice": 26000000,
+    "unitPrice": 24000000
+  },
+  {
+    "id": "tk-32",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trần Trung Tri",
+    "segment": "Trọn đường",
+    "ubndPrice": 11674000,
+    "oldNabPrice": 13000000,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-33",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Đoàn Thị Điểm",
+    "segment": "Trọn đường",
+    "ubndPrice": 11812000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-34",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Đoàn Quý Phi",
+    "segment": "Trọn đường",
+    "ubndPrice": 10314000,
+    "oldNabPrice": 10000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "tk-35",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Hữu Dật",
+    "segment": "Trọn đường",
+    "ubndPrice": 10348000,
+    "oldNabPrice": 10000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "tk-36",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Tường Phổ",
+    "segment": "Trọn đường",
+    "ubndPrice": 10238000,
+    "oldNabPrice": 10000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "tk-37",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Cư Trinh",
+    "segment": "Trọn đường",
+    "ubndPrice": 10348000,
+    "oldNabPrice": 10000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "tk-38",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Công Nữ Ngọc Hoa",
+    "segment": "Trọn đường",
+    "ubndPrice": 11770000,
+    "oldNabPrice": 14000000,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-39",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Hoàng Hữu Nam",
+    "segment": "Trọn đường",
+    "ubndPrice": 16315000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 19000000
+  },
+  {
+    "id": "tk-40",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trần Thị Lý",
+    "segment": "Trọn đường",
+    "ubndPrice": 14587000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 19000000
+  },
+  {
+    "id": "tk-41",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Phan Thúc Duyện",
+    "segment": "Trọn đường",
+    "ubndPrice": 12933000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 19000000
+  },
+  {
+    "id": "tk-42",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Đinh Núp",
+    "segment": "Trọn đường",
+    "ubndPrice": 12752000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 19000000
+  },
+  {
+    "id": "tk-43",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Đặng Trần Côn",
+    "segment": "Trọn đường",
+    "ubndPrice": 12607000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 19000000
+  },
+  {
+    "id": "tk-44",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Lương Văn Can",
+    "segment": "Trọn đường",
+    "ubndPrice": 12391000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 19000000
+  },
+  {
+    "id": "tk-45",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Phan Bá Phiến",
+    "segment": "Trọn đường",
+    "ubndPrice": 13078000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 19000000
+  },
+  {
+    "id": "tk-46",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Phạm Sư Mạnh",
+    "segment": "Trọn đường",
+    "ubndPrice": 12114000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-47",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Lưu Nhân Chú",
+    "segment": "Trọn đường",
+    "ubndPrice": 12114000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-48",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Giang Văn Minh",
+    "segment": "Trọn đường",
+    "ubndPrice": 12134000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-49",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Chích",
+    "segment": "Trọn đường",
+    "ubndPrice": 12114000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-50",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Văn Tố",
+    "segment": "Trọn đường",
+    "ubndPrice": 9786000,
+    "oldNabPrice": 14000000,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-51",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Châu Thượng Văn",
+    "segment": "Trọn đường",
+    "ubndPrice": 12856000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-52",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Phan Anh",
+    "segment": "Trọn đường",
+    "ubndPrice": 12114000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-53",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Châu Văn Liêm",
+    "segment": "Trọn đường",
+    "ubndPrice": 12750000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-54",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Lê Đình Thám",
+    "segment": "Trọn đường",
+    "ubndPrice": 12772000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-55",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Đặng Văn Ngữ",
+    "segment": "Đoạn đường có mặt cắt rộng 15,5m",
+    "ubndPrice": 11476000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-56",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Đặng Văn Ngữ",
+    "segment": "Đoạn đường có mặt cắt rộng 11,5m",
+    "ubndPrice": 10152000,
+    "oldNabPrice": 13000000,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-57",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Lâm Quang Thự",
+    "segment": "Đoạn đường có mặt cắt rộng 13m",
+    "ubndPrice": 11154000,
+    "oldNabPrice": 14000000,
+    "unitPrice": 15000000
+  },
+  {
+    "id": "tk-58",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Lâm Quang Thự",
+    "segment": "Đoạn đường có mặt cắt rộng 5,5m",
+    "ubndPrice": 7005000,
+    "oldNabPrice": 12000000,
+    "unitPrice": 13000000
+  },
+  {
+    "id": "tk-59",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Ông Ích Đường",
+    "segment": "Trọn đường",
+    "ubndPrice": 12298000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-60",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Lê Cơ",
+    "segment": "Trọn đường",
+    "ubndPrice": 10942000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-61",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Phúc Chu",
+    "segment": "Đoạn đường có mặt cắt rộng 30m",
+    "ubndPrice": 16279000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 19000000
+  },
+  {
+    "id": "tk-62",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Phúc Chu",
+    "segment": "Đoạn đường có mặt cắt rộng 13,5m",
+    "ubndPrice": 12013000,
+    "oldNabPrice": 14000000,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-63",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Lý Đạo Thành",
+    "segment": "Trọn đường",
+    "ubndPrice": 10942000,
+    "oldNabPrice": 14000000,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-64",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Tống Phước Phổ",
+    "segment": "Đoạn đường có mặt cắt rộng 16,5m",
+    "ubndPrice": 13546000,
+    "oldNabPrice": 14000000,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-65",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Tống Phước Phổ",
+    "segment": "Đoạn đường có mặt cắt rộng 11,5m",
+    "ubndPrice": 11262000,
+    "oldNabPrice": 11000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "tk-66",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Khoa",
+    "segment": "Trọn đường",
+    "ubndPrice": 12114000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 15000000
+  },
+  {
+    "id": "tk-67",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Trung Ngoạn",
+    "segment": "Trọn đường",
+    "ubndPrice": 12114000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 15000000
+  },
+  {
+    "id": "tk-68",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Chiến Thắng",
+    "segment": "Trọn đường",
+    "ubndPrice": 16927000,
+    "oldNabPrice": 26000000,
+    "unitPrice": 26000000
+  },
+  {
+    "id": "tk-69",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Đinh Liệt",
+    "segment": "Trọn đường",
+    "ubndPrice": 13434000,
+    "oldNabPrice": 22000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "tk-70",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Xuân Diệu",
+    "segment": "Trọn đường",
+    "ubndPrice": 16416000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 21000000
+  },
+  {
+    "id": "tk-71",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Lưu Trọng Lư",
+    "segment": "Trọn đường",
+    "ubndPrice": 16416000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 21000000
+  },
+  {
+    "id": "tk-72",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Chế Lan Viên",
+    "segment": "Trọn đường",
+    "ubndPrice": 16189000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 21000000
+  },
+  {
+    "id": "tk-73",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Phạm Phú Thứ",
+    "segment": "Trọn đường",
+    "ubndPrice": 16189000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 21000000
+  },
+  {
+    "id": "tk-74",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trần Đại Nghĩa",
+    "segment": "Trọn đường",
+    "ubndPrice": 20113000,
+    "oldNabPrice": 29000000,
+    "unitPrice": 29000000
+  },
+  {
+    "id": "tk-75",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Thạch Lam",
+    "segment": "Trọn đường",
+    "ubndPrice": 15685000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 19000000
+  },
+  {
+    "id": "tk-76",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Ngô Tất Tố",
+    "segment": "Trọn đường",
+    "ubndPrice": 15554000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 19000000
+  },
+  {
+    "id": "tk-77",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Tuân",
+    "segment": "Trọn đường",
+    "ubndPrice": 16416000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 21000000
+  },
+  {
+    "id": "tk-78",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyên Hồng",
+    "segment": "Trọn đường",
+    "ubndPrice": 16626000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 21000000
+  },
+  {
+    "id": "tk-79",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Vũ Trọng Phụng",
+    "segment": "Trọn đường",
+    "ubndPrice": 17306000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 21000000
+  },
+  {
+    "id": "tk-80",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Đình Thi",
+    "segment": "Trọn đường",
+    "ubndPrice": 16416000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-81",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Đỗ Quang",
+    "segment": "Trọn đường",
+    "ubndPrice": 21456000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "tk-82",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Đào Duy Từ",
+    "segment": "Trọn đường",
+    "ubndPrice": 20408000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "tk-83",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Phan Tứ",
+    "segment": "Trọn đường",
+    "ubndPrice": 20408000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "tk-84",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Khương Hữu Dụng",
+    "segment": "Trọn đường",
+    "ubndPrice": 16484000,
+    "oldNabPrice": 22000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "tk-85",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Vũ Thành Năm",
+    "segment": "Trọn đường",
+    "ubndPrice": 16416000,
+    "oldNabPrice": 23000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "tk-86",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Bạch Đằng",
+    "segment": "Từ Đường Tôn Thất Tùng đến Đường Nguyễn Văn Trỗi",
+    "ubndPrice": 21877000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "tk-87",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Bạch Đằng",
+    "segment": "Từ Đường Nguyễn Văn Trỗi đến Đường Hồ Nghinh",
+    "ubndPrice": 19311000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "tk-88",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Bạch Đằng",
+    "segment": "Từ Đường Hồ Nghinh đến Đường Trưng Nữ Vương",
+    "ubndPrice": 15344000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 29000000
+  },
+  {
+    "id": "tk-89",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Bạch Đằng",
+    "segment": "Từ Đường Trưng Nữ Vương đến Đường Nguyễn Du",
+    "ubndPrice": 16188000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 29000000
+  },
+  {
+    "id": "tk-90",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Lê Thị Xuyến",
+    "segment": "Từ Đường Nguyễn Du đến Đường Bàn Thạch",
+    "ubndPrice": 16484000,
+    "oldNabPrice": 0,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "tk-91",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trần Đình Đàn",
+    "segment": "Trọn đường",
+    "ubndPrice": 16484000,
+    "oldNabPrice": 22000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "tk-92",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Hiền",
+    "segment": "Trọn đường",
+    "ubndPrice": 16416000,
+    "oldNabPrice": 23000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "tk-93",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Huỳnh Ngọc Huệ",
+    "segment": "Trọn đường",
+    "ubndPrice": 16416000,
+    "oldNabPrice": 23000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "tk-94",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Phan Thành Tài",
+    "segment": "Trọn đường",
+    "ubndPrice": 16416000,
+    "oldNabPrice": 23000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "tk-95",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Thị Định",
+    "segment": "Từ Đường Phan Bội Châu đến Đường QH Bạch Đằng",
+    "ubndPrice": 15756000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-96",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Gia Thiều",
+    "segment": "Từ Đường Tôn Thất Tùng đến Đường Nguyễn Văn Trỗi",
+    "ubndPrice": 16013000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-97",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Hồ Tùng Mậu",
+    "segment": "Trọn đường",
+    "ubndPrice": 16091000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 19000000
+  },
+  {
+    "id": "tk-98",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trần Nguyên Đán",
+    "segment": "Trọn đường",
+    "ubndPrice": 16416000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-99",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Tôn Thất Tùng",
+    "segment": "Từ Đường Phan Bội Châu đến Cuối tuyến",
+    "ubndPrice": 14621000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-100",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Lam Sơn",
+    "segment": "Trọn đường",
+    "ubndPrice": 21181000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 27000000
+  },
+  {
+    "id": "tk-101",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Hồ Nghinh",
+    "segment": "Trọn đường",
+    "ubndPrice": 19772000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 27000000
+  },
+  {
+    "id": "tk-102",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Chương Dương",
+    "segment": "Trọn đường",
+    "ubndPrice": 16484000,
+    "oldNabPrice": 19000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-103",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Công Trứ",
+    "segment": "Trọn đường",
+    "ubndPrice": 15685000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-104",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Huy Chương",
+    "segment": "Trọn đường",
+    "ubndPrice": 15314000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-105",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Đoàn Kết",
+    "segment": "Trọn đường",
+    "ubndPrice": 14290000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-106",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Hà Huy Giáp",
+    "segment": "Trọn đường",
+    "ubndPrice": 14942000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-107",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trần Nhật Duật",
+    "segment": "Trọn đường",
+    "ubndPrice": 13352000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-108",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Dã Tượng",
+    "segment": "Trọn đường",
+    "ubndPrice": 15023000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-109",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trần Thủ Độ",
+    "segment": "Trọn đường",
+    "ubndPrice": 17947000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-110",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Huyền Trân Công Chúa",
+    "segment": "Trọn đường",
+    "ubndPrice": 13094000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-111",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Ngô Sĩ Liên",
+    "segment": "Trọn đường",
+    "ubndPrice": 13955000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-112",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Lương Thế Vinh",
+    "segment": "Trọn đường",
+    "ubndPrice": 13962000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-113",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Yết Kiêu",
+    "segment": "Trọn đường",
+    "ubndPrice": 13917000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-114",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trần Khánh Dư",
+    "segment": "Trọn đường",
+    "ubndPrice": 15374000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-115",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Đình Hiến",
+    "segment": "Trọn đường",
+    "ubndPrice": 13928000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-116",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Khoái",
+    "segment": "Trọn đường",
+    "ubndPrice": 16899000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 19000000
+  },
+  {
+    "id": "tk-117",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trịnh Hoài Đức",
+    "segment": "Trọn đường",
+    "ubndPrice": 16100000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 19000000
+  },
+  {
+    "id": "tk-118",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Bùi Cẩm Hổ",
+    "segment": "Trọn đường",
+    "ubndPrice": 17078000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-119",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Đoàn Nhữ Hài",
+    "segment": "Trọn đường",
+    "ubndPrice": 17832000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-120",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Đinh Lễ",
+    "segment": "Trọn đường",
+    "ubndPrice": 15685000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-121",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trần Thái Tông",
+    "segment": "Trọn đường",
+    "ubndPrice": 19088000,
+    "oldNabPrice": 0,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "tk-122",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Trần Thánh Tông",
+    "segment": "Trọn đường",
+    "ubndPrice": 15742000,
+    "oldNabPrice": 0,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-123",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Đỗ Đăng Tuyển",
+    "segment": "Trọn đường",
+    "ubndPrice": 20408000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "tk-124",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Lê Đình Dương",
+    "segment": "Trọn đường",
+    "ubndPrice": 20310000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "tk-125",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Phan Hoan",
+    "segment": "Trọn đường",
+    "ubndPrice": 16416000,
+    "oldNabPrice": 0,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-126",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Ngô Đức Kế",
+    "segment": "Từ Đường Lê Quý Đôn đến Đường QH Bạch Đằng",
+    "ubndPrice": 15734000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-127",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Thích",
+    "segment": "Trọn đường",
+    "ubndPrice": 15969000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-128",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Phan Khôi",
+    "segment": "Từ Đường Nguyễn Gia Thiều đến Đường QH Bạch Đằng",
+    "ubndPrice": 16334000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 19000000
+  },
+  {
+    "id": "tk-129",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Lê Quý Đôn",
+    "segment": "Từ Đường Tôn Thất Tùng đến Đường Nguyễn Văn Trỗi",
+    "ubndPrice": 22484000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "tk-130",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Bùi Thế Mỹ",
+    "segment": "Trọn đường",
+    "ubndPrice": 16484000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-131",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Nguyễn Quý Hương",
+    "segment": "Trọn đường",
+    "ubndPrice": 16484000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-132",
+    "area": "Tam Kỳ",
+    "ward": "Phường Bàn Thạch",
+    "street": "Đường Bàn Thạch",
+    "segment": "Trọn đường",
+    "ubndPrice": 10348000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-133",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Trần Cao Vân",
+    "segment": "Từ Đường Phan Châu Trinh đến Ngã ba Trần Văn Dư - Trần Cao Vân",
+    "ubndPrice": 28195000,
+    "oldNabPrice": 52000000,
+    "unitPrice": 55000000
+  },
+  {
+    "id": "tk-134",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Trần Cao Vân",
+    "segment": "Từ Ngã ba Trần Văn Dư - Trần Cao Vân đến Đường Hùng Vương",
+    "ubndPrice": 28195000,
+    "oldNabPrice": 52000000,
+    "unitPrice": 55000000
+  },
+  {
+    "id": "tk-135",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Trần Cao Vân",
+    "segment": "Từ Đường Hùng Vương đến Đường sắt",
+    "ubndPrice": 23970000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "tk-136",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Phan Châu Trinh",
+    "segment": "Từ Ngã tư Trần Cao Vân đến Ngã tư Tôn Đức Thắng - Duy Tân",
+    "ubndPrice": 33264000,
+    "oldNabPrice": 96000000,
+    "unitPrice": 100000000
+  },
+  {
+    "id": "tk-137",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Phan Châu Trinh",
+    "segment": "Từ Ngã tư Tôn Đức Thắng - Duy Tân đến Ngã tư Cao Hồng Lãnh - Nguyễn Văn Bổng",
+    "ubndPrice": 27559000,
+    "oldNabPrice": 60000000,
+    "unitPrice": 60000000
+  },
+  {
+    "id": "tk-138",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Phan Châu Trinh",
+    "segment": "Từ Ngã tư Cao Hồng Lãnh - Nguyễn Văn Bổng đến Cuối tuyến",
+    "ubndPrice": 20484000,
+    "oldNabPrice": 55000000,
+    "unitPrice": 55000000
+  },
+  {
+    "id": "tk-139",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Hùng Vương",
+    "segment": "Từ Đường Trần Cao Vân đến Đường Tôn Đức Thắng",
+    "ubndPrice": 27433000,
+    "oldNabPrice": 55000000,
+    "unitPrice": 60000000
+  },
+  {
+    "id": "tk-140",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Hùng Vương",
+    "segment": "Từ Đường Tôn Đức Thắng đến Cầu Tam Kỳ",
+    "ubndPrice": 21921000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 42000000
+  },
+  {
+    "id": "tk-141",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Duy Tân",
+    "segment": "Từ Đường Phan Châu Trinh đến Đường Bạch Đằng",
+    "ubndPrice": 23358000,
+    "oldNabPrice": 37000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "tk-142",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Nguyễn Hoàng",
+    "segment": "Từ Đường Trần Cao Vân đến Cuối tuyến",
+    "ubndPrice": 9786000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-143",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Tôn Đức Thắng",
+    "segment": "Từ Đường Phan Châu Trinh đến Đường Hùng Vương",
+    "ubndPrice": 27002000,
+    "oldNabPrice": 42000000,
+    "unitPrice": 42000000
+  },
+  {
+    "id": "tk-144",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Thái Phiên (N14)",
+    "segment": "Từ Đường Phan Châu Trinh đến Đường Hùng Vương",
+    "ubndPrice": 16200000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "tk-145",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Thái Phiên (N14)",
+    "segment": "Từ Đường Hùng Vương đến Đường Nguyễn Hoàng",
+    "ubndPrice": 11897000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-146",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Thanh Hóa",
+    "segment": "Từ Đường sắt đến Đường Hùng Vương",
+    "ubndPrice": 9038000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-147",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Thanh Hóa",
+    "segment": "Từ Đường Hùng Vương đến Đường Ngô Thì Nhậm",
+    "ubndPrice": 11440000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "tk-148",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Thanh Hóa",
+    "segment": "Từ Đường Ngô Thì Nhậm đến Phường Quảng Phú",
+    "ubndPrice": 9038000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-149",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Ông Ích Khiêm",
+    "segment": "Từ Đường Phan Châu Trinh đến Đường Hùng Vương",
+    "ubndPrice": 17510000,
+    "oldNabPrice": 22000000,
+    "unitPrice": 23000000
+  },
+  {
+    "id": "tk-150",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Ông Ích Khiêm",
+    "segment": "Từ Đường Hùng Vương đến Cuối đường",
+    "ubndPrice": 14592000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-151",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Ngô Mây",
+    "segment": "Trọn đường",
+    "ubndPrice": 14338000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-152",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Tô Vĩnh Diện",
+    "segment": "Trọn đường",
+    "ubndPrice": 14205000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-153",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Lê Độ",
+    "segment": "Trọn đường",
+    "ubndPrice": 14446000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-154",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Lê Anh Xuân",
+    "segment": "Trọn đường",
+    "ubndPrice": 15710000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "tk-155",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Nguyễn Viết Xuân",
+    "segment": "Trọn đường",
+    "ubndPrice": 17232000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "tk-156",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Kim Đồng",
+    "segment": "Trọn đường",
+    "ubndPrice": 13532000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-157",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Lý Tự Trọng",
+    "segment": "Trọn đường",
+    "ubndPrice": 13765000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-158",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Quách Thị Trang",
+    "segment": "Trọn đường",
+    "ubndPrice": 15098000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "tk-159",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Trần Văn Ơn",
+    "segment": "Trọn đường",
+    "ubndPrice": 12296000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-160",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Lê Thị Hồng Gấm",
+    "segment": "Trọn đường",
+    "ubndPrice": 12296000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-161",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Võ Thị Sáu",
+    "segment": "Trọn đường",
+    "ubndPrice": 10746000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-162",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Trần Huy Liệu",
+    "segment": "Trọn đường",
+    "ubndPrice": 8115000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-163",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Bùi Thị Xuân",
+    "segment": "Trọn đường",
+    "ubndPrice": 13717000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-164",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Trần Quang Diệu",
+    "segment": "Trọn đường",
+    "ubndPrice": 13582000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-165",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Văn Thị Thừa",
+    "segment": "Trọn đường",
+    "ubndPrice": 13458000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-166",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Nguyễn Phan Vinh",
+    "segment": "Trọn đường",
+    "ubndPrice": 13532000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-167",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Trần Quang Khải",
+    "segment": "Đoạn còn lại",
+    "ubndPrice": 10944000,
+    "oldNabPrice": 14000000,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-168",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Trần Quang Khải",
+    "segment": "Từ Đường Trương Quang Giao đến Đường Nguyễn Trác",
+    "ubndPrice": 13680000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-169",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Trần Thuyết",
+    "segment": "Trọn đường",
+    "ubndPrice": 13532000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-170",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Trương Quang Giao",
+    "segment": "Trọn đường",
+    "ubndPrice": 14406000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-171",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Nguyễn Trác",
+    "segment": "Trọn đường",
+    "ubndPrice": 17794000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-172",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Nguyễn Thiếp",
+    "segment": "Trọn đường",
+    "ubndPrice": 12841000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 15000000
+  },
+  {
+    "id": "tk-173",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Vũ Văn Dũng",
+    "segment": "Trọn đường",
+    "ubndPrice": 10727000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 15000000
+  },
+  {
+    "id": "tk-174",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Ngô Văn Sở",
+    "segment": "Trọn đường",
+    "ubndPrice": 10910000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 15000000
+  },
+  {
+    "id": "tk-175",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Nguyễn Thuật",
+    "segment": "Trọn đường",
+    "ubndPrice": 13532000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-176",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Phạm Hồng Thái",
+    "segment": "Trọn đường",
+    "ubndPrice": 13380000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-177",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Lê Đỉnh",
+    "segment": "Từ Đường Phạm Hồng Thái đến Đường Nguyễn Thuật",
+    "ubndPrice": 13560000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-178",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Lê Đỉnh",
+    "segment": "Từ Đường Phan Châu Trinh đến Đường Phạm Hồng Thái",
+    "ubndPrice": 10848000,
+    "oldNabPrice": 14000000,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-179",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Nguyễn Thiện Thuật",
+    "segment": "Trọn đường",
+    "ubndPrice": 13790000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-180",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Hoàng Hoa Thám",
+    "segment": "Trọn đường",
+    "ubndPrice": 13475000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-181",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Nguyễn Văn Bổng",
+    "segment": "Trọn đường",
+    "ubndPrice": 7810000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-182",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Nguyễn Thái Bình",
+    "segment": "Từ Đường Tôn Đức Thắng đến Đường Nguyễn Văn Bổng",
+    "ubndPrice": 13920000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-183",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Nguyễn Thái Bình",
+    "segment": "Từ Đường Nguyễn Văn Bổng đến Đường Trần Tống",
+    "ubndPrice": 11136000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-184",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Nguyễn Bá Ngọc",
+    "segment": "Trọn đường",
+    "ubndPrice": 10784000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-185",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Trần Tống",
+    "segment": "Trọn đường",
+    "ubndPrice": 10896000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-186",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Chu Cẩm Phong",
+    "segment": "Trọn đường",
+    "ubndPrice": 6876000,
+    "oldNabPrice": 0,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-187",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Hà Văn Trí",
+    "segment": "Trọn đường",
+    "ubndPrice": 6410000,
+    "oldNabPrice": 0,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-188",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Phan Đình Giót",
+    "segment": "Từ Đường Hùng Vương đến Đường Lê Anh Xuân (rộng 11,5m)",
+    "ubndPrice": 16416000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-189",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Phan Đình Giót",
+    "segment": "Từ Đường Lê Anh Xuân đến Cuối tuyến (rộng 9,5m)",
+    "ubndPrice": 10942000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-190",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Hồ Truyền",
+    "segment": "Từ Đường Tôn Đức Thắng đến Đường Nguyễn Văn Bổng",
+    "ubndPrice": 13680000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-191",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Hồ Truyền",
+    "segment": "Từ Đường Nguyễn Văn Bổng đến Đường Thái Phiên (đường bê tông)",
+    "ubndPrice": 7980000,
+    "oldNabPrice": 13000000,
+    "unitPrice": 13000000
+  },
+  {
+    "id": "tk-192",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Nguyễn Trác nối dài",
+    "segment": "Từ Kênh ADB đến Đường Đống Ngạc (13,5m)",
+    "ubndPrice": 12880000,
+    "oldNabPrice": 0,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-193",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Nguyễn Trác nối dài",
+    "segment": "Từ Đường Đống Ngạc đến Cuối tuyến (11,5m)",
+    "ubndPrice": 11200000,
+    "oldNabPrice": 0,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-194",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Đỗ Thế Chấp (Đường số 24)",
+    "segment": "Từ Đường Tôn Đức Thắng đến Đường Ông Ích Khiêm",
+    "ubndPrice": 19212000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "tk-195",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Đỗ Thế Chấp (Đường số 24)",
+    "segment": "Đoạn còn lại",
+    "ubndPrice": 11527000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-196",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Lê Ngọc Hân",
+    "segment": "Trọn đường",
+    "ubndPrice": 9931000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-197",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Bạch Đằng",
+    "segment": "Từ Đường Duy Tân đến Đối diện nhà ông Trần Hoàng",
+    "ubndPrice": 7589000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-198",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Bạch Đằng",
+    "segment": "Từ Đối diện nhà ông Trần Hoàng đến Cuối tuyến",
+    "ubndPrice": 5018000,
+    "oldNabPrice": 14000000,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-199",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Cầm Bá Thước",
+    "segment": "Trọn đường",
+    "ubndPrice": 9786000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-200",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Đinh Công Tráng",
+    "segment": "Từ Đường Lê Trí Viễn đến Công ty Hồng Đào",
+    "ubndPrice": 9786000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-201",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Lê Trí Viễn",
+    "segment": "Trọn đường",
+    "ubndPrice": 9426000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-202",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Lê Văn Hưu",
+    "segment": "Trọn đường",
+    "ubndPrice": 13826000,
+    "oldNabPrice": 21000000,
+    "unitPrice": 21000000
+  },
+  {
+    "id": "tk-203",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Phan Huy Ích",
+    "segment": "Trọn đường",
+    "ubndPrice": 10348000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-204",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Ngô Thì Nhậm",
+    "segment": "Trọn đường",
+    "ubndPrice": 12296000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-205",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Trần Huấn",
+    "segment": "Từ Đường Phan Châu Trinh đến Đường Ngô Thì Nhậm",
+    "ubndPrice": 9786000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-206",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Hoàng Châu Ký",
+    "segment": "Trọn đường",
+    "ubndPrice": 8115000,
+    "oldNabPrice": 14000000,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-207",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Nguyễn Bá Phát",
+    "segment": "Trọn đường",
+    "ubndPrice": 8115000,
+    "oldNabPrice": 14000000,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-208",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Lưu Quý Kỳ",
+    "segment": "Trọn đường",
+    "ubndPrice": 8716000,
+    "oldNabPrice": 14000000,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-209",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Cao Hồng Lãnh",
+    "segment": "Từ Đường Phan Châu Trinh đến Cổng nhà máy đèn",
+    "ubndPrice": 10944000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-210",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Cao Hồng Lãnh",
+    "segment": "Từ Cổng nhà máy đèn đến Nhà ông Muôn",
+    "ubndPrice": 5837000,
+    "oldNabPrice": 10000000,
+    "unitPrice": 10000000
+  },
+  {
+    "id": "tk-211",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Lê Tấn Toán",
+    "segment": "Trọn đường",
+    "ubndPrice": 11330000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-212",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Trần Cảnh Trinh",
+    "segment": "Trọn đường",
+    "ubndPrice": 9473000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-213",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Hương Trà",
+    "segment": "Từ Đường Phan Châu Trinh đến Nhà ông Trần Trọng Ái",
+    "ubndPrice": 8448000,
+    "oldNabPrice": 0,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-214",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Hương Trà",
+    "segment": "Từ Nhà ông Trần Trọng Ái đến Nhà ông Nguyễn Đức Dũng (Khối phố Hường Trung)",
+    "ubndPrice": 7680000,
+    "oldNabPrice": 0,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-215",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Hương Trà",
+    "segment": "Từ Nhà ông Nguyễn Đức Dũng (Khối phố Hường Trung) đến Cổng chào khối phố Hương Trà Đông",
+    "ubndPrice": 4608000,
+    "oldNabPrice": 0,
+    "unitPrice": 11000000
+  },
+  {
+    "id": "tk-216",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Hương Trà",
+    "segment": "Từ Cổng chào khối phố Hương Trà Đông đến Đường Thanh Hoá",
+    "ubndPrice": 3456000,
+    "oldNabPrice": 0,
+    "unitPrice": 10000000
+  },
+  {
+    "id": "tk-217",
+    "area": "Tam Kỳ",
+    "ward": "Phường Hương Trà",
+    "street": "Đường Trần Can",
+    "segment": "Từ Đường Ngô Thì Nhậm đến Cuối tuyến",
+    "ubndPrice": 6831000,
+    "oldNabPrice": 0,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "tk-218",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Nguyễn Tất Thành",
+    "segment": "Từ Phường Bàn Thạch đến Đường Lê Thánh Tông",
+    "ubndPrice": 15048000,
+    "oldNabPrice": 0,
+    "unitPrice": 24000000
+  },
+  {
+    "id": "tk-219",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Nguyễn Tất Thành",
+    "segment": "Từ Đường Lê Thánh Tông đến Đường Võ Chí Công",
+    "ubndPrice": 13680000,
+    "oldNabPrice": 0,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-220",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Nguyễn Tất Thành",
+    "segment": "Từ Đường Võ Chí Công đến Đường Thanh Niên ven biển",
+    "ubndPrice": 11400000,
+    "oldNabPrice": 0,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-221",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Lê Thánh Tông",
+    "segment": "Từ Đường Nguyễn Văn Trỗi đến Đường Nguyễn Tất Thành",
+    "ubndPrice": 20292000,
+    "oldNabPrice": 0,
+    "unitPrice": 28000000
+  },
+  {
+    "id": "tk-222",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Lê Thánh Tông",
+    "segment": "Từ Đường Nguyễn Tất Thành đến Đường Duy Tân",
+    "ubndPrice": 16416000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 23000000
+  },
+  {
+    "id": "tk-223",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Lê Thánh Tông",
+    "segment": "Từ Đường Duy Tân đến Đường Thanh Hóa",
+    "ubndPrice": 11069000,
+    "oldNabPrice": 0,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-224",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Duy Tân",
+    "segment": "Từ Cầu 2 đến Đường Lê Thánh Tông",
+    "ubndPrice": 14810000,
+    "oldNabPrice": 22000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "tk-225",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Duy Tân",
+    "segment": "Từ Đường Lê Thánh Tông đến Đường Võ Chí Công",
+    "ubndPrice": 13233000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-226",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Duy Tân",
+    "segment": "Từ Đường Võ Chí Công đến Cầu Kỳ Trung",
+    "ubndPrice": 10958000,
+    "oldNabPrice": 0,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-227",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Nguyễn Văn Trỗi",
+    "segment": "Từ Cầu Nguyễn Văn Trỗi đến Đường Lê Thánh Tông",
+    "ubndPrice": 18002000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "tk-228",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Nguyễn Văn Trỗi",
+    "segment": "Từ Ngã tư Lê Thánh Tông đến Phường Bàn Thạch",
+    "ubndPrice": 8986000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "tk-229",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Thân Nhân Trung",
+    "segment": "Từ Đầu tuyến đến Đường Bùi Tấn Diên",
+    "ubndPrice": 10378000,
+    "oldNabPrice": 12000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "tk-230",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Thân Nhân Trung",
+    "segment": "Đoạn còn lại",
+    "ubndPrice": 9014000,
+    "oldNabPrice": 10000000,
+    "unitPrice": 10000000
+  },
+  {
+    "id": "tk-231",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Phùng Khắc Khoan",
+    "segment": "Trọn đường",
+    "ubndPrice": 11088000,
+    "oldNabPrice": 12000000,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-232",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Đặng Thế Thân",
+    "segment": "Trọn đường",
+    "ubndPrice": 11088000,
+    "oldNabPrice": 12000000,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-233",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Phan Kế Bính",
+    "segment": "Trọn đường",
+    "ubndPrice": 10835000,
+    "oldNabPrice": 12000000,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-234",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Lương Ngọc Quyến",
+    "segment": "Trọn đường",
+    "ubndPrice": 11088000,
+    "oldNabPrice": 12000000,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-235",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Tống Duy Tân",
+    "segment": "Trọn đường",
+    "ubndPrice": 11088000,
+    "oldNabPrice": 0,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-236",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Lê Nhân Tông",
+    "segment": "Trọn đường",
+    "ubndPrice": 12948000,
+    "oldNabPrice": 12000000,
+    "unitPrice": 15000000
+  },
+  {
+    "id": "tk-237",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Đỗ Thúc Tịnh",
+    "segment": "Trọn đường",
+    "ubndPrice": 10714000,
+    "oldNabPrice": 10000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "tk-238",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Phạm Đình Hổ",
+    "segment": "Trọn đường",
+    "ubndPrice": 11200000,
+    "oldNabPrice": 10000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "tk-239",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Phan Văn Lân",
+    "segment": "Trọn đường",
+    "ubndPrice": 13294000,
+    "oldNabPrice": 12000000,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-240",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Nguyễn Nghiễm",
+    "segment": "Trọn đường",
+    "ubndPrice": 10714000,
+    "oldNabPrice": 10000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "tk-241",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Nguyễn Cao",
+    "segment": "Trọn đường",
+    "ubndPrice": 13294000,
+    "oldNabPrice": 12000000,
+    "unitPrice": 14000000
+  },
+  {
+    "id": "tk-242",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Hoàng Thế Thiện",
+    "segment": "Trọn đường",
+    "ubndPrice": 11200000,
+    "oldNabPrice": 10000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "tk-243",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Đặng Huy Trứ",
+    "segment": "Trọn đường",
+    "ubndPrice": 11200000,
+    "oldNabPrice": 10000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "tk-244",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Nguyễn Đức Trung",
+    "segment": "Trọn đường",
+    "ubndPrice": 9463000,
+    "oldNabPrice": 10000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "tk-245",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Bùi Tá Hán",
+    "segment": "Trọn đường",
+    "ubndPrice": 19164000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "tk-246",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Trần Thu",
+    "segment": "Trọn đường",
+    "ubndPrice": 11254000,
+    "oldNabPrice": 10000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "tk-247",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Trịnh Uyên",
+    "segment": "Trọn đường",
+    "ubndPrice": 11254000,
+    "oldNabPrice": 10000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "tk-248",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Nguyễn Thược",
+    "segment": "Trọn đường",
+    "ubndPrice": 10714000,
+    "oldNabPrice": 10000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "tk-249",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Phan Phu Tiên",
+    "segment": "Trọn đường",
+    "ubndPrice": 11254000,
+    "oldNabPrice": 10000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "tk-250",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Dương Văn An",
+    "segment": "Trọn đường",
+    "ubndPrice": 10714000,
+    "oldNabPrice": 10000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "tk-251",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Nguyễn Quý Đức",
+    "segment": "Trọn đường",
+    "ubndPrice": 15344000,
+    "oldNabPrice": 12000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-252",
+    "area": "Tam Kỳ",
+    "ward": "Phường Quảng Phú",
+    "street": "Đường Bùi Tấn Diên",
+    "segment": "Trọn đường",
+    "ubndPrice": 11360000,
+    "oldNabPrice": 12000000,
+    "unitPrice": 15000000
+  },
+  {
+    "id": "tk-253",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Trần Cao Vân",
+    "segment": "Từ Đường Bạch Đằng đến Đường Phan Châu Trinh",
+    "ubndPrice": 42557000,
+    "oldNabPrice": 65000000,
+    "unitPrice": 65000000
+  },
+  {
+    "id": "tk-254",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Trần Cao Vân",
+    "segment": "Từ Đường Phan Châu Trinh đến Ngã ba Trần Văn Dư - Trần Cao Vân",
+    "ubndPrice": 28394000,
+    "oldNabPrice": 52000000,
+    "unitPrice": 55000000
+  },
+  {
+    "id": "tk-255",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Trần Cao Vân",
+    "segment": "Từ Ngã ba Trần Văn Dư - Trần Cao Vân đến Đường Hùng Vương",
+    "ubndPrice": 28394000,
+    "oldNabPrice": 52000000,
+    "unitPrice": 55000000
+  },
+  {
+    "id": "tk-256",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Trần Cao Vân",
+    "segment": "Từ Đường Hùng Vương đến Đường sắt",
+    "ubndPrice": 24138000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 42000000
+  },
+  {
+    "id": "tk-257",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Trần Cao Vân",
+    "segment": "Từ Đường sắt đến Ngã tư Quốc lộ 40B",
+    "ubndPrice": 20592000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "tk-258",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Phan Châu Trinh",
+    "segment": "Từ Đường Nguyễn Du đến Ngã tư Trần Cao Vân",
+    "ubndPrice": 50723000,
+    "oldNabPrice": 120000000,
+    "unitPrice": 122000000
+  },
+  {
+    "id": "tk-259",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Phan Châu Trinh",
+    "segment": "Từ Ngã tư Trần Cao Vân đến Ngã tư Tôn Đức Thắng - Duy Tân",
+    "ubndPrice": 38254000,
+    "oldNabPrice": 96000000,
+    "unitPrice": 100000000
+  },
+  {
+    "id": "tk-260",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Hùng Vương",
+    "segment": "Từ Đường Trưng Nữ Vương đến Đường Trần Cao Vân",
+    "ubndPrice": 27433000,
+    "oldNabPrice": 55000000,
+    "unitPrice": 60000000
+  },
+  {
+    "id": "tk-261",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Du",
+    "segment": "Từ Đường Trưng Nữ Vương đến Đường Phan Bội Châu",
+    "ubndPrice": 27002000,
+    "oldNabPrice": 60000000,
+    "unitPrice": 62000000
+  },
+  {
+    "id": "tk-262",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Duy Tân",
+    "segment": "Từ Đường Phan Châu Trinh đến Đường Bạch Đằng",
+    "ubndPrice": 23358000,
+    "oldNabPrice": 37000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "tk-263",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Trưng Nữ Vương",
+    "segment": "Từ Đường Phan Tứ đến Đường Lý Thường Kiệt",
+    "ubndPrice": 30932000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 42000000
+  },
+  {
+    "id": "tk-264",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Trưng Nữ Vương",
+    "segment": "Từ Đường Lý Thường Kiệt đến Đường Hà Huy Tập",
+    "ubndPrice": 26275000,
+    "oldNabPrice": 32000000,
+    "unitPrice": 32000000
+  },
+  {
+    "id": "tk-265",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Trưng Nữ Vương",
+    "segment": "Từ Đường Hà Huy Tập đến Đường Nguyễn Hoàng",
+    "ubndPrice": 11592000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-266",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Phan Thanh",
+    "segment": "Trọn đường",
+    "ubndPrice": 18274000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "tk-267",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Đức Cảnh",
+    "segment": "Trọn đường",
+    "ubndPrice": 18274000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "tk-268",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Hoàng Bích Sơn",
+    "segment": "Trọn đường",
+    "ubndPrice": 18274000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "tk-269",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Trần Văn Dư",
+    "segment": "Trọn đường",
+    "ubndPrice": 16070000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "tk-270",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường 24 tháng 3",
+    "segment": "Từ Đường Trần Cao Vân đến Đường Huỳnh Thúc Kháng",
+    "ubndPrice": 18973000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "tk-271",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường 24 tháng 3",
+    "segment": "Từ Đường Huỳnh Thúc Kháng đến Đường ngã ba Hồ Xuân Hương",
+    "ubndPrice": 13532000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 28000000
+  },
+  {
+    "id": "tk-272",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Ngô Quyền",
+    "segment": "Trọn đường",
+    "ubndPrice": 14130000,
+    "oldNabPrice": 22000000,
+    "unitPrice": 24000000
+  },
+  {
+    "id": "tk-273",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Hoàng Diệu",
+    "segment": "Trọn đường",
+    "ubndPrice": 14850000,
+    "oldNabPrice": 22000000,
+    "unitPrice": 24000000
+  },
+  {
+    "id": "tk-274",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Hoàng",
+    "segment": "Từ Đường Trưng Nữ Vương đến Đường Huỳnh Thúc Kháng",
+    "ubndPrice": 9786000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-275",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Hoàng",
+    "segment": "Từ Ngã ba Huỳnh Thúc Kháng đến Ngã tư Trần Cao Vân",
+    "ubndPrice": 13532000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "tk-276",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Đặng Dung",
+    "segment": "Trọn đường",
+    "ubndPrice": 17122000,
+    "oldNabPrice": 27000000,
+    "unitPrice": 27000000
+  },
+  {
+    "id": "tk-277",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Cao Thắng",
+    "segment": "Trọn đường",
+    "ubndPrice": 17122000,
+    "oldNabPrice": 22000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "tk-278",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Thoại Ngọc Hầu",
+    "segment": "Trọn đường",
+    "ubndPrice": 17122000,
+    "oldNabPrice": 22000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "tk-279",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lê Văn Long",
+    "segment": "Trọn đường",
+    "ubndPrice": 14842000,
+    "oldNabPrice": 21000000,
+    "unitPrice": 21000000
+  },
+  {
+    "id": "tk-280",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Phạm Như Xương",
+    "segment": "Trọn đường",
+    "ubndPrice": 18973000,
+    "oldNabPrice": 23000000,
+    "unitPrice": 24000000
+  },
+  {
+    "id": "tk-281",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lê Vĩnh Huy",
+    "segment": "Trọn đường",
+    "ubndPrice": 16788000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-282",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Hồ Xuân Hương",
+    "segment": "Từ Ngã tư Hùng Vương đến Đường 24 tháng 3 nối dài",
+    "ubndPrice": 20899000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "tk-283",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Hồ Xuân Hương",
+    "segment": "Từ Ngã tư Hùng Vương (Nhà khách Tỉnh ủy cũ) đến Đường Nguyễn Hoàng",
+    "ubndPrice": 22464000,
+    "oldNabPrice": 22000000,
+    "unitPrice": 23000000
+  },
+  {
+    "id": "tk-284",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Thành Hãn",
+    "segment": "Trọn đường",
+    "ubndPrice": 15074000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-285",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lê Trung Đình",
+    "segment": "Trọn đường",
+    "ubndPrice": 16788000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-286",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lê Bá Trinh",
+    "segment": "Trọn đường",
+    "ubndPrice": 16788000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-287",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Đặng Thai Mai",
+    "segment": "Trọn đường",
+    "ubndPrice": 12856000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-288",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Huỳnh Lý",
+    "segment": "Trọn đường",
+    "ubndPrice": 12357000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-289",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Đinh Công Trứ",
+    "segment": "Trọn đường",
+    "ubndPrice": 20435000,
+    "oldNabPrice": 55000000,
+    "unitPrice": 55000000
+  },
+  {
+    "id": "tk-290",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lương Đình Thự",
+    "segment": "Trọn đường",
+    "ubndPrice": 22020000,
+    "oldNabPrice": 65000000,
+    "unitPrice": 65000000
+  },
+  {
+    "id": "tk-291",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Hải Triều",
+    "segment": "Trọn đường",
+    "ubndPrice": 14850000,
+    "oldNabPrice": 22000000,
+    "unitPrice": 24000000
+  },
+  {
+    "id": "tk-292",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Ngô Chân Lưu",
+    "segment": "Trọn đường",
+    "ubndPrice": 15920000,
+    "oldNabPrice": 22000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "tk-293",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lê Phụng Hiểu",
+    "segment": "Trọn đường",
+    "ubndPrice": 15685000,
+    "oldNabPrice": 22000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "tk-294",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Tất Thành",
+    "segment": "Từ Phường Phước Hòa (cũ) nút Bạch Đằng đến Đường Phan Châu Trinh",
+    "ubndPrice": 18679000,
+    "oldNabPrice": 0,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "tk-295",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Tất Thành",
+    "segment": "Từ Đường Phan Châu Trinh đến Đường Hùng Vương",
+    "ubndPrice": 27379000,
+    "oldNabPrice": 50000000,
+    "unitPrice": 50000000
+  },
+  {
+    "id": "tk-296",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Tất Thành",
+    "segment": "Từ Đường Hùng Vương đến Đường Lý Thường Kiệt",
+    "ubndPrice": 18973000,
+    "oldNabPrice": 33000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "tk-297",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Tất Thành",
+    "segment": "Từ Phường Trường Xuân (cũ): Nhà bà Lương Thị Lan (KP, Xuân Bắc) đến Nhà ông Nguyễn Cao Vĩnh (KP, Đồng Sim)",
+    "ubndPrice": 13532000,
+    "oldNabPrice": 0,
+    "unitPrice": 28000000
+  },
+  {
+    "id": "tk-298",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Huỳnh Thúc Kháng",
+    "segment": "Từ Đường Bạch Đằng đến Đường Phan Châu Trinh",
+    "ubndPrice": 24643000,
+    "oldNabPrice": 26000000,
+    "unitPrice": 28000000
+  },
+  {
+    "id": "tk-299",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Huỳnh Thúc Kháng",
+    "segment": "Từ Đường Phan Châu Trinh đến Đường Hùng Vương",
+    "ubndPrice": 29169000,
+    "oldNabPrice": 50000000,
+    "unitPrice": 50000000
+  },
+  {
+    "id": "tk-300",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Huỳnh Thúc Kháng",
+    "segment": "Từ Đường Hùng Vương đến Đường Nguyễn Hoàng",
+    "ubndPrice": 24885000,
+    "oldNabPrice": 26000000,
+    "unitPrice": 28000000
+  },
+  {
+    "id": "tk-301",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lê Lợi",
+    "segment": "Từ Đường Nguyễn Du đến Đường Lý Thường Kiệt",
+    "ubndPrice": 27002000,
+    "oldNabPrice": 37000000,
+    "unitPrice": 38000000
+  },
+  {
+    "id": "tk-302",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lê Lợi",
+    "segment": "Từ Đường Lý Thường Kiệt đến Đường Nguyễn Hoàng",
+    "ubndPrice": 23358000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "tk-303",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Đình Chiểu",
+    "segment": "Từ Đường Nguyễn Dục đến Đường Lê Lợi",
+    "ubndPrice": 21007000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "tk-304",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Đình Chiểu",
+    "segment": "Từ Đường Lê Lợi đến Cuối đường",
+    "ubndPrice": 16385000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "tk-305",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Dục",
+    "segment": "Từ Đường Hùng Vương đến Đường Nguyễn Trường Tộ",
+    "ubndPrice": 21343000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "tk-306",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Dục",
+    "segment": "Từ Đường Nguyễn Trường Tộ đến Đường Lý Thường Kiệt",
+    "ubndPrice": 19736000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 34000000
+  },
+  {
+    "id": "tk-307",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Dục",
+    "segment": "Từ Đường Lý Thường Kiệt đến Đường Nguyễn Thị Minh Khai",
+    "ubndPrice": 16656000,
+    "oldNabPrice": 24000000,
+    "unitPrice": 27000000
+  },
+  {
+    "id": "tk-308",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Phan Đăng Lưu",
+    "segment": "Trọn đường",
+    "ubndPrice": 16848000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "tk-309",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Duy Hiệu",
+    "segment": "Trọn đường",
+    "ubndPrice": 16848000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "tk-310",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Trương Định",
+    "segment": "Trọn đường",
+    "ubndPrice": 16848000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "tk-311",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lý Thường Kiệt",
+    "segment": "Từ Đường Trưng Nữ Vương đến Cuối tuyến",
+    "ubndPrice": 24847000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 32000000
+  },
+  {
+    "id": "tk-312",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Thái Học",
+    "segment": "Trọn đường",
+    "ubndPrice": 16683000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "tk-313",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Tiểu La",
+    "segment": "Trọn đường",
+    "ubndPrice": 12876000,
+    "oldNabPrice": 23000000,
+    "unitPrice": 23000000
+  },
+  {
+    "id": "tk-314",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lê Lai",
+    "segment": "Trọn đường",
+    "ubndPrice": 15944000,
+    "oldNabPrice": 19000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-315",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Phạm Văn Xảo",
+    "segment": "Trọn đường",
+    "ubndPrice": 15944000,
+    "oldNabPrice": 19000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-316",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nam Trân",
+    "segment": "Trọn đường",
+    "ubndPrice": 25217000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "tk-317",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Trần Đình Tri",
+    "segment": "Trọn đường",
+    "ubndPrice": 25217000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "tk-318",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Trường Tộ",
+    "segment": "Trọn đường",
+    "ubndPrice": 25217000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "tk-319",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Chu Văn An",
+    "segment": "Trọn đường",
+    "ubndPrice": 25217000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "tk-320",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Mạc Đỉnh Chi",
+    "segment": "Trọn đường",
+    "ubndPrice": 13532000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-321",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Trần Bình Trọng",
+    "segment": "Trọn đường",
+    "ubndPrice": 13118000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-322",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lê Quang Sung",
+    "segment": "Trọn đường",
+    "ubndPrice": 13660000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-323",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Phạm Ngũ Lão",
+    "segment": "Trọn đường",
+    "ubndPrice": 16902000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-324",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Phạm Nhữ Tăng",
+    "segment": "Từ Đường Trần Bình Trọng đến Đường Lê Duẩn",
+    "ubndPrice": 14688000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-325",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Phạm Nhữ Tăng",
+    "segment": "Từ Đường Lê Duẩn đến Đường 7,5m",
+    "ubndPrice": 16196000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-326",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Phạm Nhữ Tăng",
+    "segment": "Từ Đường 7,5m đến Đường Nguyễn Hữu Huân",
+    "ubndPrice": 13219000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-327",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Phong Sắc",
+    "segment": "Trọn đường",
+    "ubndPrice": 16082000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-328",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Thị Minh Khai",
+    "segment": "Trọn đường",
+    "ubndPrice": 11254000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-329",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Văn Cao",
+    "segment": "Trọn đường",
+    "ubndPrice": 14850000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-330",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Cao Sơn Pháo",
+    "segment": "Trọn đường",
+    "ubndPrice": 14619000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-331",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Hoàng Văn Thái",
+    "segment": "Trọn đường",
+    "ubndPrice": 14850000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-332",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Tuệ Tĩnh",
+    "segment": "Trọn đường",
+    "ubndPrice": 14850000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-333",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Bế Văn Đàn",
+    "segment": "Trọn đường",
+    "ubndPrice": 14850000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-334",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lê Chân",
+    "segment": "Trọn đường",
+    "ubndPrice": 14850000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-335",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyên Phi Ỷ Lan",
+    "segment": "Trọn đường",
+    "ubndPrice": 14850000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-336",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn An Ninh",
+    "segment": "Trọn đường",
+    "ubndPrice": 11994000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-337",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Trần Nguyên Hãn",
+    "segment": "Trọn đường",
+    "ubndPrice": 10942000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-338",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Phó Đức Chính",
+    "segment": "Trọn đường",
+    "ubndPrice": 13972000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-339",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Mai Xuân Thưởng",
+    "segment": "Trọn đường",
+    "ubndPrice": 12296000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-340",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Dương Thưởng",
+    "segment": "Trọn đường",
+    "ubndPrice": 17626000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-341",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lương Như Bích",
+    "segment": "Trọn đường",
+    "ubndPrice": 17626000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-342",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Mai Đăng Chơn",
+    "segment": "Trọn đường",
+    "ubndPrice": 17188000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-343",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Hàn Thuyên",
+    "segment": "Trọn đường",
+    "ubndPrice": 15109000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-344",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Hữu Huân",
+    "segment": "Trọn đường",
+    "ubndPrice": 14850000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-345",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lê Phụ Trần",
+    "segment": "Từ Đường Trần Bình Trọng đến Đường Lê Duẩn",
+    "ubndPrice": 16128000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-346",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lê Phụ Trần",
+    "segment": "Từ Đường Lê Duẩn đến Đường Hàn Thuyên",
+    "ubndPrice": 12606000,
+    "oldNabPrice": 14000000,
+    "unitPrice": 15000000
+  },
+  {
+    "id": "tk-347",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lê Phụ Trần",
+    "segment": "Từ Đường Hàn Thuyên đến Đường Hùng Vương vào Đường Trần Nguyên Hãn",
+    "ubndPrice": 17472000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-348",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Đặng Thuỳ Trâm",
+    "segment": "Trọn đường",
+    "ubndPrice": 10732000,
+    "oldNabPrice": 14000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-349",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Trịnh Đình Thảo",
+    "segment": "Trọn đường",
+    "ubndPrice": 10942000,
+    "oldNabPrice": 0,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-350",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lê Duẩn",
+    "segment": "Từ Đường Hùng Vương đến Đường Nguyễn Thái Học",
+    "ubndPrice": 26833000,
+    "oldNabPrice": 0,
+    "unitPrice": 42000000
+  },
+  {
+    "id": "tk-351",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lê Duẩn",
+    "segment": "Từ Đường Nguyễn Thái Học đến Đường Phan Châu Trinh",
+    "ubndPrice": 22292000,
+    "oldNabPrice": 0,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "tk-352",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lê Duẩn",
+    "segment": "Từ Đường Phan Châu Trinh đến Đường Bạch Đằng",
+    "ubndPrice": 25019000,
+    "oldNabPrice": 0,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "tk-353",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Trần Xuân Soạn",
+    "segment": "Trọn đường",
+    "ubndPrice": 15797000,
+    "oldNabPrice": 0,
+    "unitPrice": 21000000
+  },
+  {
+    "id": "tk-354",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Đình Tựu",
+    "segment": "Trọn đường",
+    "ubndPrice": 11002000,
+    "oldNabPrice": 0,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-355",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Điện Biên Phủ",
+    "segment": "Từ Đường Nguyễn Thái Học đến Đường Hùng Vương",
+    "ubndPrice": 15019000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "tk-356",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Điện Biên Phủ",
+    "segment": "Từ Đường Hùng Vương đến Đường Lý Thường Kiệt",
+    "ubndPrice": 14304000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 26000000
+  },
+  {
+    "id": "tk-357",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Điện Biên Phủ",
+    "segment": "Từ Đường Lý Thường Kiệt đến Đường Nguyễn Hoàng",
+    "ubndPrice": 9195000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-358",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Dương Hiển Tiến",
+    "segment": "Trọn đường",
+    "ubndPrice": 10828000,
+    "oldNabPrice": 0,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-359",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Đỗ Thế Chấp (số 24)",
+    "segment": "Từ Đường Huỳnh Thúc Kháng đến Đường Trần Cao Vân",
+    "ubndPrice": 23280000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 31000000
+  },
+  {
+    "id": "tk-360",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Bạch Đằng",
+    "segment": "Từ Đường Lê Duẩn đến Phía Bắc cầu Bàn Thạch",
+    "ubndPrice": 21270000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 38000000
+  },
+  {
+    "id": "tk-361",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Bạch Đằng",
+    "segment": "Từ Phía Bắc cầu Bàn Thạch đến Đường Duy Tân",
+    "ubndPrice": 18308000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "tk-362",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Bà Huyện Thanh Quan",
+    "segment": "Trọn đường",
+    "ubndPrice": 16038000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-363",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Phan Đình Phùng",
+    "segment": "Từ Đường Hoàng Diệu đến Đường Duy Tân",
+    "ubndPrice": 18144000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "tk-364",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Phan Đình Phùng",
+    "segment": "Từ Đường Huỳnh Thúc Kháng đến Đường Hải Triều",
+    "ubndPrice": 16908000,
+    "oldNabPrice": 38000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "tk-365",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Phan Đình Phùng",
+    "segment": "Từ Đường Hải Triều đến Nhà số 66A Phan Đình Phùng - Đinh Công Trứ",
+    "ubndPrice": 19440000,
+    "oldNabPrice": 50000000,
+    "unitPrice": 52000000
+  },
+  {
+    "id": "tk-366",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Phan Đình Phùng",
+    "segment": "Từ Nhà số 66A Phan Đình Phùng - Đinh Công Trứ đến Đường Hoàng Diệu",
+    "ubndPrice": 20736000,
+    "oldNabPrice": 62000000,
+    "unitPrice": 62000000
+  },
+  {
+    "id": "tk-367",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lê Thị Xuyến",
+    "segment": "Từ Đường Phan Châu Trinh đến Đường Nguyễn Du",
+    "ubndPrice": 21314000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 36000000
+  },
+  {
+    "id": "tk-368",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Tôn Đức Thắng",
+    "segment": "Từ Đường sắt đến Ngã tư Trường Xuân (cũ)",
+    "ubndPrice": 14880000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "tk-369",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lê Tấn Trung",
+    "segment": "Trọn đường",
+    "ubndPrice": 10907000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "tk-370",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Phan Văn Định",
+    "segment": "Trọn đường",
+    "ubndPrice": 9086000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "tk-371",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Phan Tốn",
+    "segment": "Trọn đường",
+    "ubndPrice": 6831000,
+    "oldNabPrice": 12000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "tk-372",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Phạm Khôi",
+    "segment": "Trọn đường",
+    "ubndPrice": 6142000,
+    "oldNabPrice": 12000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "tk-373",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Xuân Nhĩ",
+    "segment": "Trọn đường",
+    "ubndPrice": 6954000,
+    "oldNabPrice": 12000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "tk-374",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Đồng Phước Huyến",
+    "segment": "Trọn đường",
+    "ubndPrice": 6523000,
+    "oldNabPrice": 12000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "tk-375",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lê Thiện Trị",
+    "segment": "Đường Lê Thiện Trị (rộng 11,5m)",
+    "ubndPrice": 11674000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 15000000
+  },
+  {
+    "id": "tk-376",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lê Văn Đức",
+    "segment": "Đường Lê Văn Đức (rộng 11,5m)",
+    "ubndPrice": 11674000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 15000000
+  },
+  {
+    "id": "tk-377",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Thành Ý",
+    "segment": "Đường Nguyễn Thành Ý (rộng 11,5m)",
+    "ubndPrice": 11674000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 15000000
+  },
+  {
+    "id": "tk-378",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lê Vĩnh Khanh",
+    "segment": "Đường Lê Vĩnh Khanh (rộng 1,5m)",
+    "ubndPrice": 11674000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 15000000
+  },
+  {
+    "id": "tk-379",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Ngô Huy Diễn",
+    "segment": "Đường Ngô Huy Diễn (rộng11,5m)",
+    "ubndPrice": 11674000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 15000000
+  },
+  {
+    "id": "tk-380",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lương Thúc Kỳ",
+    "segment": "Đường Lương Thúc Kỳ (rộng 11,5m)",
+    "ubndPrice": 11674000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 15000000
+  },
+  {
+    "id": "tk-381",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Trần Huỳnh",
+    "segment": "Đường Trần Huỳnh (rộng 11,5m)",
+    "ubndPrice": 11674000,
+    "oldNabPrice": 0,
+    "unitPrice": 15000000
+  },
+  {
+    "id": "tk-382",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Trần Hoán",
+    "segment": "Đường Trần Hoán (rộng 11,5m)",
+    "ubndPrice": 11674000,
+    "oldNabPrice": 0,
+    "unitPrice": 15000000
+  },
+  {
+    "id": "tk-383",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Trần Phước",
+    "segment": "Đường Trần Phước (rộng 11,5m)",
+    "ubndPrice": 11674000,
+    "oldNabPrice": 0,
+    "unitPrice": 15000000
+  },
+  {
+    "id": "tk-384",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Nguyễn Sinh Sắc",
+    "segment": "Đường Nguyễn Sinh Sắc (rộng 13,5m)",
+    "ubndPrice": 12403000,
+    "oldNabPrice": 0,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "tk-385",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Lê Huy Lưu",
+    "segment": "Trọn đường",
+    "ubndPrice": 7273000,
+    "oldNabPrice": 0,
+    "unitPrice": 10000000
+  },
+  {
+    "id": "tk-386",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Vũ Trọng Hoàng",
+    "segment": "Trọn đường",
+    "ubndPrice": 6470000,
+    "oldNabPrice": 0,
+    "unitPrice": 9000000
+  },
+  {
+    "id": "tk-387",
+    "area": "Tam Kỳ",
+    "ward": "Phường Tam Kỳ",
+    "street": "Đường Trương Công Hy",
+    "segment": "Trọn đường",
+    "ubndPrice": 11002000,
+    "oldNabPrice": 0,
+    "unitPrice": 16000000
+  },
+  {
+    "id": "ha-1",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Cửa Đại",
+    "segment": "Từ Đường Âu Cơ đến Cầu Phước Trạch",
+    "ubndPrice": 38640000,
+    "oldNabPrice": 50000000,
+    "unitPrice": 55000000
+  },
+  {
+    "id": "ha-2",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Cửa Đại",
+    "segment": "Từ Cầu Phước Trạch đến Đường Lê Thánh Tông (Ngân hàng NN)",
+    "ubndPrice": 33783000,
+    "oldNabPrice": 45000000,
+    "unitPrice": 47000000
+  },
+  {
+    "id": "ha-3",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Cửa Đại",
+    "segment": "Từ Ngã tư Lê Thánh Tông đến Đường Trần Nhân Tông (Chùa Nam Quang Tự)",
+    "ubndPrice": 42419000,
+    "oldNabPrice": 51000000,
+    "unitPrice": 60000000
+  },
+  {
+    "id": "ha-4",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Cửa Đại",
+    "segment": "Từ Ngã tư Trần Nhân Tông (nhà ông Bá) đến Giáp phường Hội An",
+    "ubndPrice": 50760000,
+    "oldNabPrice": 60000000,
+    "unitPrice": 70000000
+  },
+  {
+    "id": "ha-5",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Đặng Văn Ngữ",
+    "segment": "Trọn đường",
+    "ubndPrice": 20999000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 43000000
+  },
+  {
+    "id": "ha-6",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Đỗ Đăng Tuyển",
+    "segment": "Trọn đường",
+    "ubndPrice": 25608000,
+    "oldNabPrice": 45000000,
+    "unitPrice": 50000000
+  },
+  {
+    "id": "ha-7",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Hải Thượng Lãn Ông",
+    "segment": "Từ Hai Bà Trưng đến Cuối đường",
+    "ubndPrice": 14196000,
+    "oldNabPrice": 32000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "ha-8",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Huyền Trân Công Chúa",
+    "segment": "Từ Phường Sơn Phong đến Ngã ba đường bê tông nhà ông Lê Viết Thức",
+    "ubndPrice": 47187000,
+    "oldNabPrice": 75000000,
+    "unitPrice": 85000000
+  },
+  {
+    "id": "ha-9",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Huyền Trân Công Chúa",
+    "segment": "Từ Ngã ba đường bê tông nhà ông Lê Viết Thức đến Hết nhà bà Đỗ Thị Lanh",
+    "ubndPrice": 39496000,
+    "oldNabPrice": 65000000,
+    "unitPrice": 75000000
+  },
+  {
+    "id": "ha-10",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Huyền Trân Công Chúa",
+    "segment": "Đoạn còn lại",
+    "ubndPrice": 28735000,
+    "oldNabPrice": 32000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "ha-11",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Lê Đình Thám",
+    "segment": "Trọn đường",
+    "ubndPrice": 28534000,
+    "oldNabPrice": 50000000,
+    "unitPrice": 55000000
+  },
+  {
+    "id": "ha-12",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Lê Thánh Tông",
+    "segment": "Từ Đường Cửa Đại đến Phía Bắc giáp kênh Thủy lợi Hà Châu",
+    "ubndPrice": 24275000,
+    "oldNabPrice": 42000000,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-13",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Lê Thánh Tông",
+    "segment": "Từ Kênh thủy lợi Hà Châu đến Phía Bắc đến hết trạm Biến áp",
+    "ubndPrice": 19874000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "ha-14",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Lê Thánh Tông",
+    "segment": "Từ Trạm Biến áp đến Phía Đông giáp đê Đế Võng",
+    "ubndPrice": 17265000,
+    "oldNabPrice": 26000000,
+    "unitPrice": 26000000
+  },
+  {
+    "id": "ha-15",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Lê Thánh Tông",
+    "segment": "Từ Đường Cửa Đại đến Phía Nam giáp cầu Cẩm Thanh",
+    "ubndPrice": 31373000,
+    "oldNabPrice": 50000000,
+    "unitPrice": 55000000
+  },
+  {
+    "id": "ha-16",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Lý Thái Tổ",
+    "segment": "Từ Đường Hai Bà Trưng đến Giáp phường Hội An",
+    "ubndPrice": 35692000,
+    "oldNabPrice": 60000000,
+    "unitPrice": 62000000
+  },
+  {
+    "id": "ha-17",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Lý Thường Kiệt",
+    "segment": "Từ Phường Sơn Phong (cũ) đến Cuối tuyến giáp đường Trần Nhân Tông",
+    "ubndPrice": 49227000,
+    "oldNabPrice": 90000000,
+    "unitPrice": 100000000
+  },
+  {
+    "id": "ha-18",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Mạc Đỉnh Chi",
+    "segment": "Trọn đường",
+    "ubndPrice": 22695000,
+    "oldNabPrice": 45000000,
+    "unitPrice": 50000000
+  },
+  {
+    "id": "ha-19",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Nguyễn Đình Chiểu",
+    "segment": "Từ Phường Tân An (cũ) đến Đường Lý Thái Tổ",
+    "ubndPrice": 35071000,
+    "oldNabPrice": 45000000,
+    "unitPrice": 50000000
+  },
+  {
+    "id": "ha-20",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Nguyễn Duy Hiệu",
+    "segment": "Từ Phường Hội An đến Ngã tư đường Trần Nhân Tông (nhà ông Thương)",
+    "ubndPrice": 40072000,
+    "oldNabPrice": 80000000,
+    "unitPrice": 85000000
+  },
+  {
+    "id": "ha-21",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Nguyễn Duy Hiệu",
+    "segment": "Từ Ngã tư đường Trần Nhân Tông (nhà ông Thiện) đến Đường Trần Quốc Toản (nhà ông Hiếu)",
+    "ubndPrice": 40945000,
+    "oldNabPrice": 80000000,
+    "unitPrice": 85000000
+  },
+  {
+    "id": "ha-22",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Nguyễn Duy Hiệu",
+    "segment": "Từ Đường Trần Quốc Toản (nhà bà Cửu) đến Đường Lê Thánh Tông",
+    "ubndPrice": 40343000,
+    "oldNabPrice": 80000000,
+    "unitPrice": 85000000
+  },
+  {
+    "id": "ha-23",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Nguyễn Trãi",
+    "segment": "Trọn đường",
+    "ubndPrice": 18651000,
+    "oldNabPrice": 0,
+    "unitPrice": 28000000
+  },
+  {
+    "id": "ha-24",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Phạm Ngũ Lão",
+    "segment": "Từ Đường Cửa Đại kéo về hướng Bắc đến Khu TĐC Sơn Phô 1",
+    "ubndPrice": 25203000,
+    "oldNabPrice": 42000000,
+    "unitPrice": 50000000
+  },
+  {
+    "id": "ha-25",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Phạm Ngũ Lão",
+    "segment": "Từ Đường Cửa Đại kéo về hướng Nam đến Đường Nguyễn Duy Hiệu",
+    "ubndPrice": 22539000,
+    "oldNabPrice": 42000000,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-26",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Phan Đình Phùng",
+    "segment": "Từ Đường Tôn Đức Thắng đến Đường Lý Thái Tổ",
+    "ubndPrice": 21841000,
+    "oldNabPrice": 75000000,
+    "unitPrice": 80000000
+  },
+  {
+    "id": "ha-27",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Phan Đình Phùng",
+    "segment": "Từ Đường Lý Thái Tổ đến Đường Hải Thượng Lãn Ông",
+    "ubndPrice": 19325000,
+    "oldNabPrice": 60000000,
+    "unitPrice": 64000000
+  },
+  {
+    "id": "ha-28",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Tôn Thất Tùng",
+    "segment": "Trọn đường",
+    "ubndPrice": 22311000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 43000000
+  },
+  {
+    "id": "ha-29",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Trần Nhân Tông",
+    "segment": "Từ Mặt cắt 19,5m giáp đường Cửa Đại kéo về hướng Nam đến Nhà ông Lê Công Dũng",
+    "ubndPrice": 32612000,
+    "oldNabPrice": 47000000,
+    "unitPrice": 50000000
+  },
+  {
+    "id": "ha-30",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Trần Nhân Tông",
+    "segment": "Từ Mặt cắt 13,5m giáp nhà ông Lê Công Dũng đến Đường ĐH15",
+    "ubndPrice": 29686000,
+    "oldNabPrice": 45000000,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-31",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Trần Nhân Tông",
+    "segment": "Từ Đường Cửa Đại kéo về phía Bắc đến Đường Lý Thường Kiệt",
+    "ubndPrice": 32810000,
+    "oldNabPrice": 45000000,
+    "unitPrice": 50000000
+  },
+  {
+    "id": "ha-32",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Trần Nhân Tông",
+    "segment": "Từ Đường Lý Thường Kiệt đến Hết khu TĐC đường Trần Nhân Tông",
+    "ubndPrice": 29686000,
+    "oldNabPrice": 45000000,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-33",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Trần Nhân Tông",
+    "segment": "Từ Khu TĐC đường Trần Nhân Tông đến Cuối tuyến",
+    "ubndPrice": 24998000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "ha-34",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Trần Bình Trọng",
+    "segment": "Trọn đường",
+    "ubndPrice": 25203000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-35",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Trần Nhật Duật",
+    "segment": "Từ Đường Cửa Đại đến Đường Nguyễn Duy Hiệu",
+    "ubndPrice": 24060000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "ha-36",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Trần Nhật Duật",
+    "segment": "Từ Đường Cửa Đại đến Hết nhà ông Lê Doãn Vương",
+    "ubndPrice": 21882000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-37",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Trần Nhật Duật",
+    "segment": "Từ Nhà ông Lê Doãn Vương đến Cuối tuyến",
+    "ubndPrice": 17955000,
+    "oldNabPrice": 24000000,
+    "unitPrice": 28000000
+  },
+  {
+    "id": "ha-38",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Trần Quang Khải",
+    "segment": "Trọn đường",
+    "ubndPrice": 34869000,
+    "oldNabPrice": 70000000,
+    "unitPrice": 70000000
+  },
+  {
+    "id": "ha-39",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Trần Quốc Toản",
+    "segment": "Từ Đường Cửa Đại kéo về phía Nam đến Đường Nguyễn Duy Hiệu",
+    "ubndPrice": 26662000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "ha-40",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Trần Quốc Toản",
+    "segment": "Từ Đường Nguyễn Duy Hiệu kéo về phía Nam đến Sông Đò",
+    "ubndPrice": 20243000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 32000000
+  },
+  {
+    "id": "ha-41",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Võ Chí Công",
+    "segment": "Đoạn thuộc phường Cẩm Châu",
+    "ubndPrice": 23876000,
+    "oldNabPrice": 45000000,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-42",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Trần Khát Chân",
+    "segment": "Trọn đường",
+    "ubndPrice": 25342000,
+    "oldNabPrice": 42000000,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-43",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Lê Văn Đức",
+    "segment": "Từ Đường Cửa Đại đến Đường Lý Thường Kiệt - đường vào lò mổ cũ",
+    "ubndPrice": 29978000,
+    "oldNabPrice": 50000000,
+    "unitPrice": 53000000
+  },
+  {
+    "id": "ha-44",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Âu Cơ",
+    "segment": "Từ Đầu tuyến Âu Cơ đến Đường 25m Khu đô thị Phước Trạch Phước Hải giai đoạn 2 (khối Phước Tân)",
+    "ubndPrice": 21712000,
+    "oldNabPrice": 60000000,
+    "unitPrice": 60000000
+  },
+  {
+    "id": "ha-45",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Âu Cơ",
+    "segment": "Đoạn còn lại",
+    "ubndPrice": 14947000,
+    "oldNabPrice": 48000000,
+    "unitPrice": 48000000
+  },
+  {
+    "id": "ha-46",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Lạc Long Quân",
+    "segment": "Trọn đường",
+    "ubndPrice": 19433000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-47",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Phù Đổng Thiên Vương",
+    "segment": "Đoạn qua địa bàn Phước Trạch - Phước Hòa",
+    "ubndPrice": 5676000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "ha-48",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Phù Đổng Thiên Vương",
+    "segment": "Đoạn qua địa bàn Phước Thịnh - Phước Hải",
+    "ubndPrice": 5546000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "ha-49",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Phan Tình",
+    "segment": "Trọn đường",
+    "ubndPrice": 16406000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-50",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Thi Sách",
+    "segment": "Trọn đường",
+    "ubndPrice": 8312000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "ha-51",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Tống Phước Phổ",
+    "segment": "Trọn đường",
+    "ubndPrice": 6664000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "ha-52",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Nguyễn Nho Túy",
+    "segment": "Trọn đường",
+    "ubndPrice": 6805000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "ha-53",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Nguyễn Văn Bổng",
+    "segment": "Trọn đường",
+    "ubndPrice": 6737000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "ha-54",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Đỗ Nhuận",
+    "segment": "Trọn đường",
+    "ubndPrice": 8325000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "ha-55",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Đỗ Trọng Hường",
+    "segment": "Trọn đường",
+    "ubndPrice": 13244000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 27000000
+  },
+  {
+    "id": "ha-56",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Thân Nhân Trung",
+    "segment": "Trọn đường",
+    "ubndPrice": 12844000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 27000000
+  },
+  {
+    "id": "ha-57",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Sư Vạn Hạnh",
+    "segment": "Trọn đường",
+    "ubndPrice": 13822000,
+    "oldNabPrice": 27000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "ha-58",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Sư Vạn Hạnh",
+    "segment": "Trọn đường",
+    "ubndPrice": 20578000,
+    "oldNabPrice": 27000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "ha-59",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Tản Đà",
+    "segment": "Trọn đường",
+    "ubndPrice": 13918000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "ha-60",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Tú Xương",
+    "segment": "Trọn đường",
+    "ubndPrice": 18332000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "ha-61",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Lê Nhân Tông",
+    "segment": "Trọn đường",
+    "ubndPrice": 23024000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-62",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Dương Đình Nghệ",
+    "segment": "Trọn đường",
+    "ubndPrice": 18050000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-63",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Hoàng Sa",
+    "segment": "Trọn đường",
+    "ubndPrice": 18288000,
+    "oldNabPrice": 50000000,
+    "unitPrice": 50000000
+  },
+  {
+    "id": "ha-64",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Tô Hiến Thành",
+    "segment": "Trọn đường",
+    "ubndPrice": 20024000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-65",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Yết Kiêu",
+    "segment": "Trọn đường",
+    "ubndPrice": 18160000,
+    "oldNabPrice": 45000000,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-66",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Lý Đạo Thành",
+    "segment": "Trọn đường",
+    "ubndPrice": 16752000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-67",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Lý Thánh Tông",
+    "segment": "Trọn đường",
+    "ubndPrice": 18252000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-68",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Lê Đại Hành",
+    "segment": "Trọn đường",
+    "ubndPrice": 21713000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "ha-69",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Trương Minh Hùng",
+    "segment": "Trọn đường",
+    "ubndPrice": 17318000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-70",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Mai An Tiêm",
+    "segment": "Trọn đường",
+    "ubndPrice": 17577000,
+    "oldNabPrice": 32000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-71",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Tống Văn Sương",
+    "segment": "Trọn đường",
+    "ubndPrice": 14670000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "ha-72",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Tống Văn Sương",
+    "segment": "Trọn đường",
+    "ubndPrice": 14837000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "ha-73",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Huỳnh Thị Lựu",
+    "segment": "Trọn đường",
+    "ubndPrice": 10214000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "ha-74",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường ĐX 17 (Vạn Lăng)",
+    "segment": "Trọn đường",
+    "ubndPrice": 15790000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "ha-75",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Võ Chí Công",
+    "segment": "Trọn đường",
+    "ubndPrice": 12170000,
+    "oldNabPrice": 32000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-76",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Lăng Bà",
+    "segment": "Trọn đường",
+    "ubndPrice": 11968000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "ha-77",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Thanh Nhứt",
+    "segment": "Trọn đường",
+    "ubndPrice": 9188000,
+    "oldNabPrice": 0,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "ha-78",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Đồng Giá",
+    "segment": "Trọn đường",
+    "ubndPrice": 11968000,
+    "oldNabPrice": 0,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "ha-79",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Võng Nhi 1",
+    "segment": "Đoạn 5.5m",
+    "ubndPrice": 8887000,
+    "oldNabPrice": 0,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "ha-80",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Võng Nhi 1",
+    "segment": "Đoạn 3.5m",
+    "ubndPrice": 7526000,
+    "oldNabPrice": 0,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "ha-81",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Võng Nhi 3",
+    "segment": "Đoạn 5.5m",
+    "ubndPrice": 7928000,
+    "oldNabPrice": 0,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "ha-82",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Võng Nhi 3",
+    "segment": "Đoạn 3.5m",
+    "ubndPrice": 6726000,
+    "oldNabPrice": 0,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "ha-83",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Đồng Khởi",
+    "segment": "Trọn đường",
+    "ubndPrice": 12767000,
+    "oldNabPrice": 22000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "ha-84",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Cây Giá Hạ",
+    "segment": "Trọn đường",
+    "ubndPrice": 11968000,
+    "oldNabPrice": 0,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "ha-85",
+    "area": "Hội An",
+    "ward": "Phường Hội An Đông",
+    "street": "Đường Võng Nhi 2",
+    "segment": "Trọn đường",
+    "ubndPrice": 8359000,
+    "oldNabPrice": 0,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "ha-86",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Đình Chiểu",
+    "segment": "Trọn đường",
+    "ubndPrice": 28513000,
+    "oldNabPrice": 45000000,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-87",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Hai Bà Trưng",
+    "segment": "Từ Đường Nguyễn Tất Thành đến Cống Trà Quế",
+    "ubndPrice": 34360000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-88",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Hai Bà Trưng",
+    "segment": "Từ Cầu An Bàng đến Giáp bãi tắm An Bàng",
+    "ubndPrice": 43571000,
+    "oldNabPrice": 80000000,
+    "unitPrice": 85000000
+  },
+  {
+    "id": "ha-89",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Hai Bà Trưng (Cẩm Hà cũ)",
+    "segment": "Từ Cống Trà Quế đến Đầu cầu An Bàng",
+    "ubndPrice": 21270000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 32000000
+  },
+  {
+    "id": "ha-90",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Lê Hồng Phong",
+    "segment": "Từ Đường Nguyễn Tất Thành đến Trạm bơm cũ",
+    "ubndPrice": 16061000,
+    "oldNabPrice": 50000000,
+    "unitPrice": 55000000
+  },
+  {
+    "id": "ha-91",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Lê Hồng Phong",
+    "segment": "Từ Đường Nguyễn Tất Thành đến Đường Tôn Đức Thắng",
+    "ubndPrice": 18816000,
+    "oldNabPrice": 75000000,
+    "unitPrice": 78000000
+  },
+  {
+    "id": "ha-92",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Lê Hồng Phong",
+    "segment": "Từ Đường Tôn Đức Thắng đến Hết đường Lê Hồng Phong",
+    "ubndPrice": 12230000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-93",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Du",
+    "segment": "Đoạn còn lại",
+    "ubndPrice": 28772000,
+    "oldNabPrice": 90000000,
+    "unitPrice": 95000000
+  },
+  {
+    "id": "ha-94",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Lý Thái Tổ",
+    "segment": "Trọn đường",
+    "ubndPrice": 32526000,
+    "oldNabPrice": 60000000,
+    "unitPrice": 62000000
+  },
+  {
+    "id": "ha-95",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Tất Thành",
+    "segment": "Từ Ngã tư đường 28-3 đến Đường An Dương Vương",
+    "ubndPrice": 20780000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "ha-96",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Tất Thành",
+    "segment": "Từ Đường Lê Hồng Phong đến Ngã tư đường 28-3 (đường K1-K6)",
+    "ubndPrice": 25650000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "ha-97",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Tất Thành",
+    "segment": "Từ Đường Hai Bà Trưng đến Đường Lê Hồng Phong",
+    "ubndPrice": 35000000,
+    "oldNabPrice": 60000000,
+    "unitPrice": 60000000
+  },
+  {
+    "id": "ha-98",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Tôn Đức Thắng",
+    "segment": "Từ Đường Nguyễn Chí Thanh đến Đường Huỳnh Thúc Kháng",
+    "ubndPrice": 14165000,
+    "oldNabPrice": 38000000,
+    "unitPrice": 41000000
+  },
+  {
+    "id": "ha-99",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Tôn Đức Thắng",
+    "segment": "Từ Đường Huỳnh Thúc Kháng đến Đường Lê Hồng Phong",
+    "ubndPrice": 16380000,
+    "oldNabPrice": 42000000,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-100",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Tôn Đức Thắng",
+    "segment": "Từ Đường Lê Hồng Phong đến Đường Hai Bà Trưng",
+    "ubndPrice": 18765000,
+    "oldNabPrice": 44000000,
+    "unitPrice": 50000000
+  },
+  {
+    "id": "ha-101",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Tôn Đức Thắng",
+    "segment": "Từ Đường Hai Bà Trưng đến Đường bê tông Xuân Mỹ",
+    "ubndPrice": 24781000,
+    "oldNabPrice": 55000000,
+    "unitPrice": 65000000
+  },
+  {
+    "id": "ha-102",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Phan Vinh (đường EC)",
+    "segment": "Từ Ngã ba đường Lạc Long Quân (phía Điện Bàn cũ vào Hội An cũ) đến Giáp dự án Năm Sao",
+    "ubndPrice": 32644000,
+    "oldNabPrice": 45000000,
+    "unitPrice": 55000000
+  },
+  {
+    "id": "ha-103",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Phan Vinh (đường EC)",
+    "segment": "Từ Giáp dự án Năm Sao đến Nhà ông Lê Thanh Sang (tổ 2, khối tân Thành)",
+    "ubndPrice": 59185000,
+    "oldNabPrice": 75000000,
+    "unitPrice": 80000000
+  },
+  {
+    "id": "ha-104",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Chu Cẩm Phong",
+    "segment": "Khu TĐC Làng Chài",
+    "ubndPrice": 18730000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 42000000
+  },
+  {
+    "id": "ha-105",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Cao Bá Quát",
+    "segment": "Trọn đường",
+    "ubndPrice": 15196000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-106",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Cao Thắng",
+    "segment": "Trọn đường",
+    "ubndPrice": 18632000,
+    "oldNabPrice": 36000000,
+    "unitPrice": 42000000
+  },
+  {
+    "id": "ha-107",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Chế Lan Viên",
+    "segment": "Trọn đường",
+    "ubndPrice": 14424000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 32000000
+  },
+  {
+    "id": "ha-108",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Chu Văn An",
+    "segment": "Trọn đường",
+    "ubndPrice": 14833000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-109",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Điện Biên Phủ",
+    "segment": "Từ Đường 28-3 đến Hết đường DA khu dân cư Xuân Hà - Tu Lễ",
+    "ubndPrice": 18820000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 42000000
+  },
+  {
+    "id": "ha-110",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Điện Biên Phủ",
+    "segment": "Từ Hết đường DA khu dân cư Xuân Hà - Tu Lễ đến Hết đường 28-3",
+    "ubndPrice": 18061000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 38000000
+  },
+  {
+    "id": "ha-111",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Đinh Tiên Hoàng",
+    "segment": "Trọn đường",
+    "ubndPrice": 28513000,
+    "oldNabPrice": 60000000,
+    "unitPrice": 60000000
+  },
+  {
+    "id": "ha-112",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Đoàn Thị Điểm",
+    "segment": "Trọn đường",
+    "ubndPrice": 14424000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-113",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Hải Thượng Lãn Ông",
+    "segment": "Từ Đường Lê Hồng Phong đến Đường Hai Bà Trưng",
+    "ubndPrice": 13967000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "ha-114",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Hoàng Hữu Nam",
+    "segment": "Trọn đường",
+    "ubndPrice": 14344000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 32000000
+  },
+  {
+    "id": "ha-115",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Huỳnh Lý",
+    "segment": "Trọn đường",
+    "ubndPrice": 15111000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 32000000
+  },
+  {
+    "id": "ha-116",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Huỳnh Ngọc Huệ",
+    "segment": "Trọn đường",
+    "ubndPrice": 13944000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 32000000
+  },
+  {
+    "id": "ha-117",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Huỳnh Thúc Kháng",
+    "segment": "Trọn đường",
+    "ubndPrice": 15274000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 32000000
+  },
+  {
+    "id": "ha-118",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Lê Đình Dương",
+    "segment": "Trọn đường",
+    "ubndPrice": 14224000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 32000000
+  },
+  {
+    "id": "ha-119",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Lê Đình Thám",
+    "segment": "Trọn đường",
+    "ubndPrice": 26662000,
+    "oldNabPrice": 50000000,
+    "unitPrice": 55000000
+  },
+  {
+    "id": "ha-120",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Lê Văn Hiến",
+    "segment": "Trọn đường",
+    "ubndPrice": 14269000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "ha-121",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Lê Văn Hưu",
+    "segment": "Trọn đường",
+    "ubndPrice": 14157000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-122",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Lưu Trọng Lư",
+    "segment": "Trọn đường",
+    "ubndPrice": 18264000,
+    "oldNabPrice": 27000000,
+    "unitPrice": 32000000
+  },
+  {
+    "id": "ha-123",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Mạc Đỉnh Chi",
+    "segment": "Trọn đường",
+    "ubndPrice": 24583000,
+    "oldNabPrice": 50000000,
+    "unitPrice": 50000000
+  },
+  {
+    "id": "ha-124",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Ngô Sĩ Liên",
+    "segment": "Trọn đường",
+    "ubndPrice": 15888000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-125",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Bỉnh Khiêm",
+    "segment": "Trọn đường",
+    "ubndPrice": 15111000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-126",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Công Trứ",
+    "segment": "Trọn đường",
+    "ubndPrice": 21730000,
+    "oldNabPrice": 50000000,
+    "unitPrice": 53000000
+  },
+  {
+    "id": "ha-127",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Đức Cảnh",
+    "segment": "Trọn đường",
+    "ubndPrice": 14412000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 32000000
+  },
+  {
+    "id": "ha-128",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Hiền",
+    "segment": "Trọn đường",
+    "ubndPrice": 24583000,
+    "oldNabPrice": 45000000,
+    "unitPrice": 50000000
+  },
+  {
+    "id": "ha-129",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Phan Đình Phùng",
+    "segment": "Từ Đường Lý Thường Kiệt đến Đường Tôn Đức Thắng",
+    "ubndPrice": 25465000,
+    "oldNabPrice": 75000000,
+    "unitPrice": 80000000
+  },
+  {
+    "id": "ha-130",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Phan Đình Phùng",
+    "segment": "Từ Đường Tôn Đức Thắng đến Đường Lý Thái Tổ",
+    "ubndPrice": 21841000,
+    "oldNabPrice": 60000000,
+    "unitPrice": 65000000
+  },
+  {
+    "id": "ha-131",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Tuân",
+    "segment": "Trọn đường",
+    "ubndPrice": 21062000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "ha-132",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Văn Cừ",
+    "segment": "Trọn đường",
+    "ubndPrice": 12679000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 32000000
+  },
+  {
+    "id": "ha-133",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Văn Trỗi",
+    "segment": "Trọn đường",
+    "ubndPrice": 15111000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 32000000
+  },
+  {
+    "id": "ha-134",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Núi Thành",
+    "segment": "Trọn đường",
+    "ubndPrice": 15111000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 32000000
+  },
+  {
+    "id": "ha-135",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Phạm Ngọc Thạch",
+    "segment": "Trọn đường",
+    "ubndPrice": 15207000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 32000000
+  },
+  {
+    "id": "ha-136",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Phạm Văn Đồng",
+    "segment": "Trọn đường",
+    "ubndPrice": 24995000,
+    "oldNabPrice": 45000000,
+    "unitPrice": 55000000
+  },
+  {
+    "id": "ha-137",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Phan Bá Phiến",
+    "segment": "Trọn đường",
+    "ubndPrice": 19942000,
+    "oldNabPrice": 36000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "ha-138",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Phan Đăng Lưu",
+    "segment": "Trọn đường",
+    "ubndPrice": 15443000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "ha-139",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Phan Thanh",
+    "segment": "Trọn đường",
+    "ubndPrice": 13037000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "ha-140",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Phan Thành Tài",
+    "segment": "Trọn đường",
+    "ubndPrice": 15111000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-141",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Thanh Hóa",
+    "segment": "Trọn đường",
+    "ubndPrice": 17321000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 32000000
+  },
+  {
+    "id": "ha-142",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Thích Quảng Đức",
+    "segment": "Trọn đường",
+    "ubndPrice": 17511000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-143",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Trần Văn Dư",
+    "segment": "Trọn đường",
+    "ubndPrice": 16248000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-144",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Phạm Phú Thứ",
+    "segment": "Trọn đường",
+    "ubndPrice": 10558000,
+    "oldNabPrice": 23000000,
+    "unitPrice": 28000000
+  },
+  {
+    "id": "ha-145",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Thành Ý",
+    "segment": "Trọn đường",
+    "ubndPrice": 12935000,
+    "oldNabPrice": 23000000,
+    "unitPrice": 28000000
+  },
+  {
+    "id": "ha-146",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Lương Thúc Kỳ",
+    "segment": "Trọn đường",
+    "ubndPrice": 11250000,
+    "oldNabPrice": 23000000,
+    "unitPrice": 28000000
+  },
+  {
+    "id": "ha-147",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Trường Sa",
+    "segment": "Đoạn thuộc Khu TĐC Tân Thạnh - Tân Mỹ",
+    "ubndPrice": 17831000,
+    "oldNabPrice": 0,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-148",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Trường Sa",
+    "segment": "Đoạn thuộc Khu TĐC Làng Chài",
+    "ubndPrice": 17720000,
+    "oldNabPrice": 0,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-149",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Đống Đa",
+    "segment": "Trọn đường",
+    "ubndPrice": 12359000,
+    "oldNabPrice": 23000000,
+    "unitPrice": 28000000
+  },
+  {
+    "id": "ha-150",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Hồ Thấu",
+    "segment": "Trọn đường",
+    "ubndPrice": 12359000,
+    "oldNabPrice": 23000000,
+    "unitPrice": 28000000
+  },
+  {
+    "id": "ha-151",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Lạc Long Quân",
+    "segment": "Trọn đường",
+    "ubndPrice": 23002000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 50000000
+  },
+  {
+    "id": "ha-152",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Lam Sơn",
+    "segment": "Trọn đường",
+    "ubndPrice": 12359000,
+    "oldNabPrice": 23000000,
+    "unitPrice": 28000000
+  },
+  {
+    "id": "ha-153",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Mai An Tiêm",
+    "segment": "Trọn đường",
+    "ubndPrice": 17548000,
+    "oldNabPrice": 32000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-154",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bình Than",
+    "segment": "Trọn đường",
+    "ubndPrice": 19052000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-155",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Tuy Nhạc",
+    "segment": "Trọn đường",
+    "ubndPrice": 18523000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-156",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Mai Thúc Loan",
+    "segment": "Trọn đường",
+    "ubndPrice": 14436000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-157",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Khương Hữu Dụng",
+    "segment": "Trọn đường",
+    "ubndPrice": 18730000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "ha-158",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Đặng Thùy Trâm",
+    "segment": "Trọn đường",
+    "ubndPrice": 13476000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 42000000
+  },
+  {
+    "id": "ha-159",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Phạm Trợ",
+    "segment": "Trọn đường",
+    "ubndPrice": 17239000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-160",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Trần Tấn Mới",
+    "segment": "Trọn đường",
+    "ubndPrice": 11958000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-161",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Trương Bút",
+    "segment": "Trọn đường",
+    "ubndPrice": 15889000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-162",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Trần Thị Lý",
+    "segment": "Trọn đường",
+    "ubndPrice": 15573000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-163",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Thái Thị Bôi",
+    "segment": "Trọn đường",
+    "ubndPrice": 11107000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-164",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Hàm Tử",
+    "segment": "Trọn đường",
+    "ubndPrice": 16088000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-165",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Phạm Như Xương",
+    "segment": "Trọn đường",
+    "ubndPrice": 13860000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-166",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Lê Tấn Toán",
+    "segment": "Trọn đường",
+    "ubndPrice": 12823000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-167",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Như Nguyệt",
+    "segment": "Trọn đường",
+    "ubndPrice": 18046000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-168",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Vạn Kiếp",
+    "segment": "Trọn đường",
+    "ubndPrice": 15792000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-169",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Mẹ Thứ",
+    "segment": "Trọn đường",
+    "ubndPrice": 15835000,
+    "oldNabPrice": 32000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-170",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Phan Khôi",
+    "segment": "Trọn đường",
+    "ubndPrice": 13659000,
+    "oldNabPrice": 32000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-171",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Phan Tứ",
+    "segment": "Trọn đường",
+    "ubndPrice": 14084000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-172",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Thuận Yến",
+    "segment": "Trọn đường",
+    "ubndPrice": 17391000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-173",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bùi Giáng",
+    "segment": "Trọn đường",
+    "ubndPrice": 16088000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-174",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Triệu Quốc Đạt",
+    "segment": "Trọn đường",
+    "ubndPrice": 12876000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-175",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Lê Thị Xuyến",
+    "segment": "Trọn đường",
+    "ubndPrice": 11197000,
+    "oldNabPrice": 28000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-176",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Triệu Quang Phục",
+    "segment": "Trọn đường",
+    "ubndPrice": 15235000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "ha-177",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Phùng Hưng",
+    "segment": "Trọn đường",
+    "ubndPrice": 11994000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "ha-178",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Hoàng Châu Ký",
+    "segment": "Trọn đường",
+    "ubndPrice": 16545000,
+    "oldNabPrice": 32000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-179",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Khúc Hạo",
+    "segment": "Trọn đường",
+    "ubndPrice": 14364000,
+    "oldNabPrice": 32000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-180",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Văn Xuân",
+    "segment": "Trọn đường",
+    "ubndPrice": 16417000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "ha-181",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Thạch Lam",
+    "segment": "Trọn đường",
+    "ubndPrice": 10435000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "ha-182",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Mỹ",
+    "segment": "Trọn đường",
+    "ubndPrice": 11510000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "ha-183",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Dương Thị Xuân Quý",
+    "segment": "Trọn đường",
+    "ubndPrice": 18730000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "ha-184",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Khúc Thừa Dụ",
+    "segment": "Trọn đường",
+    "ubndPrice": 20379000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-185",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Vạn Xuân",
+    "segment": "Trọn đường",
+    "ubndPrice": 17940000,
+    "oldNabPrice": 42000000,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-186",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Hàm Rồng",
+    "segment": "Trọn đường",
+    "ubndPrice": 16306000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-187",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Ông Ích Đường",
+    "segment": "Trọn đường",
+    "ubndPrice": 11225000,
+    "oldNabPrice": 37000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "ha-188",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Trần Thuyết",
+    "segment": "Trọn đường",
+    "ubndPrice": 11225000,
+    "oldNabPrice": 37000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "ha-189",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Tuệ Tĩnh",
+    "segment": "Trọn đường",
+    "ubndPrice": 18565000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 42000000
+  },
+  {
+    "id": "ha-190",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Xuân Diệu",
+    "segment": "Trọn đường",
+    "ubndPrice": 16278000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 32000000
+  },
+  {
+    "id": "ha-191",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường 28 Tháng 3",
+    "segment": "Trọn đường",
+    "ubndPrice": 19973000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 42000000
+  },
+  {
+    "id": "ha-192",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường An Dương Vương",
+    "segment": "Từ Ngã tư Thương Tín đến Đường Điện Biên Phủ",
+    "ubndPrice": 11386000,
+    "oldNabPrice": 29000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "ha-193",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường An Dương Vương",
+    "segment": "Từ Đường Điện Biên Phủ đến Đường Hùng Vương",
+    "ubndPrice": 8927000,
+    "oldNabPrice": 27000000,
+    "unitPrice": 28000000
+  },
+  {
+    "id": "ha-194",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bế Văn Đàn",
+    "segment": "Trọn đường",
+    "ubndPrice": 13286000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "ha-195",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bùi Chát",
+    "segment": "Trọn đường",
+    "ubndPrice": 14455000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "ha-196",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Cù Chính Lan",
+    "segment": "Trọn đường",
+    "ubndPrice": 11167000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "ha-197",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Hùng Vương",
+    "segment": "Từ Đường Nguyễn Nghiễm đến An Dương Vương",
+    "ubndPrice": 26514000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-198",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Duy Tân",
+    "segment": "Trọn đường",
+    "ubndPrice": 11866000,
+    "oldNabPrice": 22000000,
+    "unitPrice": 28000000
+  },
+  {
+    "id": "ha-199",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Hoàng Quốc Việt",
+    "segment": "Trọn đường",
+    "ubndPrice": 12701000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "ha-200",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Huỳnh Lắm",
+    "segment": "Trọn đường",
+    "ubndPrice": 12710000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "ha-201",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Lê Độ",
+    "segment": "Trọn đường",
+    "ubndPrice": 10903000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "ha-202",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Lê Trọng Tấn",
+    "segment": "Trọn đường",
+    "ubndPrice": 12144000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "ha-203",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Khuyến",
+    "segment": "Trọn đường",
+    "ubndPrice": 13159000,
+    "oldNabPrice": 22000000,
+    "unitPrice": 26000000
+  },
+  {
+    "id": "ha-204",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Phong Sắc",
+    "segment": "Trọn đường",
+    "ubndPrice": 11166000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "ha-205",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Thị Định",
+    "segment": "Trọn đường",
+    "ubndPrice": 12154000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "ha-206",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Phạm Phán",
+    "segment": "Trọn đường",
+    "ubndPrice": 10148000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "ha-207",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Phan Đình Giót",
+    "segment": "Trọn đường",
+    "ubndPrice": 10988000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "ha-208",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Phan Văn Định",
+    "segment": "Trọn đường",
+    "ubndPrice": 12710000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "ha-209",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Tô Vĩnh Diện",
+    "segment": "Trọn đường",
+    "ubndPrice": 10869000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "ha-210",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Trần Đình Tri",
+    "segment": "Trọn đường",
+    "ubndPrice": 12710000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "ha-211",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Trảng Kèo 1",
+    "segment": "Trọn đường",
+    "ubndPrice": 21634000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "ha-212",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Trảng Kèo 2",
+    "segment": "Trọn đường",
+    "ubndPrice": 16124000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-213",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Trảng Kèo 4",
+    "segment": "Trọn đường",
+    "ubndPrice": 16825000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-214",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Trảng Kèo 3",
+    "segment": "Trọn đường",
+    "ubndPrice": 16930000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-215",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Trảng Kèo 6",
+    "segment": "Trọn đường",
+    "ubndPrice": 14394000,
+    "oldNabPrice": 32000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-216",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bờ Hồ 1",
+    "segment": "Trọn đường",
+    "ubndPrice": 14705000,
+    "oldNabPrice": 45000000,
+    "unitPrice": 50000000
+  },
+  {
+    "id": "ha-217",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bờ Hồ 2",
+    "segment": "Trọn đường",
+    "ubndPrice": 18896000,
+    "oldNabPrice": 45000000,
+    "unitPrice": 50000000
+  },
+  {
+    "id": "ha-218",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bàu Tràm 1",
+    "segment": "Trọn đường",
+    "ubndPrice": 16903000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-219",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Trảng Kèo 5",
+    "segment": "Trọn đường",
+    "ubndPrice": 13002000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-220",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Trảng Kèo 7",
+    "segment": "Trọn đường",
+    "ubndPrice": 14811000,
+    "oldNabPrice": 32000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-221",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Trảng Kèo 8",
+    "segment": "Trọn đường",
+    "ubndPrice": 12976000,
+    "oldNabPrice": 32000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-222",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Trảng Kèo 9",
+    "segment": "Trọn đường",
+    "ubndPrice": 13238000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-223",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bàu Tràm 2",
+    "segment": "Trọn đường",
+    "ubndPrice": 12991000,
+    "oldNabPrice": 32000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-224",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bàu Tràm 3",
+    "segment": "Trọn đường",
+    "ubndPrice": 12487000,
+    "oldNabPrice": 32000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-225",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bàu Tràm 4",
+    "segment": "Trọn đường",
+    "ubndPrice": 15106000,
+    "oldNabPrice": 32000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-226",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Cồn Tập 2",
+    "segment": "Trọn đường",
+    "ubndPrice": 5480000,
+    "oldNabPrice": 17000000,
+    "unitPrice": 20000000
+  },
+  {
+    "id": "ha-227",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bến Trễ 3",
+    "segment": "Trọn đường",
+    "ubndPrice": 5318000,
+    "oldNabPrice": 13000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "ha-228",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bến Trễ 1",
+    "segment": "Trọn đường",
+    "ubndPrice": 5046000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "ha-229",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bến Trễ 2",
+    "segment": "Trọn đường",
+    "ubndPrice": 4796000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "ha-230",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bến Trễ 4",
+    "segment": "Trọn đường",
+    "ubndPrice": 6254000,
+    "oldNabPrice": 13000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "ha-231",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bến Trễ 5",
+    "segment": "Trọn đường",
+    "ubndPrice": 3826000,
+    "oldNabPrice": 13000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "ha-232",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bến Trễ 6",
+    "segment": "Trọn đường",
+    "ubndPrice": 4167000,
+    "oldNabPrice": 13000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "ha-233",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bến Trễ 7",
+    "segment": "Trọn đường",
+    "ubndPrice": 6725000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "ha-234",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bến Trễ 8",
+    "segment": "Trọn đường",
+    "ubndPrice": 6894000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "ha-235",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bến Trễ 9",
+    "segment": "Trọn đường",
+    "ubndPrice": 6322000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "ha-236",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bến Trễ 10",
+    "segment": "Trọn đường",
+    "ubndPrice": 6606000,
+    "oldNabPrice": 14000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "ha-237",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bàu Ốc Hạ 1",
+    "segment": "Trọn đường",
+    "ubndPrice": 7097000,
+    "oldNabPrice": 21000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "ha-238",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Chí Thanh",
+    "segment": "Từ Đường Nguyễn Tất Thành đến Đường Tôn Đức Thắng",
+    "ubndPrice": 17408000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 45000000
+  },
+  {
+    "id": "ha-239",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Chí Thanh",
+    "segment": "Từ Đường Tôn Đức Thắng đến Đường Đoàn Kết",
+    "ubndPrice": 11574000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 38000000
+  },
+  {
+    "id": "ha-240",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Nguyễn Chí Thanh",
+    "segment": "Từ Đường Đoàn Kết đến Đường Đồng Nà 1",
+    "ubndPrice": 10064000,
+    "oldNabPrice": 27000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-241",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Cồn Tập 1",
+    "segment": "Trọn đường",
+    "ubndPrice": 3363000,
+    "oldNabPrice": 14000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "ha-242",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bàu Ốc Thượng",
+    "segment": "Trọn đường",
+    "ubndPrice": 6763000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "ha-243",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Đoàn Kết",
+    "segment": "Trọn đường",
+    "ubndPrice": 11233000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "ha-244",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Đồng Nà 1",
+    "segment": "Từ Cống Đồng Nà đến Hết nhà ông Long",
+    "ubndPrice": 13712000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-245",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Đồng Nà 1",
+    "segment": "Từ Nhà ông Long đến Ranh giới phường Điện Dương (cũ)",
+    "ubndPrice": 7451000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "ha-246",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Trà Quế 1",
+    "segment": "Từ Đường Hai Bà Trưng đến Cống Đồng Nà",
+    "ubndPrice": 8887000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "ha-247",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Đồng Nà 2",
+    "segment": "Trọn đường",
+    "ubndPrice": 13599000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-248",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Cồn Phi",
+    "segment": "Trọn đường",
+    "ubndPrice": 3767000,
+    "oldNabPrice": 12000000,
+    "unitPrice": 15000000
+  },
+  {
+    "id": "ha-249",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Bàu Ốc Hạ 2",
+    "segment": "Trọn đường",
+    "ubndPrice": 7266000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "ha-250",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Cồn Thạnh",
+    "segment": "Trọn đường",
+    "ubndPrice": 8541000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "ha-251",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Phan Ngọc Nhân",
+    "segment": "Trọn đường",
+    "ubndPrice": 15159000,
+    "oldNabPrice": 32000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-252",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Trường Chinh",
+    "segment": "Trọn đường",
+    "ubndPrice": 14424000,
+    "oldNabPrice": 23000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "ha-253",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Văn Tiến Dũng",
+    "segment": "Trọn đường",
+    "ubndPrice": 14424000,
+    "oldNabPrice": 23000000,
+    "unitPrice": 28000000
+  },
+  {
+    "id": "ha-254",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Võ Như Hưng",
+    "segment": "Trọn đường",
+    "ubndPrice": 12710000,
+    "oldNabPrice": 18000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "ha-255",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Võ Văn Kiệt",
+    "segment": "Trọn đường",
+    "ubndPrice": 11952000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 25000000
+  },
+  {
+    "id": "ha-256",
+    "area": "Hội An",
+    "ward": "Phường Hội An Tây",
+    "street": "Đường Xô Viết Nghệ Tĩnh",
+    "segment": "Trọn đường",
+    "ubndPrice": 13319000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "ha-257",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Trần Phú",
+    "segment": "Từ Ngã tư Lê Lợi đến Chùa Cầu",
+    "ubndPrice": 170670000,
+    "oldNabPrice": 260000000,
+    "unitPrice": 300000000
+  },
+  {
+    "id": "ha-258",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Trần Phú",
+    "segment": "Đoạn còn lại",
+    "ubndPrice": 164163000,
+    "oldNabPrice": 260000000,
+    "unitPrice": 280000000
+  },
+  {
+    "id": "ha-259",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Thị Minh Khai",
+    "segment": "Trọn đường",
+    "ubndPrice": 139935000,
+    "oldNabPrice": 190000000,
+    "unitPrice": 210000000
+  },
+  {
+    "id": "ha-260",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Hoàng Diệu",
+    "segment": "Trọn đường",
+    "ubndPrice": 128932000,
+    "oldNabPrice": 170000000,
+    "unitPrice": 180000000
+  },
+  {
+    "id": "ha-261",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Bạch Đằng",
+    "segment": "Trọn đường",
+    "ubndPrice": 128353000,
+    "oldNabPrice": 210000000,
+    "unitPrice": 260000000
+  },
+  {
+    "id": "ha-262",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Lê Lợi",
+    "segment": "Trọn đường",
+    "ubndPrice": 123140000,
+    "oldNabPrice": 220000000,
+    "unitPrice": 260000000
+  },
+  {
+    "id": "ha-263",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Thái Học",
+    "segment": "Từ Ngã tư Lê Lợi đến Hết nhà số 136 Nguyễn Thái Học",
+    "ubndPrice": 95404000,
+    "oldNabPrice": 230000000,
+    "unitPrice": 240000000
+  },
+  {
+    "id": "ha-264",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Thái Học",
+    "segment": "Đoạn còn lại",
+    "ubndPrice": 84964000,
+    "oldNabPrice": 230000000,
+    "unitPrice": 230000000
+  },
+  {
+    "id": "ha-265",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Phan Châu Trinh",
+    "segment": "Từ Đường Hoàng Diệu đến Đường Hai Bà Trưng",
+    "ubndPrice": 117230000,
+    "oldNabPrice": 230000000,
+    "unitPrice": 250000000
+  },
+  {
+    "id": "ha-266",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Phan Châu Trinh",
+    "segment": "Từ Đường Hai Bà Trưng đến Đường Nguyễn Thị Minh Khai",
+    "ubndPrice": 81429000,
+    "oldNabPrice": 180000000,
+    "unitPrice": 190000000
+  },
+  {
+    "id": "ha-267",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Hai Bà Trưng",
+    "segment": "Từ Đường Trần Phú đến Đường Phan Châu Trinh",
+    "ubndPrice": 75038000,
+    "oldNabPrice": 112000000,
+    "unitPrice": 116000000
+  },
+  {
+    "id": "ha-268",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Hai Bà Trưng",
+    "segment": "Từ Đường Phan Châu Trinh đến Đường Nguyễn Tất Thành",
+    "ubndPrice": 79562000,
+    "oldNabPrice": 140000000,
+    "unitPrice": 145000000
+  },
+  {
+    "id": "ha-269",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Tri Phương",
+    "segment": "Bên phải: Đoạn từ số nhà số 02 đến số nhà 118 Bên trái: Đoạn từ số nhà 01 đến số nhà 97",
+    "ubndPrice": 26096000,
+    "oldNabPrice": 50000000,
+    "unitPrice": 55000000
+  },
+  {
+    "id": "ha-270",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Tri Phương",
+    "segment": "Bên phải: Đoạn từ số nhà số 120 đến số nhà 310 Bên trái: Đoạn từ số nhà 99 đến số nhà 279",
+    "ubndPrice": 21546000,
+    "oldNabPrice": 35000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "ha-271",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Tri Phương",
+    "segment": "Bên phải: Đoạn từ số nhà số 312 đến số nhà 404 Bên trái: Đoạn từ số nhà 281 đến số nhà 377",
+    "ubndPrice": 19645000,
+    "oldNabPrice": 32000000,
+    "unitPrice": 36000000
+  },
+  {
+    "id": "ha-272",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Tri Phương",
+    "segment": "Bên phải: Đoạn từ số nhà số 406 đến số nhà 434 Bên trái: Đoạn từ số nhà 379 đến số nhà 403",
+    "ubndPrice": 18710000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 33000000
+  },
+  {
+    "id": "ha-273",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Tri Phương",
+    "segment": "Đoạn còn lại",
+    "ubndPrice": 10703000,
+    "oldNabPrice": 24000000,
+    "unitPrice": 26000000
+  },
+  {
+    "id": "ha-274",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Trần Hưng Đạo",
+    "segment": "Từ Đường Phạm Hồng Thái đến Đường Hai Bà Trưng",
+    "ubndPrice": 100305000,
+    "oldNabPrice": 200000000,
+    "unitPrice": 205000000
+  },
+  {
+    "id": "ha-275",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Trần Hưng Đạo",
+    "segment": "Từ Đường Nguyễn Trường Tộ đến Đường Hùng Vương",
+    "ubndPrice": 69026000,
+    "oldNabPrice": 130000000,
+    "unitPrice": 140000000
+  },
+  {
+    "id": "ha-276",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường 18 Tháng 8",
+    "segment": "Từ Đường Hùng Vương đến Cầu Xã Tang",
+    "ubndPrice": 76172000,
+    "oldNabPrice": 110000000,
+    "unitPrice": 115000000
+  },
+  {
+    "id": "ha-277",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường 18 Tháng 8",
+    "segment": "Từ Cầu Xã Tang đến Cuối tuyến",
+    "ubndPrice": 50245000,
+    "oldNabPrice": 70000000,
+    "unitPrice": 75000000
+  },
+  {
+    "id": "ha-278",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Hùng Vương",
+    "segment": "Từ Đường Trần Hưng Đạo đến Cây xăng Bến xe cũ",
+    "ubndPrice": 82618000,
+    "oldNabPrice": 130000000,
+    "unitPrice": 130000000
+  },
+  {
+    "id": "ha-279",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Hùng Vương",
+    "segment": "Từ Cây xăng Bến xe cũ đến Đường Nguyễn Nghiễm",
+    "ubndPrice": 43615000,
+    "oldNabPrice": 70000000,
+    "unitPrice": 70000000
+  },
+  {
+    "id": "ha-280",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Lý Thường Kiệt",
+    "segment": "Từ Hai Bà Trưng đến Hết nhà số 200 (nhà ông Vũ Liễu - ngã ba Ngô Gia Tự)",
+    "ubndPrice": 59719000,
+    "oldNabPrice": 145000000,
+    "unitPrice": 150000000
+  },
+  {
+    "id": "ha-281",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Lý Thường Kiệt",
+    "segment": "Từ Nhà số 198 đến Cuối tuyến (giáp đường Trần Nhân Tông)",
+    "ubndPrice": 49227000,
+    "oldNabPrice": 90000000,
+    "unitPrice": 100000000
+  },
+  {
+    "id": "ha-282",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Trường Tộ",
+    "segment": "Từ Miếu Ông Cọp đến Hết đường Nguyễn Trường Tộ (bê tông)",
+    "ubndPrice": 18774000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 50000000
+  },
+  {
+    "id": "ha-283",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Trường Tộ",
+    "segment": "Từ Đường Lý Thường Kiệt đến Miếu Ông Cọp",
+    "ubndPrice": 40865000,
+    "oldNabPrice": 80000000,
+    "unitPrice": 84000000
+  },
+  {
+    "id": "ha-284",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Trường Tộ",
+    "segment": "Từ Đường Lý Thường Kiệt đến Đường Trần Hưng Đạo",
+    "ubndPrice": 54856000,
+    "oldNabPrice": 100000000,
+    "unitPrice": 105000000
+  },
+  {
+    "id": "ha-285",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Phạm Hồng Thái",
+    "segment": "Từ Đường Phan Bội Châu đến Đường Trần Hưng Đạo",
+    "ubndPrice": 51792000,
+    "oldNabPrice": 90000000,
+    "unitPrice": 90000000
+  },
+  {
+    "id": "ha-286",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Phạm Hồng Thái",
+    "segment": "Từ Đường Trần Hưng Đạo đến Đường Lý Thường Kiệt",
+    "ubndPrice": 60781000,
+    "oldNabPrice": 105000000,
+    "unitPrice": 105000000
+  },
+  {
+    "id": "ha-287",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Lê Quý Đôn",
+    "segment": "Từ Đường Trần Hưng Đạo đến Ngã tư giáp Trường Tiểu học Cẩm Phô",
+    "ubndPrice": 30798000,
+    "oldNabPrice": 65000000,
+    "unitPrice": 70000000
+  },
+  {
+    "id": "ha-288",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Lê Quý Đôn",
+    "segment": "Từ Ngã tư giáp Trường Tiểu học Cẩm Phô đến Hết đường nhựa",
+    "ubndPrice": 22100000,
+    "oldNabPrice": 52000000,
+    "unitPrice": 56000000
+  },
+  {
+    "id": "ha-289",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Ngô Quyền",
+    "segment": "Từ Đất nhà số 1 (Nam đường), nhà số 2 (Bắc đường) đến Hết đất nhà số 113 (Nam đường), nhà số 118 (Bắc đường)",
+    "ubndPrice": 58677000,
+    "oldNabPrice": 70000000,
+    "unitPrice": 80000000
+  },
+  {
+    "id": "ha-290",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Ngô Quyền",
+    "segment": "Từ Đất nhà số 113 (Nam đường), nhà số 118 (Bắc đường) đến Đường Nguyễn Phúc Tần",
+    "ubndPrice": 37626000,
+    "oldNabPrice": 55000000,
+    "unitPrice": 60000000
+  },
+  {
+    "id": "ha-291",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Phúc Tần",
+    "segment": "Từ Lăng ông Ngọc đến Kiệt 25 Nguyễn Phúc Chu",
+    "ubndPrice": 43577000,
+    "oldNabPrice": 80000000,
+    "unitPrice": 85000000
+  },
+  {
+    "id": "ha-292",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Phúc Tần",
+    "segment": "Đoạn còn lại",
+    "ubndPrice": 35734000,
+    "oldNabPrice": 64000000,
+    "unitPrice": 65000000
+  },
+  {
+    "id": "ha-293",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Lương Như Bích",
+    "segment": "Bên phải: Đoạn từ số nhà số 02 đến số nhà 120 Bên trái: Đoạn từ số nhà 01 đến số nhà 29",
+    "ubndPrice": 19305000,
+    "oldNabPrice": 40000000,
+    "unitPrice": 40000000
+  },
+  {
+    "id": "ha-294",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Lương Như Bích",
+    "segment": "Bên phải: Đoạn từ số nhà 122 đến cuối tuyến Bên trái: Đoạn từ số nhà 31 đến cuối tuyến",
+    "ubndPrice": 14821000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "ha-295",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Khoa",
+    "segment": "Từ Đầu tuyến đến Cầu Thanh Nam",
+    "ubndPrice": 15353000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 28000000
+  },
+  {
+    "id": "ha-296",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Khoa",
+    "segment": "Từ Cầu Thanh Nam đến Hết thửa đất ông Phạm Lắm và ông Phạm Nở",
+    "ubndPrice": 15353000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 28000000
+  },
+  {
+    "id": "ha-297",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Khoa",
+    "segment": "Đoạn còn lại",
+    "ubndPrice": 15369000,
+    "oldNabPrice": 25000000,
+    "unitPrice": 27000000
+  },
+  {
+    "id": "ha-298",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Trung Hà",
+    "segment": "Từ Nhà trưng bày làng nghề đến Hết nhà bà Võ Thị Tiến",
+    "ubndPrice": 9885000,
+    "oldNabPrice": 12000000,
+    "unitPrice": 15000000
+  },
+  {
+    "id": "ha-299",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Trung Hà",
+    "segment": "Từ Nhà văn hóa thôn Trung Hà đến Giáp bãi Duy Phước (cũ)",
+    "ubndPrice": 7077000,
+    "oldNabPrice": 10000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "ha-300",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Kim Bồng Đông",
+    "segment": "Từ Villa Oppa đến Hết nhà bà Nguyễn Thị Bê",
+    "ubndPrice": 8053000,
+    "oldNabPrice": 12000000,
+    "unitPrice": 15000000
+  },
+  {
+    "id": "ha-301",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Kim Bồng Đông",
+    "segment": "Từ Nhà bà Nguyễn Thị Bê đến Nhà ông Nguyễn Đình Thuận",
+    "ubndPrice": 5000000,
+    "oldNabPrice": 12000000,
+    "unitPrice": 13000000
+  },
+  {
+    "id": "ha-302",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Duy Hiệu",
+    "segment": "Từ Ngã tư Phạm Hồng Thái đến Đường Hoàng Diệu",
+    "ubndPrice": 40945000,
+    "oldNabPrice": 80000000,
+    "unitPrice": 100000000
+  },
+  {
+    "id": "ha-303",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Duy Hiệu",
+    "segment": "Đoạn còn lại",
+    "ubndPrice": 33973000,
+    "oldNabPrice": 0,
+    "unitPrice": 80000000
+  },
+  {
+    "id": "ha-304",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Bà Triệu",
+    "segment": "Trọn đường",
+    "ubndPrice": 46463000,
+    "oldNabPrice": 110000000,
+    "unitPrice": 110000000
+  },
+  {
+    "id": "ha-305",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Cao Hồng Lãnh",
+    "segment": "Trọn đường",
+    "ubndPrice": 69353000,
+    "oldNabPrice": 140000000,
+    "unitPrice": 140000000
+  },
+  {
+    "id": "ha-306",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Công Nữ Ngọc Hoa",
+    "segment": "Trọn đường",
+    "ubndPrice": 77896000,
+    "oldNabPrice": 190000000,
+    "unitPrice": 210000000
+  },
+  {
+    "id": "ha-307",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Đào Duy Từ",
+    "segment": "Trọn đường",
+    "ubndPrice": 56761000,
+    "oldNabPrice": 110000000,
+    "unitPrice": 110000000
+  },
+  {
+    "id": "ha-308",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Lê Hồng Phong",
+    "segment": "Từ Đường Nguyễn Tất Thành đến Trạm bơm cũ",
+    "ubndPrice": 16041000,
+    "oldNabPrice": 50000000,
+    "unitPrice": 55000000
+  },
+  {
+    "id": "ha-309",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Du",
+    "segment": "Từ Cầu Quảng Trường đến Đường Nguyễn Nghiễm",
+    "ubndPrice": 54465000,
+    "oldNabPrice": 150000000,
+    "unitPrice": 150000000
+  },
+  {
+    "id": "ha-310",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Huệ",
+    "segment": "Trọn đường",
+    "ubndPrice": 68694000,
+    "oldNabPrice": 150000000,
+    "unitPrice": 160000000
+  },
+  {
+    "id": "ha-311",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Phan Bội Châu",
+    "segment": "Trọn đường",
+    "ubndPrice": 73602000,
+    "oldNabPrice": 125000000,
+    "unitPrice": 130000000
+  },
+  {
+    "id": "ha-312",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Nghiễm",
+    "segment": "Từ Đường Đào Duy Từ đến Đường Nguyễn Du",
+    "ubndPrice": 19573000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 35000000
+  },
+  {
+    "id": "ha-313",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Nghiễm",
+    "segment": "Từ Đường Hùng Vương đến Đường Đào Duy Từ",
+    "ubndPrice": 15661000,
+    "oldNabPrice": 24000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "ha-314",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Tất Thành",
+    "segment": "Từ Đường Hai Bà Trưng đến Đường Lê Hồng Phong",
+    "ubndPrice": 42655000,
+    "oldNabPrice": 60000000,
+    "unitPrice": 65000000
+  },
+  {
+    "id": "ha-315",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Thái Phiên",
+    "segment": "Từ Đường Nguyễn Trường Tộ đến Đường Bà Triệu",
+    "ubndPrice": 52614000,
+    "oldNabPrice": 130000000,
+    "unitPrice": 140000000
+  },
+  {
+    "id": "ha-316",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Thoại Ngọc Hầu",
+    "segment": "Trọn đường",
+    "ubndPrice": 56057000,
+    "oldNabPrice": 135000000,
+    "unitPrice": 140000000
+  },
+  {
+    "id": "ha-317",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Trần Cao Vân",
+    "segment": "Trọn đường",
+    "ubndPrice": 53826000,
+    "oldNabPrice": 90000000,
+    "unitPrice": 105000000
+  },
+  {
+    "id": "ha-318",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Cửa Đại",
+    "segment": "Từ Đường Trần Hưng Đạo đến Hết địa bàn phường Sơn Phong (cũ)",
+    "ubndPrice": 53385000,
+    "oldNabPrice": 60000000,
+    "unitPrice": 75000000
+  },
+  {
+    "id": "ha-319",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Huyền Trân Công Chúa",
+    "segment": "Đoạn thuộc phường Sơn Phong (cũ)",
+    "ubndPrice": 55292000,
+    "oldNabPrice": 75000000,
+    "unitPrice": 80000000
+  },
+  {
+    "id": "ha-320",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Trương Minh Lượng",
+    "segment": "Trọn đường",
+    "ubndPrice": 56988000,
+    "oldNabPrice": 100000000,
+    "unitPrice": 100000000
+  },
+  {
+    "id": "ha-321",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Châu Thượng Văn",
+    "segment": "Trọn đường",
+    "ubndPrice": 90461000,
+    "oldNabPrice": 220000000,
+    "unitPrice": 220000000
+  },
+  {
+    "id": "ha-322",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Châu Thượng Văn (nối dài)",
+    "segment": "Trọn đường",
+    "ubndPrice": 45323000,
+    "oldNabPrice": 70000000,
+    "unitPrice": 80000000
+  },
+  {
+    "id": "ha-323",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Hoàng Văn Thụ",
+    "segment": "Trọn đường",
+    "ubndPrice": 83735000,
+    "oldNabPrice": 170000000,
+    "unitPrice": 180000000
+  },
+  {
+    "id": "ha-324",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường La Hối",
+    "segment": "Trọn đường",
+    "ubndPrice": 47492000,
+    "oldNabPrice": 80000000,
+    "unitPrice": 85000000
+  },
+  {
+    "id": "ha-325",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Lưu Quý Kỳ",
+    "segment": "Trọn đường",
+    "ubndPrice": 36225000,
+    "oldNabPrice": 70000000,
+    "unitPrice": 70000000
+  },
+  {
+    "id": "ha-326",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Ngô Gia Tự",
+    "segment": "Trọn đường",
+    "ubndPrice": 40727000,
+    "oldNabPrice": 100000000,
+    "unitPrice": 105000000
+  },
+  {
+    "id": "ha-327",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Hoàng",
+    "segment": "Trọn đường",
+    "ubndPrice": 69105000,
+    "oldNabPrice": 110000000,
+    "unitPrice": 120000000
+  },
+  {
+    "id": "ha-328",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Phúc Chu",
+    "segment": "Trọn đường",
+    "ubndPrice": 96347000,
+    "oldNabPrice": 180000000,
+    "unitPrice": 180000000
+  },
+  {
+    "id": "ha-329",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Phúc Nguyên",
+    "segment": "Trọn đường",
+    "ubndPrice": 47968000,
+    "oldNabPrice": 70000000,
+    "unitPrice": 75000000
+  },
+  {
+    "id": "ha-330",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Thái Phiên",
+    "segment": "Từ Đường Nguyễn Trường Tộ đến Đường Ngô Gia Tự",
+    "ubndPrice": 40832000,
+    "oldNabPrice": 95000000,
+    "unitPrice": 100000000
+  },
+  {
+    "id": "ha-331",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Tiểu La",
+    "segment": "Trọn đường",
+    "ubndPrice": 84212000,
+    "oldNabPrice": 170000000,
+    "unitPrice": 180000000
+  },
+  {
+    "id": "ha-332",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Trần Quý Cáp",
+    "segment": "Trọn đường",
+    "ubndPrice": 88101000,
+    "oldNabPrice": 170000000,
+    "unitPrice": 180000000
+  },
+  {
+    "id": "ha-333",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Lê Trung Đình",
+    "segment": "Trọn đường",
+    "ubndPrice": 9273000,
+    "oldNabPrice": 20000000,
+    "unitPrice": 22000000
+  },
+  {
+    "id": "ha-334",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Nguyễn Trung Trực",
+    "segment": "Trọn đường",
+    "ubndPrice": 7527000,
+    "oldNabPrice": 16000000,
+    "unitPrice": 18000000
+  },
+  {
+    "id": "ha-335",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Trần Trung Tri",
+    "segment": "Trọn đường",
+    "ubndPrice": 15722000,
+    "oldNabPrice": 30000000,
+    "unitPrice": 30000000
+  },
+  {
+    "id": "ha-336",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Kim Bồng Tây",
+    "segment": "Từ Thôn Triêm Tây đến Hết thôn Phước Trung",
+    "ubndPrice": 8737000,
+    "oldNabPrice": 12000000,
+    "unitPrice": 15000000
+  },
+  {
+    "id": "ha-337",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Kim Bồng Tây",
+    "segment": "Từ Thôn Phước Trung đến Nhà văn hóa thôn Trung Hà",
+    "ubndPrice": 8940000,
+    "oldNabPrice": 15000000,
+    "unitPrice": 17000000
+  },
+  {
+    "id": "ha-338",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Đông Hà 1",
+    "segment": "Trọn đường",
+    "ubndPrice": 6842000,
+    "oldNabPrice": 10000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "ha-339",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Đông Hà 2",
+    "segment": "Trọn đường",
+    "ubndPrice": 6728000,
+    "oldNabPrice": 10000000,
+    "unitPrice": 12000000
+  },
+  {
+    "id": "ha-340",
+    "area": "Hội An",
+    "ward": "Phường Hội An",
+    "street": "Đường Lê Văn Đức",
+    "segment": "Từ Đường Cửa Đại đến Đường Lý Thường Kiệt – đường vào lò mổ cũ",
+    "ubndPrice": 30579000,
+    "oldNabPrice": 50000000,
+    "unitPrice": 53000000
+  }
+]

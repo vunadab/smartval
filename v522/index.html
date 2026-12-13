@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f7fa" id="meta-theme" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SmartVal Pro" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <title>SmartVal Pro v5.2.2 — Thẩm định giá BĐS NAB</title>
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="./css/tailwind.css" />
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body class="pb-40 md:pb-12 transition-colors duration-200">
+
+  <!-- FROSTED GLASS TOP BAR (APPLE HIG) -->
+  <header class="glass sticky top-0 z-30 border-b no-print" style="padding-top: env(safe-area-inset-top);">
+    <div class="max-w-6xl mx-auto px-3.5 md:px-5 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-800 to-brand-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-bold text-[15px] md:text-base tracking-tight whitespace-nowrap">SmartVal Pro</h1>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-50 text-brand-600 dark:bg-brand-500/20 dark:text-blue-300 border border-brand-100 dark:border-blue-400/20 whitespace-nowrap shrink-0">v5.2.2</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Định giá BĐS TP. Đà Nẵng · Khung giá NAB 2026 &amp; Radar 2 km · <span id="hdr-mode-pill">Cục bộ</span></p>
+        </div>
+      </div>
+
+      <!-- DESKTOP SEGMENTED NAV -->
+      <nav class="hidden lg:flex items-center bg-slate-200/70 dark:bg-slate-800/80 p-1 rounded-xl gap-0.5 text-xs font-semibold">
+        <button onclick="switchTab('valuation')" id="nav-d-valuation" class="tab-btn-d px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm">Định giá</button>
+        <button onclick="switchTab('database')" id="nav-d-database" class="tab-btn-d px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">Kho TSSS</button>
+        <button onclick="switchTab('report')" id="nav-d-report" class="tab-btn-d px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">Báo cáo</button>
+        <button onclick="switchTab('history')" id="nav-d-history" class="tab-btn-d px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">Lịch sử</button>
+        <button onclick="switchTab('settings')" id="nav-d-settings" class="tab-btn-d px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">Khung giá &amp; Cloud</button>
+      </nav>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="handleInstallPWA()" id="install-pwa-btn" class="hidden h-9 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1 shadow-sm transition" title="Cài lên màn hình chính">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <span class="hidden sm:inline">Cài App</span>
+        </button>
+        <button onclick="openAuthOrLogout()" id="auth-user-btn" class="hidden h-9 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1" title="Tài khoản đăng nhập">
+          <svg class="w-3.5 h-3.5 text-brand-600 dark:text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="auth-user-label" class="max-w-[76px] truncate hidden sm:inline">User</span>
+        </button>
+        <button onclick="toggleDarkMode()" id="dark-btn" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-amber-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition" title="Chế độ Sáng / Tối">
+          <svg id="icon-moon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg id="icon-sun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <button onclick="newCase()" class="h-9 px-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold flex items-center gap-1.5 shadow-sm hover:opacity-90 transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+          <span>Hồ sơ mới</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-3.5 md:px-5 pt-4">
+
+    <!-- ==================== TAB 1: THẨM ĐỊNH (BENTO GRID) ==================== -->
+    <section id="tab-valuation" class="tab-section space-y-4">
+
+      <!-- BENTO ROW 1: HERO VALUATION + PRICE RANGE BAR -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- HERO CARD -->
+        <div class="lg:col-span-8 hero-card text-white rounded-3xl p-5 md:p-6 flex flex-col justify-between gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="route-mode-badge" class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+                <span>Luồng 1 · Khung giá NAB</span>
+              </span>
+              <span id="confidence-badge" class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/15 text-white border border-white/20">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>Tin cậy —</span>
+              </span>
+            </div>
+
+            <!-- iOS SEGMENTED CONTROL -->
+            <div class="inline-flex bg-black/25 p-0.5 rounded-xl text-[11px] font-semibold border border-white/10">
+              <button onclick="setManualMode('auto')" id="mode-btn-auto" class="px-2.5 py-1 rounded-lg bg-white text-slate-900 shadow-sm transition">Tự động</button>
+              <button onclick="setManualMode('framework')" id="mode-btn-framework" class="px-2.5 py-1 rounded-lg text-slate-200 hover:text-white transition">Khung giá</button>
+              <button onclick="setManualMode('compare')" id="mode-btn-compare" class="px-2.5 py-1 rounded-lg text-slate-200 hover:text-white transition">So sánh</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-[11px] uppercase tracking-widest text-blue-200/80 font-semibold">Tổng giá trị thẩm định đề xuất</div>
+            <div id="kpi-total" class="tnum text-3xl md:text-4xl font-extrabold tracking-tight mt-1">0 đ</div>
+            <div id="kpi-words" class="text-xs text-blue-100/80 mt-1">Chưa đủ dữ liệu</div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 pt-2 border-t border-white/10">
+            <div class="bg-white/10 rounded-2xl px-3 py-2.5">
+              <div class="text-[10px] text-blue-200 font-medium">Đơn giá đất</div>
+              <div id="kpi-unit" class="tnum text-sm md:text-base font-bold text-amber-300 mt-0.5">0 đ/m²</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl px-3 py-2.5">
+              <div class="text-[10px] text-blue-200 font-medium">Giá trị đất + CTXD</div>
+              <div id="kpi-split" class="tnum text-xs md:text-sm font-semibold text-white mt-0.5 truncate">0 / 0</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl px-3 py-2.5">
+              <div class="text-[10px] text-blue-200 font-medium">Hạn mức LTV <span id="kpi-ltv-label">70</span>%</div>
+              <div id="kpi-loan" class="tnum text-sm md:text-base font-bold text-emerald-300 mt-0.5">0 đ</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MINI PRICE RANGE BAR CARD (VISUAL DATA) -->
+        <div class="lg:col-span-4 bento-card p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Định vị giá trong 2 km</span>
+              <span id="range-count-pill" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0 điểm</span>
+            </div>
+            <p id="confidence-reason" class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed"></p>
+          </div>
+
+          <!-- VISUAL RANGE BAR -->
+          <div class="space-y-2 py-1">
+            <div class="relative pt-6 pb-2">
+              <!-- Subject pointer -->
+              <div id="range-pointer" class="absolute top-0 -translate-x-1/2 flex flex-col items-center transition-all duration-300" style="left: 50%;">
+                <span id="range-pointer-val" class="tnum text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-600 text-white shadow-sm whitespace-nowrap">0 tr</span>
+                <div class="w-0 h-0 border-l-[4px] border-r-[4px] border-t-[5px] border-l-transparent border-r-transparent border-t-brand-600"></div>
+              </div>
+              <!-- Track -->
+              <div class="h-2.5 w-full rounded-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-400 relative overflow-visible">
+                <div id="range-median-tick" class="absolute top-1/2 -translate-y-1/2 w-1 h-4 rounded-full bg-slate-900 dark:bg-white shadow" style="left: 50%;" title="Trung vị khu vực"></div>
+              </div>
+            </div>
+            <div class="flex justify-between text-[11px] tnum text-slate-500 dark:text-slate-400 font-medium">
+              <div><span class="block text-[9px] uppercase text-slate-400">Thấp nhất</span><span id="range-min">—</span></div>
+              <div class="text-center"><span class="block text-[9px] uppercase text-slate-400">Trung vị</span><span id="range-med" class="font-bold text-slate-800 dark:text-slate-200">—</span></div>
+              <div class="text-right"><span class="block text-[9px] uppercase text-slate-400">Cao nhất</span><span id="range-max">—</span></div>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button onclick="copyZaloSummary()" class="flex-1 h-9 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span>Copy Zalo</span>
+            </button>
+            <button onclick="saveCurrentValuation()" class="flex-1 h-9 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm transition">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              <span>Lưu hồ sơ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- WARNINGS -->
+      <div id="calc-warnings" class="hidden rounded-2xl px-4 py-3 text-xs space-y-1 border"></div>
+
+      <!-- BENTO ROW 2: MAP (ZILLOW PRICE PILL PINS) + SUBJECT FORM (PROGRESSIVE DISCLOSURE) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+        <!-- MAP FIRST ON RIGHT/TOP -->
+        <div class="lg:col-span-7 lg:order-2 bento-card p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-bold text-sm md:text-base tracking-tight flex items-center gap-2">
+                <svg class="w-4 h-4 text-brand-600 dark:text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>Bản đồ Giá Radar 2 km</span>
+              </h2>
+              <p id="map-stats-line" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Chưa có tọa độ tài sản — dán tọa độ hoặc bấm "Chọn trên bản đồ"</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="toggleSatelliteLayer()" id="sat-toggle-btn" class="h-8 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold flex items-center gap-1 hover:bg-slate-50 dark:hover:bg-slate-700" title="Bật/tắt ảnh Vệ tinh">
+                <svg class="w-3.5 h-3.5 text-sky-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span id="sat-btn-text">Vệ tinh</span>
+              </button>
+              <button onclick="zoomToRiskZone50m()" class="h-8 px-2.5 rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300 text-xs font-semibold flex items-center gap-1" title="Phóng to vòng ranh 30m/50m trên ảnh vệ tinh">
+                <span>Soi 50m</span>
+              </button>
+              <button onclick="useDeviceGPS()" class="h-8 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold flex items-center gap-1 hover:bg-slate-50 dark:hover:bg-slate-700">
+                <svg class="w-3.5 h-3.5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/></svg>
+                <span>GPS</span>
+              </button>
+              <button onclick="startPickSubject()" id="pick-subject-btn" class="h-8 px-2.5 rounded-xl border border-rose-200 dark:border-rose-500/30 bg-white dark:bg-slate-800 text-rose-700 dark:text-rose-300 text-xs font-semibold flex items-center gap-1">
+                <span>Chọn trên bản đồ</span>
+              </button>
+              <button onclick="autoPickWithin2Km()" class="h-8 px-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold flex items-center gap-1 shadow-sm" title="Gợi ý 3 TSSS thị trường gần nhất — chuyên viên phải xác nhận lại">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <span>3 gần nhất</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- COORD INPUT -->
+          <div class="flex gap-2">
+            <div class="relative flex-1">
+              <input id="sub-coord-input" type="text" value="" placeholder="Dán tọa độ (lat, lng) hoặc link Google Maps (dạng đầy đủ)..." class="w-full h-9 pl-3 pr-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs tnum focus:outline-none focus:ring-2 focus:ring-brand-500/30" />
+            </div>
+            <button onclick="applyCoordInput()" class="h-9 px-3.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-xs font-semibold">Định vị</button>
+          </div>
+
+          <!-- MAP CANVAS -->
+          <div class="relative">
+            <div id="radar-map" class="w-full h-80 border border-slate-200/80 dark:border-slate-700/80"></div>
+            <!-- FLOATING LEGEND ON MAP -->
+            <div class="glass absolute bottom-3 left-3 z-[400] px-2.5 py-1.5 rounded-xl border text-[10px] font-semibold flex items-center gap-2.5 shadow-sm">
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-600"></span>TSĐĐ</span>
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-900 dark:bg-slate-200"></span>TSSS</span>
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-violet-700"></span>HS cũ</span>
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-600"></span>Đã chọn</span>
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span>30m/50m</span>
+            </div>
+          </div>
+
+          <!-- RÀ SOÁT KIÊNG KỴ -->
+          <div id="risk-screen-box" class="rounded-2xl p-3 border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-900/60 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span id="risk-status-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+                <span id="risk-status-title" class="text-xs font-bold">Rà soát kiêng kỵ (≥30m mồ mả/đền miếu · ≥50m nghĩa địa)</span>
+              </div>
+              <div class="flex gap-1.5">
+                <button onclick="runRiskScreening(true)" id="risk-scan-btn" class="h-7 px-2.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold hover:bg-slate-100">Quét OSM</button>
+                <button onclick="openAddHazardModal()" class="h-7 px-2.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-semibold">+ Ghim điểm kiêng kỵ</button>
+              </div>
+            </div>
+            <div id="risk-findings-list" class="text-[11px] text-slate-600 dark:text-slate-300 space-y-1"></div>
+            <label class="flex items-start gap-2 pt-1.5 border-t border-slate-200/80 dark:border-slate-800 cursor-pointer select-none">
+              <input id="risk-field-confirm" type="checkbox" onchange="onRiskConfirm()" class="mt-0.5 w-4 h-4 rounded accent-emerald-600 shrink-0" />
+              <span class="text-[11px] text-slate-700 dark:text-slate-300 leading-snug"><b>Xác nhận thực địa:</b> Tôi đã kiểm tra trực tiếp: tài sản không có mồ mả, cách tối thiểu <b>≥ 30m</b> đến mồ mả/nhà thờ/đền miếu và <b>≥ 50m</b> đến khu nghĩa địa/nghĩa trang.</span>
+            </label>
+          </div>
+
+          <!-- FILTER & NEARBY LIST -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl text-[11px] font-semibold">
+              <button onclick="setRadarFilter('all')" id="flt-all" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm text-slate-900 dark:text-white">Tất cả</button>
+              <button onclick="setRadarFilter('comp')" id="flt-comp" class="px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400">TSSS</button>
+              <button onclick="setRadarFilter('old')" id="flt-old" class="px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400">HS cũ</button>
+            </div>
+            <select id="radar-sort" onchange="updateMapAndNearby()" class="h-8 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-semibold">
+              <option value="dist">Gần nhất</option>
+              <option value="sim">Tương đồng nhất</option>
+              <option value="date">Mới nhất</option>
+            </select>
+          </div>
+
+          <div id="nearby-2km-list" class="max-h-44 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200/80 dark:border-slate-800 rounded-2xl"></div>
+        </div>
+        <!-- SUBJECT ASSET FORM (PROGRESSIVE DISCLOSURE) -->
+        <div class="lg:col-span-5 lg:order-1 space-y-3">
+          <!-- CORE INPUTS CARD -->
+          <div class="bento-card p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-bold text-sm md:text-base tracking-tight">Thông tin Tài sản</h2>
+              <div class="flex gap-1.5">
+                <label class="cursor-pointer h-8 px-2.5 rounded-xl bg-brand-50 dark:bg-brand-500/20 text-brand-600 dark:text-blue-300 border border-brand-100 dark:border-blue-400/20 text-xs font-semibold flex items-center gap-1.5 hover:opacity-90">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" x2="17" y1="12" y2="12"/></svg>
+                  <span id="ocr-btn-label">Quét Sổ đỏ</span>
+                  <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleScanSoDo(event)" />
+                </label>
+              </div>
+            </div>
+
+            <div id="ocr-check-banner" class="hidden bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-amber-900 dark:text-amber-200 text-xs rounded-xl p-2.5"></div>
+
+            <div class="space-y-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Tên hồ sơ / Khách hàng</label>
+                <input id="sub-title" type="text" placeholder="Họ tên khách hàng — địa chỉ tài sản" maxlength="160" value="" oninput="onFormChange()" class="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500/30" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Địa bàn</label>
+<select id="sub-area-zone" onchange="onLocationChanged()" class="w-full h-10 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-sm font-semibold"></select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Tên đường / Kiệt</label>
+                  <input id="sub-street" type="text" list="street-suggestions" value="" oninput="onLocationChanged()" placeholder="Gõ tên đường..." class="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-sm font-medium" /><datalist id="street-suggestions"></datalist>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Tổng DT (m²)</label>
+                  <input id="sub-area" type="number" step="0.1" value="" oninput="onFormChange()" class="w-full h-10 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-sm font-bold tnum"  placeholder="0" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Mặt tiền (m)</label>
+                  <input id="sub-front" type="number" step="0.1" value="" oninput="onFormChange()" class="w-full h-10 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-sm font-bold tnum"  placeholder="0" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Đường (m)</label>
+                  <input id="sub-road" type="number" step="0.5" value="" oninput="onFormChange()" class="w-full h-10 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-sm font-bold tnum"  placeholder="0" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLLAPSIBLE: PHÁP LÝ, ĐẤT NN & HÌNH DÁNG -->
+          <details class="bento-card overflow-hidden">
+            <summary class="px-4 py-3 cursor-pointer flex items-center justify-between select-none">
+              <div>
+                <div class="text-xs font-bold">Pháp lý, Sổ đỏ &amp; Đất nông nghiệp</div>
+                <div id="summary-legal" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">—</div>
+              </div>
+              <svg class="chev w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="px-4 pb-4 pt-1 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+              <div class="grid grid-cols-3 gap-2">
+                <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Phường/Xã</label><input id="sub-ward" type="text" value="" oninput="onLocationChanged()" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
+                <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Số tờ</label><input id="sub-to" type="text" value="" oninput="onFormChange()" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs"  placeholder="Tờ số" /></div>
+                <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Số thửa</label><input id="sub-thua" type="text" value="" oninput="onFormChange()" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs"  placeholder="Thửa số" /></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">DT đất NN (m²)</label><input id="sub-agri" type="number" step="0.1" value="0" oninput="onFormChange()" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs tnum" /></div>
+                <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Tỷ lệ quy đổi (%)</label><input id="sub-agri-ratio" type="number" value="30" oninput="onFormChange()" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs tnum" /></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">Hình dáng</label>
+                  <select id="sub-shape" onchange="onFormChange()" class="w-full h-9 px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs">
+                    <option value="Vuông vắn" selected>Vuông vắn</option>
+                    <option value="Nở hậu">Nở hậu</option>
+                    <option value="Lô góc (2 mặt tiền)">Lô góc (2 MT)</option>
+                    <option value="Thóp hậu">Thóp hậu</option>
+                    <option value="Méo / không vuông">Méo / không vuông</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">Pháp lý</label>
+                  <select id="sub-legal" onchange="onFormChange()" class="w-full h-9 px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs">
+                    <option value="Sổ đỏ/Sổ hồng riêng" selected>Sổ đỏ/Sổ hồng riêng</option>
+                    <option value="Đồng sở hữu">Đồng sở hữu</option>
+                    <option value="Đang chờ sổ">Đang chờ sổ</option>
+                    <option value="Giấy tờ khác">Giấy tờ khác</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- COLLAPSIBLE: CÔNG TRÌNH XÂY DỰNG & LTV -->
+          <details class="bento-card overflow-hidden">
+            <summary class="px-4 py-3 cursor-pointer flex items-center justify-between select-none">
+              <div>
+                <div class="text-xs font-bold">Công trình trên đất &amp; Tỷ lệ LTV</div>
+                <div id="summary-build" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Đất trống · LTV 70%</div>
+              </div>
+              <svg class="chev w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="px-4 pb-4 pt-1 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+              <div class="grid grid-cols-3 gap-2">
+                <div class="col-span-2"><label class="block text-[10px] font-semibold text-slate-500 mb-1">Kết cấu công trình</label><input id="sub-structure" type="text" value="" oninput="onFormChange()" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs"  placeholder="VD: Nhà 2 tầng BTCT" /></div>
+                <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">LTV (%)</label><input id="sub-ltv" type="number" min="0" max="100" value="70" oninput="onFormChange()" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs font-bold tnum" /></div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">DT sàn (m²)</label><input id="sub-build-area" type="number" value="" oninput="onFormChange()" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs tnum" /></div>
+                <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Đơn giá (đ)</label><input id="sub-build-cost" type="number" value="" oninput="onFormChange()" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs tnum" /></div>
+                <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Chất lượng (%)</label><input id="sub-build-qual" type="number" value="100" oninput="onFormChange()" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs tnum" /></div>
+              </div>
+            </div>
+          </details>
+
+          <!-- COLLAPSIBLE: ẢNH HIỆN TRẠNG THỰC ĐỊA -->
+          <details class="bento-card overflow-hidden">
+            <summary class="px-4 py-3 cursor-pointer flex items-center justify-between select-none">
+              <div>
+                <div class="text-xs font-bold">Ảnh hiện trạng thực địa (<span id="photo-count">0</span>/6)</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Đính kèm vào Phụ lục ảnh của Báo cáo</div>
+              </div>
+              <svg class="chev w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="px-4 pb-4 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+              <label class="cursor-pointer w-full h-9 rounded-xl border border-dashed border-slate-300 dark:border-slate-600 flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                <span>Chọn hoặc chụp ảnh thực địa</span>
+                <input type="file" accept="image/*" multiple class="hidden" onchange="handleFieldPhotos(event)" />
+              </label>
+              <div id="photo-gallery" class="grid grid-cols-3 gap-2"></div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- BENTO ROW 3: BRANCH 1 (KHUNG GIÁ NAB + 3 BẢNG HỆ SỐ HẺM) -->
+      <div id="panel-framework" class="bento-card p-4 md:p-5 border-emerald-500/30 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </span>
+            <div>
+              <h2 class="font-bold text-sm md:text-base">Khung giá chuẩn NAB 2026 (Định giá nhanh)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Tự tra 727 đoạn đường TP. Đà Nẵng (Tam Kỳ · Hội An) &amp; tính hệ số hẻm theo Quy định NAB</p>
+            </div>
+          </div>
+          <button onclick="switchTab('report')" class="h-8 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Xem Báo cáo nhanh</button>
+        </div>
+
+        <div id="fw-notice" class="hidden rounded-xl px-3 py-2 text-xs border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 text-amber-900 dark:text-amber-200"></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="md:col-span-2">
+            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Đoạn đường khớp Khung giá NAB 2026 (phải chọn đúng đoạn)</label>
+            <select id="fw-segment" onchange="onFwSegmentChange()" class="w-full h-10 px-3 rounded-xl border border-emerald-300/80 dark:border-emerald-500/40 bg-emerald-50/40 dark:bg-emerald-950/30 text-sm font-semibold"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Vị trí / Độ rộng hẻm chính</label>
+            <select id="fw-position" onchange="recalc()" class="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-sm font-semibold">
+              <option value="vt1" selected>VT1 — Mặt tiền đường chính (100%)</option>
+              <option value="vt2_7">VT2 — Hẻm chính ≥ 7m</option>
+              <option value="vt2_5">VT2 — Hẻm chính ≥ 5m đến &lt; 7m</option>
+              <option value="vt3_4">VT3 — Hẻm chính ≥ 4m đến &lt; 5m</option>
+              <option value="vt3_3">VT3 — Hẻm chính ≥ 3m đến &lt; 4m</option>
+              <option value="vt4_2">VT4 — Hẻm chính ≥ 2m đến &lt; 3m</option>
+              <option value="vt4_1">VT4 — Hẻm chính &lt; 2m</option>
+              <option value="no_access">Không có đường vào (Giá Nhà nước)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- ALLEY SUB-CONTROLS (SHOWN ONLY FOR VT2 - VT4) -->
+        <div id="fw-alley-controls" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 rounded-2xl bg-brand-50/50 dark:bg-brand-500/10 border border-brand-100 dark:border-blue-400/20">
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Kết cấu mặt hẻm</label>
+            <select id="fw-surface" onchange="recalc()" class="w-full h-9 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium">
+              <option value="1.0" selected>Nhựa / xi măng / bê tông (×1,00)</option>
+              <option value="0.85">Hẻm đất / sỏi đá (×0,85)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Loại hẻm (Bảng 4 — Hẻm phụ)</label>
+            <select id="fw-suballey" onchange="recalc()" class="w-full h-9 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium">
+              <option value="1.0" selected>Nằm trên hẻm chính (×1,00)</option>
+              <option value="0.90">Hẻm phụ ≥ 5m (×0,90)</option>
+              <option value="0.85">Hẻm phụ ≥ 3m – &lt; 5m (×0,85)</option>
+              <option value="0.80">Hẻm phụ &lt; 3m (×0,80)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Khoảng cách tới mặt tiền đường</label>
+            <select id="fw-distance" onchange="recalc()" class="w-full h-9 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium">
+              <option value="1.0" selected>≤ 50m (×1,00)</option>
+              <option value="0.95">&gt; 50m đến 100m (×0,95)</option>
+              <option value="0.90">&gt; 100m đến 200m (×0,90)</option>
+              <option value="0.85">&gt; 200m đến 400m (×0,85)</option>
+              <option value="0.80">&gt; 400m đến 1000m (×0,80)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-0.5 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800">
+            <span class="text-slate-500 dark:text-slate-400">Giá NAB 2026 (VT1)</span>
+            <div id="fw-base-unit" class="tnum font-bold text-sm mt-0.5">0 đ/m²</div>
+            <div id="fw-ref-prices" class="tnum text-[10px] text-slate-500 mt-0.5">UBND: — · Hiện hành: —</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800">
+            <span class="text-slate-500 dark:text-slate-400">Công thức hệ số NAB áp dụng</span>
+            <div id="fw-factor-note" class="tnum font-bold text-sm text-emerald-600 dark:text-emerald-400 mt-0.5">VT1 (100%)</div>
+            <div id="fw-factor-detail" class="tnum text-[10px] text-slate-500 mt-0.5">Mặt tiền đường chính</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800">
+            <span class="text-slate-500 dark:text-slate-400">So với trung vị 2 km</span>
+            <div id="fw-market-check" class="tnum font-bold text-sm text-brand-600 dark:text-blue-400 mt-0.5">—</div>
+            <div class="text-[10px] text-slate-500 mt-0.5">Đối chiếu mặt bằng thị trường</div>
+          </div>
+        </div>
+      </div>
+      <!-- BRANCH 2: COMPACT TSSS CARDS (TAP TO OPEN iOS BOTTOM SHEET) -->
+      <div id="panel-compare" class="hidden bento-card p-4 md:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-bold text-sm md:text-base">Tài sản so sánh &amp; Điều chỉnh (Ngoài Khung giá NAB)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Cần đủ 3 TSSS. Chạm từng thẻ để điều chỉnh các yếu tố và XÁC NHẬN tỷ lệ (gợi ý tự động chỉ mang tính tham khảo)</p>
+          </div>
+          <button onclick="reSuggestAllAdjustments()" class="h-8 px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800">Gợi ý lại % (ghi đè)</button>
+        </div>
+        <div id="comp-slots-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 2: KHO TSSS ==================== -->
+    <section id="tab-database" class="tab-section hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 bento-card p-4 space-y-3">
+          <h2 class="font-bold text-base">Thêm TSSS vào kho</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Mỗi TSSS phải có <b>tọa độ thật</b>, <b>giá</b>, <b>diện tích</b> và <b>ngày thông tin</b>. App không tự điền giá trị còn thiếu — dữ liệu AI/bóc tách chỉ được điền sẵn vào form để chuyên viên kiểm tra và xác nhận.</p>
+          <div class="grid grid-cols-1 gap-2">
+            <button onclick="openCompModal()" class="h-10 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold">+ Nhập tay TSSS</button>
+            <label class="cursor-pointer h-10 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5">
+              <span id="fb-img-btn">Quét ảnh chụp FB / Zalo (AI)</span>
+              <input type="file" accept="image/*" class="hidden" onchange="handleFacebookScreenshot(event)" />
+            </label>
+          </div>
+          <textarea id="ai-listing-input" rows="4" maxlength="2000" placeholder="Hoặc dán chữ tin rao bán (Facebook / Batdongsan / Zalo)..." class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-sm"></textarea>
+          <button onclick="parseListingText()" class="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-600 text-xs font-semibold">Bóc tách tin rao → mở form kiểm tra</button>
+          <div id="dup-alert" class="hidden rounded-xl p-3 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-amber-900 dark:text-amber-200 text-xs"></div>
+        </div>
+        <div class="lg:col-span-7 bento-card p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-bold text-base">Kho dữ liệu (<span id="db-count" class="tnum">0</span>)</h2>
+            <input id="db-search" type="text" placeholder="Tìm đường, phường..." oninput="renderDatabaseList()" class="h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs w-48" />
+          </div>
+          <div id="db-list" class="space-y-2 max-h-[560px] overflow-y-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: BÁO CÁO / TỜ TRÌNH ==================== -->
+    <section id="tab-report" class="tab-section hidden space-y-4">
+      <div class="bento-card p-4 space-y-3 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 id="report-header-title" class="font-bold text-base">Tờ trình kết quả định giá</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Bản in gồm Tờ trình + Phụ lục 1 (xác định giá trị) + Phụ lục 2 (kết quả) + Phụ lục 3 (vị trí, hình ảnh)</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="regenReport(true)" class="h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">Tạo lại từ dữ liệu</button>
+            <button onclick="copyZaloSummary()" class="h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">Copy Zalo</button>
+            <button onclick="exportToWord()" class="h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">Tải Word (.doc)</button>
+            <button onclick="printReportSafe()" class="h-9 px-3.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold">In / Lưu PDF</button>
+          </div>
+        </div>
+        <div id="report-checklist" class="text-xs space-y-1"></div>
+        <div class="space-y-1.5">
+          <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">Nhận xét của chuyên viên (in vào mục IV của Tờ trình)</label>
+          <textarea id="report-comment" rows="5" maxlength="1500" oninput="onCommentInput()" placeholder="Nhận xét khách quan về tài sản, pháp lý, quy hoạch, tính thanh khoản, các lưu ý..." class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-sm"></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="draftCommentFacts()" class="h-8 px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">Điền tóm tắt số liệu</button>
+            <button onclick="generateAIComment()" id="ai-cmt-btn" class="h-8 px-3 rounded-xl bg-brand-600 text-white text-xs font-semibold">AI gợi ý nhận xét</button>
+          </div>
+        </div>
+      </div>
+      <div id="print-area" contenteditable="true" class="bg-white text-slate-900 rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200 max-w-4xl mx-auto text-sm leading-relaxed"></div>
+    </section>
+
+    <!-- ==================== TAB 4: LỊCH SỬ ==================== -->
+    <section id="tab-history" class="tab-section hidden space-y-4">
+      <div class="bento-card p-4 space-y-3">
+        <div>
+          <h2 class="font-bold text-base">Lịch sử hồ sơ đã lưu</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Hồ sơ đã lưu hiện thành thẻ giá tím (HS cũ) trên bản đồ Radar. HS cũ là giá thẩm định, không phải giá giao dịch thị trường.</p>
+        </div>
+        <div id="history-list" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: KHUNG GIÁ NAB & CLOUD ==================== -->
+    <section id="tab-settings" class="tab-section hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bento-card p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-bold text-base">Khung giá chuẩn NAB 2026</h2>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Tách riêng 2 vùng · Lọc theo Phường &amp; Tìm nhanh tên đường</p>
+            </div>
+            <span id="fw-count-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 tnum whitespace-nowrap shrink-0">0 đoạn</span>
+          </div>
+
+          <!-- REGION SEGMENTED TABS: TAM KỲ vs HỘI AN -->
+          <div class="grid grid-cols-2 bg-slate-100 dark:bg-slate-800/90 p-1 rounded-xl gap-1 text-xs font-bold">
+            <button onclick="setFwRegion('Tam Kỳ')" id="fw-reg-tk" class="py-2 px-3 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm flex items-center justify-center gap-1.5 transition">
+              <span>Tam Kỳ</span>
+              <span id="fw-reg-tk-cnt" class="tnum text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">0</span>
+            </button>
+            <button onclick="setFwRegion('Hội An')" id="fw-reg-ha" class="py-2 px-3 rounded-lg text-slate-500 dark:text-slate-400 flex items-center justify-center gap-1.5 transition">
+              <span>Hội An</span>
+              <span id="fw-reg-ha-cnt" class="tnum text-[10px] px-1.5 py-0.2 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">0</span>
+            </button>
+          </div>
+
+          <!-- WARD FILTER PILLS (DYNAMIC PER REGION) -->
+          <div id="fw-ward-pills" class="flex flex-wrap gap-1.5"></div>
+
+          <!-- INSTANT SEARCH INPUT (WARD / STREET / SEGMENT) -->
+          <div class="relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>
+            <input id="fw-search-input" type="text" oninput="renderFrameworkPreview()" placeholder="Tìm tên đường, đoạn đường, phường (không dấu)..." class="w-full h-10 pl-9 pr-8 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-brand-500/30" />
+            <button onclick="clearFwSearch()" id="fw-search-clear" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-bold flex items-center justify-center">✕</button>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 px-0.5">
+            <span id="fw-filter-stat">Đang hiển thị 0 đoạn đường</span>
+            <span class="text-brand-600 dark:text-blue-400 font-medium">Chạm "Định giá" để chọn nhanh</span>
+          </div>
+
+          <!-- FILTERED LIST -->
+          <div id="fw-table-preview" class="max-h-80 overflow-y-auto border border-slate-200 dark:border-slate-800 rounded-xl divide-y divide-slate-100 dark:divide-slate-800 text-xs"></div>
+
+          <!-- IMPORT / TEMPLATE FOOTER -->
+          <div id="fw-import-bar" class="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2">
+            <label class="cursor-pointer h-9 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5">
+              <span>Import Excel / JSON</span>
+              <input type="file" accept=".xlsx,.xls,.json" class="hidden" onchange="handleImportFrameworkExcel(event)" />
+            </label>
+            <span id="fw-import-note" class="text-[11px] text-slate-500 dark:text-slate-400 self-center"></span>
+          </div>
+        </div>
+
+        <div class="bento-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-bold text-base">Kết nối Cloud &amp; Cấu hình</h2>
+            <span id="cloud-status-pill" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Cục bộ</span>
+          </div>
+          <div id="role-line" class="text-[11px] text-slate-500 dark:text-slate-400"></div>
+          <div class="space-y-2.5">
+            <div><label class="block text-[11px] font-semibold text-slate-500 mb-1">Đơn vị / Chi nhánh</label><input id="cfg-org" type="text" maxlength="160" value="NGÂN HÀNG TMCP NAM Á — CHI NHÁNH QUẢNG NAM" onchange="saveLocalConfig()" class="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
+            <div><label class="block text-[11px] font-semibold text-slate-500 mb-1">Chuyên viên lập (in vào Tờ trình)</label><input id="cfg-appraiser" type="text" maxlength="120" placeholder="Họ tên — chức danh" onchange="saveLocalConfig()" class="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
+            <div><label class="block text-[11px] font-semibold text-slate-500 mb-1">Gemini API Key <span id="gemini-scope" class="font-normal"></span></label><input id="cfg-gemini" type="password" autocomplete="off" placeholder="AIzaSy..." class="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
+            <label class="flex items-center gap-2 text-xs font-medium"><input id="cfg-use-time" type="checkbox" checked onchange="saveTimeFactor()" class="w-4 h-4" /> Dùng yếu tố điều chỉnh "Thời điểm" (Admin; tắt nếu biểu mẫu NAB không có)</label>
+            <div><label class="block text-[11px] font-semibold text-slate-500 mb-1">Gemini model</label><input id="cfg-gemini-model" type="text" autocomplete="off" placeholder="gemini-2.5-flash" class="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="saveAiConfig()" id="save-ai-btn" class="h-9 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold">Lưu cấu hình AI</button>
+            <button onclick="resyncCloud()" class="h-9 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">Tải lại từ Cloud</button>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">Ảnh sổ đỏ / ảnh tin rao khi quét sẽ được gửi tới Google Gemini. Chỉ dùng khi quy định bảo mật thông tin khách hàng của NAB cho phép; app luôn yêu cầu xác nhận trước mỗi phiên.</p>
+          <div id="learned-neg-box" class="p-3 rounded-xl bg-violet-50 dark:bg-violet-500/10 border border-violet-200 dark:border-violet-500/20 text-xs text-violet-900 dark:text-violet-200"></div>
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2">
+            <button onclick="clearLocalData()" class="h-9 px-3 rounded-xl border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-semibold">Xóa dữ liệu lưu trên máy này</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- STICKY SUMMARY BAR (iPhone) -->
+  <div id="sticky-summary" class="lg:hidden fixed bottom-[62px] inset-x-3 z-20 glass border rounded-2xl px-3.5 py-2 shadow-lg flex items-center justify-between no-print">
+    <div>
+      <div class="flex items-center gap-1.5">
+        <span id="sticky-mode" class="text-[10px] font-bold uppercase text-brand-600 dark:text-blue-400">Khung NAB</span>
+        <span id="sticky-conf" class="text-[10px] font-semibold px-1.5 py-0.2 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">Tin cậy —</span>
+      </div>
+      <div id="sticky-total" class="tnum text-sm font-extrabold">0 đ</div>
+    </div>
+    <div class="text-right">
+      <div id="sticky-unit" class="tnum text-xs font-bold text-slate-900 dark:text-white">0 đ/m²</div>
+      <div id="sticky-loan" class="tnum text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">Vay: 0 đ</div>
+    </div>
+  </div>
+
+  <!-- FROSTED GLASS BOTTOM NAV (iOS STYLE) -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 glass border-t z-30 grid grid-cols-5 pt-2 pb-2 text-[10px] font-semibold no-print" style="padding-bottom: max(8px, env(safe-area-inset-bottom));">
+    <button onclick="switchTab('valuation')" id="nav-m-valuation" class="flex flex-col items-center gap-0.5 text-brand-600 dark:text-blue-400">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>Định giá</span>
+    </button>
+    <button onclick="switchTab('database')" id="nav-m-database" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+      <span>Kho TSSS</span>
+    </button>
+    <button onclick="switchTab('report')" id="nav-m-report" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+      <span>Báo cáo</span>
+    </button>
+    <button onclick="switchTab('history')" id="nav-m-history" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>Lịch sử</span>
+    </button>
+    <button onclick="switchTab('settings')" id="nav-m-settings" class="flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Khung giá</span>
+    </button>
+  </nav>
+
+  <!-- iOS BOTTOM SHEET: ADJUSTMENT SLIDERS FOR TSSS -->
+  <div id="adj-sheet" onclick="closeAdjSheet()" class="hidden fixed inset-0 bg-slate-950/50 backdrop-blur-[2px] z-50 flex items-end md:items-center justify-center p-0 md:p-4 sheet-overlay">
+    <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#111a2e] w-full max-w-md rounded-t-3xl md:rounded-3xl p-5 space-y-4 shadow-2xl border-t md:border border-slate-200 dark:border-slate-700 sheet-panel max-h-[85vh] overflow-y-auto">
+      <div class="w-10 h-1 bg-slate-300 dark:bg-slate-600 rounded-full mx-auto md:hidden"></div>
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div id="sheet-title" class="font-bold text-base">Điều chỉnh TSSS</div>
+          <div id="sheet-sub" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Kéo thanh trượt hoặc bấm +/- để tinh chỉnh</div>
+        </div>
+        <button onclick="closeAdjSheet()" class="h-8 px-3 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">Đóng</button>
+      </div>
+      <div id="sheet-summary" class="grid grid-cols-2 gap-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/70 text-xs"></div>
+      <div id="sheet-info" class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug"></div>
+      <div id="sheet-sliders" class="space-y-3.5"></div>
+      <button onclick="confirmAdjSheet()" id="sheet-confirm-btn" class="w-full h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">Xác nhận tỷ lệ điều chỉnh</button>
+    </div>
+  </div>
+
+  <!-- COMP MODAL -->
+  <div id="comp-modal" class="hidden fixed inset-0 bg-slate-950/55 backdrop-blur-[2px] z-[60] flex items-end md:items-center justify-center p-0 md:p-4">
+    <div class="bg-white dark:bg-[#111a2e] w-full max-w-lg rounded-t-3xl md:rounded-3xl p-5 space-y-3 shadow-2xl border border-slate-200 dark:border-slate-700 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="cm-title" class="font-bold text-base">Thêm TSSS</h3>
+        <button onclick="closeCompModal()" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800">Đóng</button>
+      </div>
+      <div id="cm-ai-banner" class="hidden rounded-xl p-2.5 text-xs bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-amber-900 dark:text-amber-200"></div>
+      <input type="hidden" id="cm-id" />
+      <div class="grid grid-cols-2 gap-2">
+        <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Nguồn thông tin</label><select id="cm-source" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs"></select></div>
+        <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Ngày thông tin *</label><input id="cm-date" type="date" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
+        <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Địa bàn</label><select id="cm-zone" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs"></select></div>
+        <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Phường / Xã</label><input id="cm-ward" type="text" maxlength="80" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
+        <div class="col-span-2"><label class="block text-[10px] font-semibold text-slate-500 mb-1">Tên đường / Kiệt *</label><input id="cm-street" type="text" maxlength="120" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
+        <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Diện tích đất (m²) *</label><input id="cm-land" type="number" step="0.1" min="0" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
+        <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Mặt tiền (m)</label><input id="cm-front" type="number" step="0.1" min="0" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
+        <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Đường rộng (m)</label><input id="cm-road" type="number" step="0.5" min="0" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
+        <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Hình dáng</label><select id="cm-shape" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs"></select></div>
+        <div class="col-span-2"><label class="block text-[10px] font-semibold text-slate-500 mb-1">Pháp lý</label><select id="cm-legal" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs"></select></div>
+        <div class="col-span-2"><label class="block text-[10px] font-semibold text-slate-500 mb-1">Giá chào / giá bán (đồng) *</label><input id="cm-ask" type="number" step="1000000" min="0" oninput="cmMoneyHint()" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
+        <div id="cm-ask-hint" class="col-span-2 text-[11px] text-slate-500 -mt-1 tnum"></div>
+        <div class="col-span-2"><label class="block text-[10px] font-semibold text-slate-500 mb-1">Giá thương lượng (đồng, nếu biết)</label><input id="cm-neg" type="number" step="1000000" min="0" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
+        <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">DT sàn công trình (m²)</label><input id="cm-barea" type="number" step="0.1" min="0" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
+        <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Đơn giá xây dựng (đ/m²)</label><input id="cm-bcost" type="number" step="100000" min="0" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
+        <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Chất lượng còn lại (%)</label><input id="cm-bqual" type="number" min="0" max="100" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
+        <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Độ tin cậy nguồn (1–5)</label><select id="cm-rel" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs"><option value="1">1 — Thấp</option><option value="2">2</option><option value="3" selected>3 — Trung bình</option><option value="4">4</option><option value="5">5 — Cao</option></select></div>
+        <div class="col-span-2"><label class="block text-[10px] font-semibold text-slate-500 mb-1">Tọa độ TSSS (lat, lng) *</label><div class="flex gap-1.5"><input id="cm-coord" type="text" placeholder="15.5741, 108.4755" class="flex-1 h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs tnum" /></div></div>
+        <div class="col-span-2 flex flex-wrap gap-1.5 -mt-1">
+          <button onclick="cmUseSubjectCoord()" class="h-8 px-2.5 rounded-lg border border-slate-300 dark:border-slate-600 text-[11px] font-semibold">Dùng tọa độ TSĐG</button>
+          <button onclick="cmUseGps()" class="h-8 px-2.5 rounded-lg border border-slate-300 dark:border-slate-600 text-[11px] font-semibold">GPS hiện tại</button>
+          <button onclick="startPickComp()" class="h-8 px-2.5 rounded-lg border border-slate-300 dark:border-slate-600 text-[11px] font-semibold">Chọn trên bản đồ</button>
+        </div>
+        <div class="col-span-2"><label class="block text-[10px] font-semibold text-slate-500 mb-1">Ghi chú nguồn (link / SĐT / người cung cấp)</label><input id="cm-note" type="text" maxlength="300" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
+      </div>
+      <div id="cm-error" class="hidden text-xs text-rose-600 dark:text-rose-400 font-medium" role="alert"></div>
+      <button onclick="saveCompFromModal()" class="w-full h-10 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold">Lưu TSSS</button>
+    </div>
+  </div>
+
+  <!-- FIREBASE AUTH LOGIN OVERLAY (SHOWN WHEN FIREBASE IS CONFIGURED & USER NOT LOGGED IN) -->
+  <div id="auth-overlay" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[60] flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#111a2e] w-full max-w-sm rounded-3xl p-6 space-y-4 shadow-2xl border border-slate-200 dark:border-slate-700">
+      <div class="text-center space-y-1.5">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-brand-800 to-brand-600 text-white flex items-center justify-center shadow-md">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+        </div>
+        <h2 class="font-extrabold text-lg">SmartVal Pro v5.2.2</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Đăng nhập tài khoản nội bộ để tải Khung giá NAB 2026 &amp; kho TSSS</p>
+      </div>
+      <div class="space-y-2.5">
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 mb-1">Email nhân viên</label>
+          <input id="login-email" type="email" autocomplete="username" placeholder="ten@namabank.com.vn" class="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-sm" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 mb-1">Mật khẩu</label>
+          <input id="login-pass" type="password" autocomplete="current-password" placeholder="••••••••" onkeydown="if(event.key==='Enter') doFirebaseLogin()" class="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-sm" />
+        </div>
+        <div id="login-error" class="hidden text-xs text-rose-600 dark:text-rose-400 font-medium" role="alert"></div>
+        <button onclick="doFirebaseLogin()" id="login-submit-btn" class="w-full h-10 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm transition">Đăng nhập</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- iOS INSTALL GUIDE MODAL -->
+  <div id="ios-install-modal" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 bg-slate-950/55 backdrop-blur-[2px] z-[60] flex items-end md:items-center justify-center p-0 md:p-4">
+    <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#111a2e] w-full max-w-sm rounded-t-3xl md:rounded-3xl p-5 space-y-3 shadow-2xl border border-slate-200 dark:border-slate-700">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base">Cài SmartVal Pro lên iPhone</h3>
+        <button onclick="document.getElementById('ios-install-modal').classList.add('hidden')" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800">Đóng</button>
+      </div>
+      <ol class="text-xs text-slate-600 dark:text-slate-300 space-y-2 list-decimal pl-4">
+        <li>Mở trang này bằng trình duyệt <b>Safari</b> trên iPhone.</li>
+        <li>Chạm vào biểu tượng <b>Chia sẻ</b> (hình ô vuông có mũi tên hướng lên) ở thanh dưới cùng.</li>
+        <li>Cuộn xuống chọn <b>Thêm vào Màn hình chính (Add to Home Screen)</b> → bấm <b>Thêm</b>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ADD INTERNAL HAZARD POINT MODAL -->
+  <div id="hazard-modal" onclick="closeAddHazardModal()" class="hidden fixed inset-0 bg-slate-950/55 backdrop-blur-[2px] z-[60] flex items-end md:items-center justify-center p-0 md:p-4">
+    <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#111a2e] w-full max-w-sm rounded-t-3xl md:rounded-3xl p-5 space-y-3.5 shadow-2xl border border-slate-200 dark:border-slate-700">
+      <div class="w-10 h-1 bg-slate-300 dark:bg-slate-600 rounded-full mx-auto md:hidden"></div>
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base">Ghim điểm kiêng kỵ thực địa</h3>
+        <button onclick="closeAddHazardModal()" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800">Đóng</button>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400">Lưu vào kho chung để cảnh báo cho cả phòng khi có hồ sơ rơi vào vùng cấm 30m / 50m.</p>
+      <div class="space-y-2.5">
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 mb-1">Loại đối tượng</label>
+          <select id="hz-type" class="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-sm font-semibold">
+            <option value="cemetery">Khu nghĩa địa / Nghĩa trang (Cấm &lt; 50m)</option>
+            <option value="grave">Mồ mả lẻ trong khu dân cư (Cấm &lt; 30m)</option>
+            <option value="religious">Nhà thờ / Chùa / Đền miếu / Nhà thờ tộc (Cấm &lt; 30m)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 mb-1">Mô tả / Tên điểm</label>
+          <input id="hz-name" type="text" placeholder="VD: Cụm mộ cuối kiệt 45, Miếu xóm, Nghĩa trang..." class="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-sm" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 mb-1">Tọa độ điểm kiêng kỵ (lat, lng)</label>
+          <div class="flex gap-2"><input id="hz-coord" type="text" placeholder="15.5741, 108.4755" class="flex-1 h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs tnum" /><button onclick="startPickHazard()" class="h-9 px-3 rounded-xl border border-slate-300 dark:border-slate-600 text-xs font-semibold shrink-0">Chọn trên bản đồ</button></div>
+        </div>
+        <button onclick="saveInternalHazard()" class="w-full h-10 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm">Lưu &amp; Cảnh báo toàn phòng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[70] hidden bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl max-w-[92vw] text-center" role="status"></div>
+
+  <!-- PICK-ON-MAP BANNER -->
+  <div id="pick-banner" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-[65] bg-rose-600 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl items-center gap-3">
+    <span id="pick-banner-text">Chạm vào bản đồ để chọn vị trí</span>
+    <button onclick="cancelPick()" class="px-2 py-0.5 rounded-full bg-white/20">Hủy</button>
+  </div>
+
+  <script src="./vendor/firebase-app-compat.js"></script>
+  <script src="./vendor/firebase-auth-compat.js"></script>
+  <script src="./vendor/firebase-database-compat.js"></script>
+  <script src="./js/firebase-config.js"></script>
+  <script src="./vendor/leaflet/leaflet.js"></script>
+  <script src="./vendor/xlsx.full.min.js"></script>
+  <script src="./js/core.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/map.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/report.js"></script>
+</body>
+</html>
