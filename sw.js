@@ -1,4 +1,4 @@
-const CACHE = 'smartval-pro-v522-shell';
+const CACHE = 'smartval-pro-v523-shell';
 const SHELL = ['./', './index.html', './manifest.json', './css/tailwind.css', './css/app.css', './js/core.js', './js/app.js', './js/map.js', './js/data.js', './js/report.js', './js/firebase-config.js',
   './vendor/leaflet/leaflet.js', './vendor/leaflet/leaflet.css', './vendor/xlsx.full.min.js', './vendor/firebase-app-compat.js', './vendor/firebase-auth-compat.js', './vendor/firebase-database-compat.js',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
