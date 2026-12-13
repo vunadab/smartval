@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#f5f7fa" id="meta-theme" />
+  <meta name="theme-color" content="#0075BB" id="meta-theme" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
-  <title>SmartVal Pro v5.4.0 — Thẩm định giá BĐS NAB</title>
+  <title>SmartVal Pro v6.1.0 — Thẩm định giá BĐS NAB</title>
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
   <link rel="stylesheet" href="./css/tailwind.css" />
   <link rel="stylesheet" href="./css/app.css" />
@@ -20,16 +20,16 @@
 <body class="pb-40 md:pb-12 transition-colors duration-200">
 
   <!-- FROSTED GLASS TOP BAR (APPLE HIG) -->
-  <header class="glass sticky top-0 z-30 border-b no-print" style="padding-top: env(safe-area-inset-top);">
+  <header class="app-header glass sticky top-0 z-30 no-print" style="padding-top: env(safe-area-inset-top);">
     <div class="max-w-6xl mx-auto px-3.5 md:px-5 h-14 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-800 to-brand-600 text-white flex items-center justify-center shadow-sm shrink-0">
+        <div class="w-9 h-9 rounded-md bg-brand-600 text-white flex items-center justify-center shrink-0">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <h1 class="font-bold text-[15px] md:text-base tracking-tight whitespace-nowrap">SmartVal Pro</h1>
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-50 text-brand-600 dark:bg-brand-500/20 dark:text-blue-300 border border-brand-100 dark:border-blue-400/20 whitespace-nowrap shrink-0">v5.4.0</span>
+            <span class="hidden sm:inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-50 text-brand-600 dark:bg-brand-500/20 dark:text-blue-300 border border-brand-100 dark:border-blue-400/20 whitespace-nowrap shrink-0">v6.1.0</span>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Định giá BĐS TP. Đà Nẵng · Khung giá NAB 2026 &amp; Radar 2 km · <span id="hdr-mode-pill">Cục bộ</span></p>
         </div>
@@ -73,7 +73,7 @@
       <!-- BENTO ROW 1: HERO VALUATION + PRICE RANGE BAR -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <!-- HERO CARD -->
-        <div class="lg:col-span-8 hero-card text-white rounded-3xl p-5 md:p-6 flex flex-col justify-between gap-4">
+        <div class="lg:col-span-8 hero-card text-white rounded-lg p-5 md:p-6 flex flex-col justify-between gap-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
               <span id="route-mode-badge" class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30">
@@ -96,7 +96,7 @@
 
           <div>
             <div class="text-[11px] uppercase tracking-widest text-blue-200/80 font-semibold">Tổng giá trị thẩm định đề xuất</div>
-            <div id="kpi-total" class="tnum text-3xl md:text-4xl font-extrabold tracking-tight mt-1">0 đ</div>
+            <div id="kpi-total" class="tnum text-3xl md:text-4xl font-bold tracking-tight mt-1">0 đ</div>
             <div id="kpi-words" class="text-xs text-blue-100/80 mt-1">Chưa đủ dữ liệu</div>
           </div>
 
@@ -362,10 +362,22 @@
                 <div class="col-span-2"><label class="block text-[10px] font-semibold text-slate-500 mb-1">Kết cấu công trình</label><input id="sub-structure" type="text" value="" oninput="onFormChange()" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs"  placeholder="VD: Nhà 2 tầng BTCT" /></div>
                 <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">LTV (%)</label><input id="sub-ltv" type="number" min="0" max="100" value="70" oninput="onFormChange()" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs font-bold tnum" /></div>
               </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 mb-1">Công trình trên đất</label>
+                <select id="sub-build-status" onchange="onFormChange()" class="w-full h-9 px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs font-semibold">
+                  <option value="none">Đất trống (không có công trình)</option>
+                  <option value="registered">Có công trình — đã hoàn công, đã lên sổ</option>
+                  <option value="unregistered">Có công trình — chưa hoàn công / chưa lên sổ</option>
+                </select>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">NAB chỉ định giá công trình khi đã hoàn công và đã ghi trên sổ.</p>
+              </div>
+              <div id="sub-build-note" class="hidden rounded-lg p-2 text-[11px] bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-amber-900 dark:text-amber-200">Công trình chưa hoàn công / chưa lên sổ: <b>không tính giá trị công trình</b>, chỉ định giá quyền sử dụng đất.</div>
+              <div id="sub-build-fields" class="hidden space-y-2.5">
               <div class="grid grid-cols-3 gap-2">
                 <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">DT sàn (m²)</label><input id="sub-build-area" type="number" value="" oninput="onFormChange()" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs tnum" /></div>
                 <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Đơn giá (đ)</label><input id="sub-build-cost" type="number" value="" oninput="onFormChange()" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs tnum" /></div>
                 <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Chất lượng (%)</label><input id="sub-build-qual" type="number" value="100" oninput="onFormChange()" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs tnum" /></div>
+              </div>
               </div>
             </div>
           </details>
@@ -635,6 +647,8 @@
     </section>
   </main>
 
+  <footer class="no-print max-w-6xl mx-auto px-4 pt-2 pb-24 md:pb-8 text-center text-[11px] text-slate-500 dark:text-slate-400"><span class="slogan">Ngân hàng Đẹp - Dịch vụ Tốt</span> · SmartVal Pro v6.1.0 · Nam A Bank – Chi nhánh Quảng Nam</footer>
+
   <!-- STICKY SUMMARY BAR (iPhone) -->
   <div id="sticky-summary" class="lg:hidden fixed bottom-[62px] inset-x-3 z-20 glass border rounded-2xl px-3.5 py-2 shadow-lg flex items-center justify-between no-print">
     <div>
@@ -642,7 +656,7 @@
         <span id="sticky-mode" class="text-[10px] font-bold uppercase text-brand-600 dark:text-blue-400">Khung NAB</span>
         <span id="sticky-conf" class="text-[10px] font-semibold px-1.5 py-0.2 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">Tin cậy —</span>
       </div>
-      <div id="sticky-total" class="tnum text-sm font-extrabold">0 đ</div>
+      <div id="sticky-total" class="tnum text-sm font-bold">0 đ</div>
     </div>
     <div class="text-right">
       <div id="sticky-unit" class="tnum text-xs font-bold text-slate-900 dark:text-white">0 đ/m²</div>
@@ -675,8 +689,8 @@
   </nav>
 
   <!-- iOS BOTTOM SHEET: ADJUSTMENT SLIDERS FOR TSSS -->
-  <div id="adj-sheet" onclick="closeAdjSheet()" class="hidden fixed inset-0 bg-slate-950/50 backdrop-blur-[2px] z-50 flex items-end md:items-center justify-center p-0 md:p-4 sheet-overlay">
-    <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#111a2e] w-full max-w-md rounded-t-3xl md:rounded-3xl p-5 space-y-4 shadow-2xl border-t md:border border-slate-200 dark:border-slate-700 sheet-panel max-h-[85vh] overflow-y-auto">
+  <div id="adj-sheet" onclick="closeAdjSheet()" class="hidden fixed inset-0 bg-slate-950/50 z-50 flex items-end md:items-center justify-center p-0 md:p-4 sheet-overlay">
+    <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#132231] w-full max-w-md rounded-t-3xl md:rounded-3xl p-5 space-y-4 shadow-2xl border-t md:border border-slate-200 dark:border-slate-700 sheet-panel max-h-[85vh] overflow-y-auto">
       <div class="w-10 h-1 bg-slate-300 dark:bg-slate-600 rounded-full mx-auto md:hidden"></div>
       <div class="flex items-start justify-between gap-2">
         <div>
@@ -693,8 +707,8 @@
   </div>
 
   <!-- COMP MODAL -->
-  <div id="comp-modal" class="hidden fixed inset-0 bg-slate-950/55 backdrop-blur-[2px] z-[60] flex items-end md:items-center justify-center p-0 md:p-4">
-    <div class="bg-white dark:bg-[#111a2e] w-full max-w-lg rounded-t-3xl md:rounded-3xl p-5 space-y-3 shadow-2xl border border-slate-200 dark:border-slate-700 max-h-[92vh] overflow-y-auto">
+  <div id="comp-modal" class="hidden fixed inset-0 bg-slate-950/55 z-[60] flex items-end md:items-center justify-center p-0 md:p-4">
+    <div class="bg-white dark:bg-[#132231] w-full max-w-lg rounded-t-3xl md:rounded-3xl p-5 space-y-3 shadow-2xl border border-slate-200 dark:border-slate-700 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="cm-title" class="font-bold text-base">Thêm TSSS</h3>
         <button onclick="closeCompModal()" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800">Đóng</button>
@@ -707,17 +721,21 @@
         <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Địa bàn</label><select id="cm-zone" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs"></select></div>
         <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Phường / Xã</label><input id="cm-ward" type="text" maxlength="80" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
         <div class="col-span-2"><label class="block text-[10px] font-semibold text-slate-500 mb-1">Tên đường / Kiệt *</label><input id="cm-street" type="text" maxlength="120" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
-        <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Diện tích đất (m²) *</label><input id="cm-land" type="number" step="0.1" min="0" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
+        <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Diện tích đất (m²) *</label><input id="cm-land" oninput="cmCalcHint()" type="number" step="0.1" min="0" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
         <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Mặt tiền (m)</label><input id="cm-front" type="number" step="0.1" min="0" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
+        <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Trong đó: đất KHÔNG phải đất ở — CLN/NN… (m²)</label><input id="cm-agri" type="number" step="0.1" min="0" value="0" oninput="cmCalcHint()" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs tnum" /></div>
+        <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Tỷ lệ quy đổi đất NN → đất ở (%)</label><input id="cm-agri-ratio" type="number" min="0" max="100" value="30" oninput="cmCalcHint()" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs tnum" /></div>
         <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Đường rộng (m)</label><input id="cm-road" type="number" step="0.5" min="0" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
         <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Hình dáng</label><select id="cm-shape" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs"></select></div>
         <div class="col-span-2"><label class="block text-[10px] font-semibold text-slate-500 mb-1">Pháp lý</label><select id="cm-legal" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs"></select></div>
         <div class="col-span-2"><label class="block text-[10px] font-semibold text-slate-500 mb-1">Giá chào / giá bán (đồng) *</label><input id="cm-ask" type="number" step="1000000" min="0" oninput="cmMoneyHint()" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
         <div id="cm-ask-hint" class="col-span-2 text-[11px] text-slate-500 -mt-1 tnum"></div>
+        <div id="cm-calc-hint" class="col-span-2 text-[11px] rounded-lg p-2 bg-brand-50 dark:bg-brand-500/10 border border-brand-100 dark:border-blue-400/20 text-slate-700 dark:text-slate-200 tnum hidden"></div>
         <div class="col-span-2"><label class="block text-[10px] font-semibold text-slate-500 mb-1">Giá thương lượng (đồng, nếu biết)</label><input id="cm-neg" type="number" step="1000000" min="0" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
-        <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">DT sàn công trình (m²)</label><input id="cm-barea" type="number" step="0.1" min="0" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
-        <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Đơn giá xây dựng (đ/m²)</label><input id="cm-bcost" type="number" step="100000" min="0" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
-        <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Chất lượng còn lại (%)</label><input id="cm-bqual" type="number" min="0" max="100" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
+        <div class="col-span-2"><label class="block text-[10px] font-semibold text-slate-500 mb-1">Công trình trên đất của TSSS</label><select id="cm-bstatus" onchange="cmBuildUi()" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs font-semibold"><option value="none">Đất trống (không có công trình)</option><option value="registered">Có công trình — đã hoàn công, đã lên sổ</option><option value="unregistered">Có công trình — chưa hoàn công / chưa lên sổ</option></select></div>
+        <div class="cm-bfield"><label class="block text-[10px] font-semibold text-slate-500 mb-1">DT sàn công trình (m²)</label><input id="cm-barea" oninput="cmCalcHint()" type="number" step="0.1" min="0" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
+        <div class="cm-bfield"><label class="block text-[10px] font-semibold text-slate-500 mb-1">Đơn giá xây dựng (đ/m²)</label><input id="cm-bcost" oninput="cmCalcHint()" type="number" step="100000" min="0" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
+        <div class="cm-bfield"><label class="block text-[10px] font-semibold text-slate-500 mb-1">Chất lượng còn lại (%)</label><input id="cm-bqual" oninput="cmCalcHint()" type="number" min="0" max="100" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs" /></div>
         <div><label class="block text-[10px] font-semibold text-slate-500 mb-1">Độ tin cậy nguồn (1–5)</label><select id="cm-rel" class="w-full h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs"><option value="1">1 — Thấp</option><option value="2">2</option><option value="3" selected>3 — Trung bình</option><option value="4">4</option><option value="5">5 — Cao</option></select></div>
         <div class="col-span-2"><label class="block text-[10px] font-semibold text-slate-500 mb-1">Tọa độ TSSS (lat, lng) *</label><div class="flex gap-1.5"><input id="cm-coord" type="text" placeholder="15.5741, 108.4755" class="flex-1 h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-xs tnum" /></div></div>
         <div class="col-span-2 flex flex-wrap gap-1.5 -mt-1">
@@ -733,13 +751,11 @@
   </div>
 
   <!-- FIREBASE AUTH LOGIN OVERLAY (SHOWN WHEN FIREBASE IS CONFIGURED & USER NOT LOGGED IN) -->
-  <div id="auth-overlay" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[60] flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-[#111a2e] w-full max-w-sm rounded-3xl p-6 space-y-4 shadow-2xl border border-slate-200 dark:border-slate-700">
+  <div id="auth-overlay" class="hidden fixed inset-0 bg-slate-950/85 z-[60] flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#132231] w-full max-w-sm rounded-3xl p-6 space-y-4 shadow-2xl border border-slate-200 dark:border-slate-700">
       <div class="text-center space-y-1.5">
-        <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-brand-800 to-brand-600 text-white flex items-center justify-center shadow-md">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
-        </div>
-        <h2 class="font-extrabold text-lg">SmartVal Pro v5.4.0</h2>
+        <img src="./images/nab-logo.jpg" alt="Nam A Bank — Ngân hàng Đẹp - Dịch vụ Tốt" class="w-full rounded-md block" width="900" height="360" />
+        <h2 class="font-bold text-lg pt-1.5">SmartVal Pro v6.1.0</h2>
         <p class="text-xs text-slate-500 dark:text-slate-400">Đăng nhập tài khoản nội bộ để tải Khung giá NAB 2026 &amp; kho TSSS</p>
       </div>
       <div class="space-y-2.5">
@@ -758,8 +774,8 @@
   </div>
 
   <!-- iOS INSTALL GUIDE MODAL -->
-  <div id="ios-install-modal" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 bg-slate-950/55 backdrop-blur-[2px] z-[60] flex items-end md:items-center justify-center p-0 md:p-4">
-    <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#111a2e] w-full max-w-sm rounded-t-3xl md:rounded-3xl p-5 space-y-3 shadow-2xl border border-slate-200 dark:border-slate-700">
+  <div id="ios-install-modal" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 bg-slate-950/55 z-[60] flex items-end md:items-center justify-center p-0 md:p-4">
+    <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#132231] w-full max-w-sm rounded-t-3xl md:rounded-3xl p-5 space-y-3 shadow-2xl border border-slate-200 dark:border-slate-700">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base">Cài SmartVal Pro lên iPhone</h3>
         <button onclick="document.getElementById('ios-install-modal').classList.add('hidden')" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800">Đóng</button>
@@ -773,8 +789,8 @@
   </div>
 
   <!-- ADD INTERNAL HAZARD POINT MODAL -->
-  <div id="hazard-modal" onclick="closeAddHazardModal()" class="hidden fixed inset-0 bg-slate-950/55 backdrop-blur-[2px] z-[60] flex items-end md:items-center justify-center p-0 md:p-4">
-    <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#111a2e] w-full max-w-sm rounded-t-3xl md:rounded-3xl p-5 space-y-3.5 shadow-2xl border border-slate-200 dark:border-slate-700">
+  <div id="hazard-modal" onclick="closeAddHazardModal()" class="hidden fixed inset-0 bg-slate-950/55 z-[60] flex items-end md:items-center justify-center p-0 md:p-4">
+    <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#132231] w-full max-w-sm rounded-t-3xl md:rounded-3xl p-5 space-y-3.5 shadow-2xl border border-slate-200 dark:border-slate-700">
       <div class="w-10 h-1 bg-slate-300 dark:bg-slate-600 rounded-full mx-auto md:hidden"></div>
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base">Ghim điểm kiêng kỵ thực địa</h3>

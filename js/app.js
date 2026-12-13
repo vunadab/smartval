@@ -14,8 +14,8 @@ const ZONES = [
   { group: 'Ngoài Khung giá NAB (So sánh 2 km)', items: [['Núi Thành', 'Núi Thành (So sánh)'], ['Phú Ninh', 'Phú Ninh (So sánh)'], ['Quế Sơn', 'Quế Sơn (So sánh)'], ['Duy Xuyên', 'Duy Xuyên (So sánh)'], ['Điện Bàn', 'TX. Điện Bàn (So sánh)'], ['Thăng Bình', 'H. Thăng Bình (So sánh)'], ['Đại Lộc', 'Đại Lộc (So sánh)'], ['Hải Châu', 'Q. Hải Châu (So sánh)'], ['Khác', 'Khu vực khác (So sánh)']] }
 ];
 const LS = { fw: 'sv52_fw', comps: 'sv52_comps', hist: 'sv52_hist', hz: 'sv52_hz', cfg: 'sv52_cfg', dark: 'sv4_dark' };
-const FORM_IDS = ['sub-title', 'sub-area-zone', 'sub-street', 'sub-area', 'sub-front', 'sub-road', 'sub-ward', 'sub-to', 'sub-thua', 'sub-agri', 'sub-agri-ratio', 'sub-shape', 'sub-legal', 'sub-structure', 'sub-ltv', 'sub-build-area', 'sub-build-cost', 'sub-build-qual', 'fw-position', 'fw-surface', 'fw-suballey', 'fw-distance'];
-const FORM_DEFAULTS = { 'sub-agri': '0', 'sub-agri-ratio': '30', 'sub-ltv': '70', 'sub-build-qual': '100', 'fw-position': 'vt1', 'fw-surface': '1.0', 'fw-suballey': '1.0', 'fw-distance': '1.0' };
+const FORM_IDS = ['sub-title', 'sub-area-zone', 'sub-street', 'sub-area', 'sub-front', 'sub-road', 'sub-ward', 'sub-to', 'sub-thua', 'sub-agri', 'sub-agri-ratio', 'sub-shape', 'sub-legal', 'sub-structure', 'sub-ltv', 'sub-build-status', 'sub-build-area', 'sub-build-cost', 'sub-build-qual', 'fw-position', 'fw-surface', 'fw-suballey', 'fw-distance'];
+const FORM_DEFAULTS = { 'sub-agri': '0', 'sub-agri-ratio': '30', 'sub-ltv': '70', 'sub-build-qual': '100', 'sub-build-status': 'none', 'fw-position': 'vt1', 'fw-surface': '1.0', 'fw-suballey': '1.0', 'fw-distance': '1.0' };
 
 const S = {
   fw: [], comps: [], history: [], hazards: [],
@@ -79,7 +79,7 @@ function toggleDarkMode() {
   const isDark = document.documentElement.classList.toggle('dark');
   try { localStorage.setItem(LS.dark, isDark ? '1' : '0'); } catch (_) { /* ignore */ }
   $('icon-moon').classList.toggle('hidden', isDark); $('icon-sun').classList.toggle('hidden', !isDark);
-  $('meta-theme').setAttribute('content', isDark ? '#0b1120' : '#f5f7fa');
+  $('meta-theme').setAttribute('content', isDark ? '#0c1722' : '#ffffff');
   if (typeof updateMapTileTheme === 'function') updateMapTileTheme();
 }
 
@@ -87,16 +87,18 @@ function toggleDarkMode() {
 function getSubject() {
   const landArea = Math.max(0, numVal('sub-area')), agriArea = Math.max(0, numVal('sub-agri')), agriRatio = SV.clamp(numVal('sub-agri-ratio', 0), 0, 100);
   const eff = SV.effectiveArea(landArea, agriArea, agriRatio);
-  const buildArea = Math.max(0, numVal('sub-build-area')), buildCost = Math.max(0, numVal('sub-build-cost'));
+  // v6.1: chỉ định giá công trình khi đã hoàn công & đã lên sổ; chưa lên sổ hoặc đất trống → giá trị công trình = 0
+  const buildStatus = SV.BUILD_STATUS.includes($('sub-build-status').value) ? $('sub-build-status').value : 'none';
+  const buildArea = buildStatus === 'registered' ? Math.max(0, numVal('sub-build-area')) : 0, buildCost = buildStatus === 'registered' ? Math.max(0, numVal('sub-build-cost')) : 0;
   const buildQual = SV.clamp(numVal('sub-build-qual', 100), 0, 100);
   const ltvRaw = $('sub-ltv').value.trim();
   return {
     title: $('sub-title').value.trim(), areaZone: $('sub-area-zone').value, ward: $('sub-ward').value.trim(), street: $('sub-street').value.trim(),
     soTo: $('sub-to').value.trim(), soThua: $('sub-thua').value.trim(), legalStatus: $('sub-legal').value,
-    landArea, agriArea: Math.min(agriArea, landArea), agriRatio, effectiveArea: eff,
+    landArea, agriArea: Math.min(agriArea, landArea), agriArea_raw: agriArea, agriRatio, effectiveArea: eff, resShare: SV.resShare(landArea, agriArea),
     frontage: Math.max(0, numVal('sub-front')), roadWidth: Math.max(0, numVal('sub-road')), shape: $('sub-shape').value,
     ltv: ltvRaw === '' ? 70 : SV.clamp(parseFloat(ltvRaw) || 0, 0, 100),
-    structure: $('sub-structure').value.trim(), buildArea, buildCost, buildQual,
+    structure: $('sub-structure').value.trim(), buildStatus, buildArea, buildCost, buildQual,
     buildValue: SV.buildValue(buildArea, buildCost, buildQual), lat: S.subLat, lng: S.subLng
   };
 }
@@ -197,11 +199,17 @@ function learnedNeg() {
 }
 function compAgeDays(c) { return SV.daysSince(c.infoDate); }
 
+function syncBuildUI() {
+  const st = $('sub-build-status').value;
+  $('sub-build-fields').classList.toggle('hidden', st !== 'registered');
+  $('sub-build-note').classList.toggle('hidden', st !== 'unregistered');
+}
 function recalc() {
+  syncBuildUI();
   S.dataVersion++;
   const sub = getSubject();
   $('summary-legal').textContent = `${sub.soTo || '—'} · ${sub.soThua || '—'} · DT quy đổi ${sub.effectiveArea.toFixed(1)} m²`;
-  $('summary-build').textContent = `${sub.buildArea > 0 ? (sub.structure || 'Công trình') + ' (' + sub.buildArea + ' m²)' : 'Đất trống'} · LTV ${sub.ltv}%`;
+  $('summary-build').textContent = `${sub.buildStatus === 'registered' && sub.buildArea > 0 ? (sub.structure || 'Công trình') + ' (' + sub.buildArea + ' m²)' : sub.buildStatus === 'unregistered' ? 'Có công trình chưa lên sổ (không tính)' : 'Đất trống'} · LTV ${sub.ltv}%`;
   $('kpi-ltv-label').textContent = sub.ltv;
 
   const cand = SV.findFrameworkCandidates(S.fw, sub.areaZone, sub.street);
@@ -261,7 +269,7 @@ function recalc() {
     }
   } else {
     const comps = pickedComps();
-    cmp = SV.calcCompare({ comps, adjs: S.adjs, effectiveArea: sub.effectiveArea, buildValue: sub.buildValue, ltv: sub.ltv });
+    cmp = SV.calcCompare({ comps, adjs: S.adjs, effectiveArea: sub.effectiveArea, buildValue: sub.buildValue, ltv: sub.ltv, subResShare: sub.landArea > 0 ? sub.resShare : null });
     cmp.warnings.forEach(w => warnings.push(w));
     if (!hasCoords()) warnings.push('Chưa có tọa độ tài sản — chưa tìm được TSSS trong bán kính 2 km.');
     comps.forEach((c, i) => {
@@ -280,7 +288,9 @@ function recalc() {
   }
   if (sub.areaZone && !(sub.effectiveArea > 0)) warnings.push('Chưa nhập diện tích đất.');
   if (hasCoords()) { const zw = coordZoneWarning(sub.areaZone, S.subLat, S.subLng); if (zw) warnings.unshift(zw); }
-  if (sub.agriArea > sub.landArea) warnings.push('Diện tích đất nông nghiệp lớn hơn tổng diện tích.');
+  if (sub.agriArea_raw > sub.landArea) warnings.push('Diện tích đất nông nghiệp lớn hơn tổng diện tích.');
+  if (sub.buildStatus === 'unregistered') warnings.push('Công trình chưa hoàn công / chưa lên sổ: KHÔNG tính giá trị công trình (chỉ định giá quyền sử dụng đất).');
+  if (sub.buildStatus === 'registered' && !(sub.buildArea > 0 && sub.buildCost > 0)) warnings.push('Đã chọn "Có công trình đã lên sổ" nhưng chưa nhập đủ DT sàn và đơn giá xây dựng — giá trị công trình đang bằng 0.');
 
   const freshMarketPicks = pickedComps().filter(c => c && c.sourceType !== SV.OLD_SOURCE && (compAgeDays(c) != null && compAgeDays(c) <= 90)).length;
   const undatedPicks = pickedComps().filter(c => c && compAgeDays(c) == null).length;
@@ -337,7 +347,7 @@ function renderCompSlots() {
         <div class="font-bold text-xs mt-1 truncate">${esc(c.street)}, ${esc(c.ward)}</div></div>
         <button onclick="event.stopPropagation(); removePick(${idx})" class="text-slate-400 hover:text-rose-500 p-0.5" aria-label="Bỏ TSSS ${idx + 1}"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg></button></div>
       <div class="flex items-end justify-between pt-1 border-t border-slate-200/70 dark:border-slate-800 tnum">
-        <div><div class="text-[10px] text-slate-400">Thuần: ${fmtShortTr(pure)}</div><div class="text-sm font-extrabold text-brand-600 dark:text-blue-400">${fmtShortTr(adjU)}/m²</div></div>
+        <div><div class="text-[10px] text-slate-400">Thuần: ${fmtShortTr(pure)}</div><div class="text-sm font-bold text-brand-600 dark:text-blue-400">${fmtShortTr(adjU)}/m²</div></div>
         <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">ĐC ${SV.fmtPct(tot)} · ${conf ? 'Đã xác nhận' : 'Cần xác nhận'}</span></div></div>`;
   }).join('');
 }

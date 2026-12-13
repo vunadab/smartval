@@ -95,14 +95,14 @@ function updateMapAndNearby(recenter) {
     const star = isOld ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' : '';
     const icon = L.divIcon({ className: '', html: `<div class="price-pill ${cls}">${star}<span>${esc(fmtShortTr(SV.calcPureUnit(c)))}</span></div>`, iconSize: [74, 24], iconAnchor: [37, 12] });
     L.marker([c.lat, c.lng], { icon }).addTo(mapGroup).bindPopup(
-      `<b>${isOld ? '[HS cũ]' : '[TSSS]'} ${esc(c.street)}</b><br/>Cách ${Math.round(dist)} m · ${esc(c.landArea)} m² · <b>${esc(fmtVND(SV.calcPureUnit(c)))} đ/m²</b><br/>${esc(SV.fmtDateVN(c.infoDate))} · ${esc(c.sourceType)}<br/><button data-id="${esc(c.id)}" onclick="pickCompById(this.dataset.id)" style="margin-top:6px;background:#1d4ed8;color:#fff;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:600;width:100%">Chọn so sánh</button>`);
+      `<b>${isOld ? '[HS cũ]' : '[TSSS]'} ${esc(c.street)}</b><br/>Cách ${Math.round(dist)} m · ${esc(c.landArea)} m²${(c.agriArea||0)>0?' (có '+esc(c.agriArea)+' m² NN)':''} · <b>${esc(fmtVND(SV.calcPureUnit(c)))} đ/m²</b><br/>${esc(SV.fmtDateVN(c.infoDate))} · ${esc(c.sourceType)}<br/><button data-id="${esc(c.id)}" onclick="pickCompById(this.dataset.id)" style="margin-top:6px;background:#1d4ed8;color:#fff;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:600;width:100%">Chọn so sánh</button>`);
   });
 
   list.innerHTML = items.length ? items.map(({ c, dist, sim, isOld, age }) => {
     const picked = S.picks.includes(c.id);
     return `<div class="px-3 py-2.5 flex items-center justify-between gap-2 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition"><div class="min-w-0">
       <div class="flex items-center gap-1.5"><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md ${isOld ? 'bg-violet-100 dark:bg-violet-500/20 text-violet-800 dark:text-violet-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}">${isOld ? 'HS cũ' : 'TSSS'}</span><span class="font-semibold text-xs truncate">${esc(c.street)}, ${esc(c.ward)}</span></div>
-      <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tnum">Cách <b>${Math.round(dist)} m</b> · Khớp ${sim}% · ${esc(c.landArea)} m² · <b class="text-slate-900 dark:text-white">${esc(fmtShortTr(SV.calcPureUnit(c)))}/m²</b> · ${age == null ? 'chưa có ngày' : age + ' ngày'}</div></div>
+      <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tnum">Cách <b>${Math.round(dist)} m</b> · Khớp ${sim}% · ${esc(c.landArea)} m²${(c.agriArea||0)>0?' (có '+esc(c.agriArea)+' m² NN)':''} · <b class="text-slate-900 dark:text-white">${esc(fmtShortTr(SV.calcPureUnit(c)))}/m²</b> · ${age == null ? 'chưa có ngày' : age + ' ngày'}</div></div>
       <button data-id="${esc(c.id)}" onclick="pickCompById(this.dataset.id)" ${picked ? 'disabled' : ''} class="shrink-0 h-7 px-2.5 rounded-lg text-[11px] font-semibold ${picked ? 'bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : 'bg-brand-600 hover:bg-brand-700 text-white'}">${picked ? 'Đã chọn' : 'Chọn'}</button></div>`;
   }).join('') : '<div class="p-4 text-xs text-slate-400 text-center">Chưa có TSSS nào trong bán kính 2 km — thêm ở tab Kho TSSS.</div>';
   renderHazardMarkersOnMap();

@@ -1,13 +1,13 @@
 {
-  "name": "SmartVal Pro v5.4.0 — Thẩm định giá BĐS NAB",
+  "name": "SmartVal Pro v6.1.0 — Thẩm định giá BĐS NAB",
   "short_name": "SmartVal Pro",
   "description": "Ứng dụng thẩm định giá BĐS TP. Đà Nẵng (Tam Kỳ, Hội An) — Khung giá NAB 2026 & Radar 2 km",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0f1f3d",
-  "theme_color": "#0f1f3d",
+  "background_color": "#0075BB",
+  "theme_color": "#0075BB",
   "icons": [
     {
       "src": "./icons/icon-192.png",

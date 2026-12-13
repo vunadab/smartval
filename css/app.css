@@ -1,20 +1,32 @@
-:root { --glass-bg: rgba(255,255,255,0.82); --glass-border: rgba(15,23,42,0.08); }
-html.dark { --glass-bg: rgba(15,23,42,0.84); --glass-border: rgba(255,255,255,0.09); }
+/* ===== SmartVal Pro v6.0 — bảng màu Nam A Bank: xanh #0075BB, vàng #F6ED22 / #FCD30E (điểm nhấn mảnh). Giao diện phẳng, viền 1 px. ===== */
+:root { --bg: #f2f5f8; --surface: #ffffff; --line: #d6dee6; --ink: #132231; --accent: #0075BB; --accent-ink: #00659f; --yellow: #FCD30E; }
+html.dark { --bg: #0c1722; --surface: #132231; --line: #27394a; --ink: #eaf0f6; --accent: #3a97d2; --accent-ink: #6db3e0; }
 body {
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-  background: #f5f7fa; color: #0f172a; -webkit-tap-highlight-color: transparent;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg); color: var(--ink); -webkit-tap-highlight-color: transparent;
 }
-html.dark body { background: #0b1120; color: #f1f5f9; }
 .tnum { font-variant-numeric: tabular-nums; }
 input, select, textarea { font-size: 16px !important; }
-.glass { background: var(--glass-bg); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border-color: var(--glass-border); }
-.bento-card { background: #ffffff; border: 1px solid rgba(15,23,42,0.07); box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -12px rgba(15,23,42,0.08); border-radius: 1.25rem; }
-html.dark .bento-card { background: #111a2e; border-color: rgba(255,255,255,0.07); box-shadow: 0 1px 2px rgba(0,0,0,0.3), 0 12px 28px -12px rgba(0,0,0,0.5); }
-.hero-card { background: linear-gradient(135deg, #0d1b36 0%, #163063 55%, #1e40af 100%); box-shadow: 0 16px 36px -14px rgba(15,31,61,0.45); }
-html.dark .hero-card { background: linear-gradient(135deg, #0f1d3a 0%, #172e60 55%, #1e3a8a 100%); border: 1px solid rgba(255,255,255,0.1); }
+/* thanh trên / dưới: nền đặc, không kính mờ */
+.glass { background: var(--surface); border-color: var(--line); }
+.app-header { border-bottom: 1px solid var(--line); box-shadow: 0 2px 0 0 var(--yellow); }
+.bento-card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: none; }
+html.dark .bento-card { background: var(--surface); border-color: var(--line); box-shadow: none; }
+/* thẻ kết quả: xanh NAB phẳng + vạch vàng mảnh phía trên (giống đầu tờ trình) */
+.hero-card { background: #00507f; border-top: 3px solid var(--yellow); box-shadow: none; }
+html.dark .hero-card { background: #0d3a5a; border: 1px solid #1d4f73; border-top: 3px solid var(--yellow); }
+.slogan { color: var(--accent-ink); font-weight: 600; }
+/* Dark Mode: chữ/đường nhấn xanh dùng bản sáng hơn để đủ độ tương phản trên nền tối */
+html.dark .text-brand-600, html.dark .text-brand-700 { color: #6db3e0; }
+html.dark .bg-brand-600 { background-color: #0075BB; }
+html.dark .hover\:bg-brand-700:hover { background-color: #00659f; }
+html.dark .border-brand-100 { border-color: #1d4f73; }
+html.dark .bg-brand-50, html.dark .bg-brand-50\/50 { background-color: #0f2a3f; }
+html.dark input, html.dark select, html.dark textarea { color-scheme: dark; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
 .leaflet-container { z-index: 1; border-radius: 1rem; font-family: inherit; }
 .leaflet-container.picking { cursor: crosshair; outline: 3px solid #e11d48; outline-offset: -3px; }
-.price-pill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 9999px; font-weight: 700; font-size: 11px; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: 0 4px 12px rgba(15,23,42,0.22); transition: transform .15s ease; border: 1.5px solid #fff; }
+.price-pill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 9999px; font-weight: 700; font-size: 11px; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: 0 1px 3px rgba(15,23,42,0.3); transition: transform .15s ease; border: 1.5px solid #fff; }
 .price-pill:hover { transform: scale(1.08); z-index: 999 !important; }
 .price-pill.market { background: #0f172a; color: #fff; }
 .price-pill.old { background: #5b21b6; color: #fff; }
@@ -27,8 +39,8 @@ html.dark .hero-card { background: linear-gradient(135deg, #0f1d3a 0%, #172e60 5
 .sheet-overlay { transition: opacity .2s ease; }
 .sheet-panel { transition: transform .28s cubic-bezier(.22,1,.36,1); }
 input[type="range"] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: #e2e8f0; outline: none; }
-html.dark input[type="range"] { background: #26344f; }
-input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #1d4ed8; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); cursor: pointer; }
+html.dark input[type="range"] { background: #27394a; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #0075BB; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); cursor: pointer; }
 details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
 details[open] .chev { transform: rotate(180deg); }
@@ -65,3 +77,14 @@ html.dark .chk-ok { color: #34d399; } html.dark .chk-warn { color: #fbbf24; } ht
 
 /* v5.2.3: nền OSM chuẩn, chế độ tối dùng bộ lọc màu */
 .leaflet-tile-pane .osm-dark{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9)}
+
+/* ===== v6.0: chỉnh độ tương phản chữ (WCAG AA 4.5:1) cho cả sáng và tối ===== */
+html:not(.dark) .text-slate-400 { color: #586878; }
+html:not(.dark) .text-slate-500 { color: #4d5d6e; }
+html.dark .text-slate-400 { color: #a6b4c2; }
+html.dark .text-slate-500 { color: #9fadbc; }
+.bg-emerald-600 { background-color: #047857; }
+.hover\:bg-emerald-700:hover { background-color: #065f46; }
+.hero-card .text-blue-200\/80 { color: #d3e6f5; }
+.slogan { color: #00578a; }
+html.dark .slogan { color: #6db3e0; }

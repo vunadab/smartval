@@ -203,7 +203,7 @@ async function handleScanSoDo(ev) {
       const z = matchZoneFromText(d.phuongXa); if (z && !$('sub-area-zone').value) { $('sub-area-zone').value = z; $('sub-area-zone').classList.add('field-ai'); filled.push('Địa bàn: ' + z); }
     }
     if (d.duong) setF('sub-street', SV.cleanStr(d.duong, 120), 'Đường');
-    if (SV.num(d.dienTichSan) > 0) setF('sub-build-area', SV.num(d.dienTichSan), 'DT sàn');
+    if (SV.num(d.dienTichSan) > 0) { setF('sub-build-area', SV.num(d.dienTichSan), 'DT sàn'); $('sub-build-status').value = 'registered'; }
     const b = $('ocr-check-banner'); b.classList.remove('hidden');
     b.innerHTML = `<b>Đọc chữ trên máy (ảnh không gửi đi đâu) — chuyên viên PHẢI đối chiếu với bản gốc:</b> ${filled.length ? esc(filled.join(' · ')) : 'không đọc được trường nào — chụp thẳng, đủ sáng, rõ nét hơn'}${d.notes && d.notes.length ? ' <span class="block mt-1 text-amber-300">⚠ ' + esc(d.notes.join(' · ')) + '</span>' : ''} <span class="block mt-1">Các ô viền vàng là dữ liệu do máy điền. Họ tên / CCCD không được trích.</span>`;
     onLocationChanged(); showToast(filled.length ? 'Đã đọc sổ đỏ — hãy đối chiếu bản gốc' : 'Không đọc được — chụp thẳng, đủ sáng, rõ nét hơn');
@@ -211,6 +211,12 @@ async function handleScanSoDo(ev) {
 }
 
 // ============================ KHO TSSS ============================
+function compStructText(c) {
+  const agri = c.agriArea || 0, st = SV.compBuildStatus(c);
+  const t1 = agri > 0 ? ` (đất ở ${esc(+(c.landArea - agri).toFixed(1))} + NN ${esc(agri)}, quy đổi ${esc(c.agriRatio == null ? SV.DEFAULT_AGRI_RATIO : c.agriRatio)}%)` : '';
+  const t2 = st === 'none' ? ' · đất trống' : (st === 'registered' ? ' · có CT (đã lên sổ)' : ' · có CT (chưa lên sổ)');
+  return t1 + t2;
+}
 function ageBadge(c) {
   const a = compAgeDays(c);
   if (a == null) return '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300">chưa có ngày</span>';
@@ -224,7 +230,7 @@ function renderDatabaseList() {
     const old = c.sourceType === SV.OLD_SOURCE, edit = canModify(c) && !old;
     return `<div class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-1.5">
       <div class="flex flex-wrap items-center gap-1.5"><span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${old ? 'bg-violet-100 dark:bg-violet-500/20 text-violet-800 dark:text-violet-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}">${esc(c.sourceType)}</span>${ageBadge(c)}<span class="font-bold text-xs">${esc(c.street)} — ${esc(c.ward || c.area)}</span></div>
-      <div class="text-xs text-slate-500 tnum">DT: <b>${esc(c.landArea)} m²</b> · MT: ${esc(c.frontage)} m · Đường: ${esc(c.roadWidth)} m · Giá: <b>${esc(fmtShortTy(c.askingPrice))}</b> · <b class="text-brand-600 dark:text-blue-400">${esc(fmtShortTr(SV.calcPureUnit(c)))}/m²</b></div>
+      <div class="text-xs text-slate-500 tnum">DT: <b>${esc(c.landArea)} m²</b>${compStructText(c)} · MT: ${esc(c.frontage)} m · Đường: ${esc(c.roadWidth)} m · Giá: <b>${esc(fmtShortTy(c.askingPrice))}</b> · <b class="text-brand-600 dark:text-blue-400">${esc(fmtShortTr(SV.calcPureUnit(c)))}/m²</b></div>
       ${c.sourceNote ? `<div class="text-[11px] text-slate-400 truncate">Nguồn: ${esc(c.sourceNote)}</div>` : ''}
       <div class="flex gap-1.5"><button data-id="${esc(c.id)}" onclick="pickCompById(this.dataset.id); switchTab('valuation');" class="h-8 px-3 rounded-xl bg-brand-600 text-white text-xs font-semibold">Chọn</button>
       ${edit ? `<button data-id="${esc(c.id)}" onclick="editComp(this.dataset.id)" class="h-8 px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">Sửa</button>` : ''}
@@ -232,7 +238,17 @@ function renderDatabaseList() {
   }).join('') : '<div class="text-xs text-slate-400 p-6 text-center border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">Kho trống. Thêm TSSS bằng nút bên trái.</div>';
 }
 
-function cmMoneyHint() { const v = parseFloat($('cm-ask').value); $('cm-ask-hint').textContent = v > 0 ? `= ${SV.moneyToWords(v)} · ${fmtShortTy(v)}` : ''; }
+function cmCalcHint() {
+  const box = $('cm-calc-hint'), land = parseFloat($('cm-land').value) || 0, agri = Math.min(Math.max(0, parseFloat($('cm-agri').value) || 0), land);
+  const ratio = $('cm-agri-ratio').value === '' ? SV.DEFAULT_AGRI_RATIO : parseFloat($('cm-agri-ratio').value), ask = parseFloat($('cm-ask').value) || 0;
+  const st = $('cm-bstatus').value, b = st === 'none' ? 0 : (parseFloat($('cm-barea').value) || 0) * (parseFloat($('cm-bcost').value) || 0) * ((($('cm-bqual').value === '' ? 100 : parseFloat($('cm-bqual').value)) || 0) / 100);
+  if (!(land > 0)) { box.classList.add('hidden'); return; }
+  const eff = SV.effectiveArea(land, agri, ratio), pure = eff > 0 && ask > 0 ? Math.round(Math.max(0, ask - b) / eff) : 0;
+  box.innerHTML = `Đất ở <b>${(land - agri).toFixed(1)} m²</b> + đất NN ${agri.toFixed(1)} m² × ${ratio}% → <b>DT quy đổi ${eff.toFixed(1)} m²</b>` + (b > 0 ? ` · trừ công trình <b>${fmtShortTr(b)}</b>` : '') + (pure > 0 ? `<br>Đơn giá đất ở thuần ≈ <b>${fmtVND(pure)} đ/m²</b>` : '');
+  box.classList.remove('hidden');
+}
+function cmBuildUi() { const none = $('cm-bstatus').value === 'none'; document.querySelectorAll('#comp-modal .cm-bfield').forEach(e => e.classList.toggle('hidden', none)); cmCalcHint(); }
+function cmMoneyHint() { const v = parseFloat($('cm-ask').value); $('cm-ask-hint').textContent = v > 0 ? `= ${SV.moneyToWords(v)} · ${fmtShortTy(v)}` : ''; cmCalcHint(); }
 function openCompModal(prefill, opts) {
   if (!canWrite()) { showToast('Tài khoản không có quyền thêm TSSS'); return; }
   opts = opts || {}; const c = prefill || {};
@@ -245,9 +261,10 @@ function openCompModal(prefill, opts) {
   $('cm-shape').value = SV.SHAPES.includes(c.shape) ? c.shape : SV.SHAPES[0]; $('cm-legal').value = SV.LEGALS.includes(c.legalStatus) ? c.legalStatus : SV.LEGALS[0];
   $('cm-ask').value = c.askingPrice != null ? c.askingPrice : ''; $('cm-neg').value = c.negotiatedPrice != null ? c.negotiatedPrice : '';
   $('cm-barea').value = c.constructionArea != null ? c.constructionArea : ''; $('cm-bcost').value = c.constructionUnitCost != null ? c.constructionUnitCost : ''; $('cm-bqual').value = c.constructionQuality != null ? c.constructionQuality : '100';
+  $('cm-agri').value = c.agriArea != null ? c.agriArea : 0; $('cm-agri-ratio').value = c.agriRatio != null ? c.agriRatio : SV.DEFAULT_AGRI_RATIO; $('cm-bstatus').value = SV.compBuildStatus(c);
   $('cm-rel').value = String(c.reliabilityScore || 3); $('cm-coord').value = c.lat != null ? `${c.lat}, ${c.lng}` : ''; $('cm-note').value = c.sourceNote || '';
   const b = $('cm-ai-banner'); if (opts.banner) { b.innerHTML = opts.banner; b.classList.remove('hidden'); } else b.classList.add('hidden');
-  $('cm-error').classList.add('hidden'); cmMoneyHint();
+  $('cm-error').classList.add('hidden'); cmMoneyHint(); cmBuildUi();
   $('comp-modal').classList.remove('hidden');
 }
 function closeCompModal() { $('comp-modal').classList.add('hidden'); }
@@ -263,9 +280,17 @@ async function saveCompFromModal() {
   const date = $('cm-date').value;
   if (!SV.validDateStr(date)) { cmError('Chưa nhập ngày thông tin hợp lệ'); return; }
   if (date > SV.todayStr()) { cmError('Ngày thông tin không được ở tương lai'); return; }
+  { // v6.1: kiểm tra cơ cấu đất và công trình trước khi lưu
+    const land = parseFloat($('cm-land').value) || 0, agri = parseFloat($('cm-agri').value) || 0, ratio = $('cm-agri-ratio').value === '' ? SV.DEFAULT_AGRI_RATIO : parseFloat($('cm-agri-ratio').value);
+    if (agri < 0 || agri > land) { cmError('DT đất không phải đất ở không được lớn hơn tổng diện tích đất'); return; }
+    if (!(ratio >= 0 && ratio <= 100)) { cmError('Tỷ lệ quy đổi phải từ 0 đến 100%'); return; }
+    if (!(SV.effectiveArea(land, agri, ratio) > 0)) { cmError('Diện tích quy đổi bằng 0 (toàn bộ là đất NN với tỷ lệ 0%) — không tính được đơn giá'); return; }
+    if ($('cm-bstatus').value !== 'none' && !((parseFloat($('cm-barea').value) || 0) > 0 && (parseFloat($('cm-bcost').value) || 0) > 0)) { cmError('Đã chọn "Có công trình": hãy nhập DT sàn và đơn giá xây dựng (hoặc chọn Đất trống)'); return; }
+  }
   const r = SV.sanitizeComp({
     id: id || ('ts-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5)), area: $('cm-zone').value, ward: $('cm-ward').value, street: $('cm-street').value,
     landArea: $('cm-land').value, frontage: $('cm-front').value, roadWidth: $('cm-road').value, shape: $('cm-shape').value, legalStatus: $('cm-legal').value,
+    agriArea: $('cm-agri').value, agriRatio: $('cm-agri-ratio').value === '' ? SV.DEFAULT_AGRI_RATIO : $('cm-agri-ratio').value, buildStatus: $('cm-bstatus').value,
     constructionArea: $('cm-barea').value, constructionUnitCost: $('cm-bcost').value, constructionQuality: $('cm-bqual').value === '' ? 100 : $('cm-bqual').value,
     askingPrice: $('cm-ask').value, negotiatedPrice: $('cm-neg').value, sourceType: $('cm-source').value, reliabilityScore: $('cm-rel').value, infoDate: date, sourceNote: $('cm-note').value,
     lat: coord.lat, lng: coord.lng,
@@ -358,6 +383,8 @@ function snapshotForm() {
 function restoreSnapshot(sn) {
   resetFormFields(); S.osm = { key: '', ok: null, items: [], at: 0 }; $('risk-field-confirm').checked = false; S.photos = []; renderPhotoGallery();
   Object.keys(sn.form || {}).forEach(id => { if (FORM_IDS.includes(id)) $(id).value = sn.form[id]; });
+  // Hồ sơ lưu trước v6.1 chưa có trạng thái công trình: có DT sàn → coi như đã lên sổ (giữ nguyên kết quả cũ)
+  if (!(sn.form && 'sub-build-status' in sn.form)) $('sub-build-status').value = (parseFloat((sn.form || {})['sub-build-area']) || 0) > 0 ? 'registered' : 'none';
   S.subLat = SV.num(sn.lat); S.subLng = SV.num(sn.lng); $('sub-coord-input').value = hasCoords() ? `${S.subLat}, ${S.subLng}` : '';
   S.picks = (sn.picks || [null, null, null]).map(id => (id && S.comps.some(c => c.id === id) ? id : null));
   S.adjs = [0, 1, 2].map(i => Object.assign(SV.defaultAdj(), (sn.adjs || [])[i] || {})); S.adjConfirmed = [0, 1, 2].map(i => !!(sn.adjConfirmed || [])[i] && !!S.picks[i]);
@@ -385,7 +412,7 @@ async function saveCurrentValuation(asNew) {
     if (!S.cloud) { if (updating) { const i = S.history.findIndex(h => h.id === v.id); if (i >= 0) S.history[i] = v; else S.history.unshift(v); } else S.history.unshift(v); }
     await writeRecord('valuations', v);
     if (hasCoords() && s.areaZone) {
-      const old = SV.sanitizeComp({ id: 'old-' + stamp, area: s.areaZone, ward: s.ward, street: s.street || '(chưa nhập đường)', landArea: s.effectiveArea, frontage: s.frontage, roadWidth: s.roadWidth, shape: s.shape, legalStatus: s.legalStatus, constructionArea: s.buildArea, constructionQuality: s.buildQual, constructionUnitCost: s.buildCost, askingPrice: L.grandTotal, negotiatedPrice: null, sourceType: SV.OLD_SOURCE, reliabilityScore: 3, infoDate: SV.todayStr(), sourceNote: 'Hồ sơ thẩm định: ' + title, lat: s.lat, lng: s.lng, createdBy: (prev && prev.by) || myName(), createdByUid: (prev && prev.createdByUid) || myUid(), createdAt: (prevOld && prevOld.createdAt) || Date.now(), updatedAt: Date.now() });
+      const old = SV.sanitizeComp({ id: 'old-' + stamp, area: s.areaZone, ward: s.ward, street: s.street || '(chưa nhập đường)', landArea: s.effectiveArea, agriArea: 0, agriRatio: 30, buildStatus: s.buildStatus === 'registered' && s.buildArea > 0 ? 'registered' : 'none', frontage: s.frontage, roadWidth: s.roadWidth, shape: s.shape, legalStatus: s.legalStatus, constructionArea: s.buildArea, constructionQuality: s.buildQual, constructionUnitCost: s.buildCost, askingPrice: L.grandTotal, negotiatedPrice: null, sourceType: SV.OLD_SOURCE, reliabilityScore: 3, infoDate: SV.todayStr(), sourceNote: 'Hồ sơ thẩm định: ' + title, lat: s.lat, lng: s.lng, createdBy: (prev && prev.by) || myName(), createdByUid: (prev && prev.createdByUid) || myUid(), createdAt: (prevOld && prevOld.createdAt) || Date.now(), updatedAt: Date.now() });
       if (old.ok) await upsertComp(old.comp);
     }
   } catch (_) { return; }
@@ -406,7 +433,7 @@ function renderHistoryList() {
   $('history-list').innerHTML = S.history.length ? S.history.map(h => `<div class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-1.5">
     <div class="flex flex-wrap items-start justify-between gap-2"><div class="min-w-0"><div class="font-bold text-xs break-words">${esc(h.title)}</div>
     <div class="text-[11px] text-slate-500 mt-0.5">${esc(h.street)}, ${esc(h.area)} · ${h.mode === 'framework' ? 'Khung NAB' : 'So sánh'} · Tin cậy ${esc(h.conf)} · ${esc(h.date)}${h.by ? ' · ' + esc(h.by) : ''}${h.rev > 1 ? ' · đã cập nhật ' + (h.rev - 1) + ' lần' : ''}</div></div>
-    <span class="tnum font-extrabold text-sm text-brand-600 dark:text-blue-400">${esc(fmtVND(h.total))} đ</span></div>
+    <span class="tnum font-bold text-sm text-brand-600 dark:text-blue-400">${esc(fmtVND(h.total))} đ</span></div>
     <div class="flex gap-1.5">${h.snapshot ? `<button data-id="${esc(h.id)}" onclick="openHistory(this.dataset.id)" class="h-8 px-3 rounded-xl bg-brand-600 text-white text-xs font-semibold">Mở lại</button>` : ''}
     ${canModify(h) ? `<button data-id="${esc(h.id)}" onclick="deleteValuation(this.dataset.id)" class="h-8 px-3 rounded-xl border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-semibold">Xóa</button>` : ''}</div></div>`).join('')
     : '<div class="text-xs text-slate-400 p-6 text-center border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">Chưa có hồ sơ nào được lưu.</div>';
@@ -465,7 +492,7 @@ function renderFrameworkPreview() {
     <div class="flex items-center gap-1.5 flex-wrap"><span class="font-bold text-slate-900 dark:text-white">${esc(r.street)}</span><span class="text-[10px] font-semibold px-1.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${esc((r.ward || r.area).replace(/^Phường\s+/i, 'P. '))}</span></div>
     <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">${esc(r.segment)}</div>
     <div class="text-[10px] text-slate-400 mt-0.5 tnum">UBND: ${r.ubndPrice ? esc(fmtShortTr(r.ubndPrice)) : '—'} · Hiện hành: ${r.oldNabPrice ? esc(fmtShortTr(r.oldNabPrice)) : '—'}</div></div>
-    <div class="text-right shrink-0 flex flex-col items-end gap-1"><span class="tnum font-extrabold text-emerald-600 dark:text-emerald-400 text-xs">${esc(fmtShortTr(r.unitPrice))}/m²</span>
+    <div class="text-right shrink-0 flex flex-col items-end gap-1"><span class="tnum font-bold text-emerald-600 dark:text-emerald-400 text-xs">${esc(fmtShortTr(r.unitPrice))}/m²</span>
     <button data-id="${esc(r.id)}" onclick="applyFwItemToValuation(this.dataset.id)" class="px-2 py-0.5 rounded-lg bg-brand-50 dark:bg-brand-500/20 text-brand-600 dark:text-blue-300 border border-brand-100 dark:border-blue-400/20 text-[10px] font-bold hover:bg-brand-600 hover:text-white transition">Định giá ›</button></div></div>`).join('')
     + (filtered.length > 120 ? `<div class="p-2.5 text-center text-[11px] text-slate-400">Đang hiển thị 120 / ${filtered.length} kết quả — gõ thêm tên đường để lọc</div>` : '');
 }

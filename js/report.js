@@ -65,7 +65,7 @@ function buildReportHtml() {
       <tr>${td('Diện tích đất')}${td(`${esc(sub.landArea)} m² (đất nông nghiệp ${esc(sub.agriArea)} m², tính ${esc(sub.agriRatio)}%) → diện tích tính giá ${esc(sub.effectiveArea.toFixed(1))} m²`)}</tr>
       <tr>${td('Mặt tiền / Đường rộng')}${td(`${esc(sub.frontage)} m / ${esc(sub.roadWidth)} m`)}</tr>
       <tr>${td('Hình dáng / Pháp lý')}${td(`${esc(sub.shape)} / ${esc(sub.legalStatus)}`)}</tr>
-      <tr>${td('Công trình')}${td(sub.buildArea > 0 ? `${esc(sub.structure || 'Công trình')}, ${esc(sub.buildArea)} m², đơn giá ${esc(SV.fmtVND(sub.buildCost))} đ/m², chất lượng còn lại ${esc(sub.buildQual)}%` : 'Đất trống')}</tr>
+      <tr>${td('Công trình')}${td(sub.buildStatus === 'registered' && sub.buildArea > 0 ? `${esc(sub.structure || 'Công trình')} — đã hoàn công, đã lên sổ; ${esc(sub.buildArea)} m², đơn giá ${esc(SV.fmtVND(sub.buildCost))} đ/m², chất lượng còn lại ${esc(sub.buildQual)}%` : (sub.buildStatus === 'unregistered' ? 'Có công trình chưa hoàn công / chưa lên sổ — không tính giá trị công trình, chỉ định giá quyền sử dụng đất' : 'Đất trống'))}</tr>
     </tbody></table>
     <p class="sec">II. PHƯƠNG PHÁP VÀ KẾT QUẢ</p>
     <table class="rt"><tbody>
@@ -97,11 +97,13 @@ function buildReportHtml() {
     </tbody></table>`;
   } else if (L.mode === 'compare' && L.cmp && L.cmp.items.length) {
     const keys = SV.ADJ_KEYS;
-    p2 += `<p class="note">Đơn giá đất thuần = (Giá chào − giá trị công trình quy đổi) / diện tích. Điều chỉnh cộng số học các yếu tố; mỗi yếu tố ±${SV.ADJ_LIMIT}%.</p>
+    p2 += `<p class="note">Đơn giá đất thuần (quy về đất ở) = (Giá chào − giá trị công trình) / diện tích quy đổi, trong đó diện tích quy đổi = đất ở + đất nông nghiệp × tỷ lệ quy đổi; đất trống không trừ công trình. Điều chỉnh cộng số học các yếu tố; mỗi yếu tố ±${SV.ADJ_LIMIT}%.</p>
     <table class="rt tbl"><thead><tr><th>Chỉ tiêu</th>${L.cmp.items.map(it => `<th>TSSS ${it.idx + 1}</th>`).join('')}</tr></thead><tbody>
       <tr>${td('Vị trí')}${L.cmp.items.map(it => td(esc(`${it.comp.street}, ${it.comp.ward || it.comp.area}`))).join('')}</tr>
       <tr>${td('Nguồn / Ngày')}${L.cmp.items.map(it => td(`${esc(it.comp.sourceType)} / ${esc(SV.fmtDateVN(it.comp.infoDate))}`)).join('')}</tr>
       <tr>${td('Cách tài sản')}${L.cmp.items.map(it => { const d = hasCoords() ? SV.haversineMeters(S.subLat, S.subLng, it.comp.lat, it.comp.lng) : null; return td(d == null ? '—' : esc(Math.round(d) + ' m'), 'r'); }).join('')}</tr>
+      <tr>${td('Loại đất (đất ở + NN quy đổi)')}${L.cmp.items.map(it => { const c = it.comp, ag = c.agriArea || 0; return td(ag > 0 ? esc(`${+(c.landArea - ag).toFixed(1)} m² ở + ${ag} m² NN × ${c.agriRatio == null ? SV.DEFAULT_AGRI_RATIO : c.agriRatio}% = ${SV.compEffectiveArea(c).toFixed(1)} m²`) : 'Toàn bộ đất ở', 'r'); }).join('')}</tr>
+      <tr>${td('Công trình trên đất')}${L.cmp.items.map(it => { const st = SV.compBuildStatus(it.comp); return td(st === 'none' ? 'Đất trống' : esc(`${st === 'registered' ? 'Đã lên sổ' : 'Chưa lên sổ'} — trừ ${SV.fmtVND(Math.round(SV.compBuildDeduct(it.comp)))} đ`), 'r'); }).join('')}</tr>
       <tr>${td('Diện tích / MT / Đường')}${L.cmp.items.map(it => td(`${esc(it.comp.landArea)} m² / ${esc(it.comp.frontage)} / ${esc(it.comp.roadWidth)} m`, 'r')).join('')}</tr>
       <tr>${td('Giá chào (đ)')}${L.cmp.items.map(it => td(esc(SV.fmtVND(it.comp.askingPrice)), 'r')).join('')}</tr>
       <tr>${td('<b>Đơn giá đất thuần (đ/m²)</b>')}${L.cmp.items.map(it => td(`<b>${esc(SV.fmtVND(it.pure))}</b>`, 'r')).join('')}</tr>

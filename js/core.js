@@ -22,6 +22,10 @@
   const LEGALS = ['Sổ đỏ/Sổ hồng riêng', 'Đồng sở hữu', 'Đang chờ sổ', 'Giấy tờ khác'];
   const SOURCES = ['Khảo sát thực tế', 'Web BĐS', 'Facebook/Zalo', 'Hồ sơ cũ', 'Khác'];
   const OLD_SOURCE = 'Hồ sơ cũ';
+  // v6.1: công trình trên đất & cơ cấu loại đất
+  const BUILD_STATUS = ['none', 'registered', 'unregistered'];
+  const BUILD_LABELS = { none: 'Đất trống (không có công trình)', registered: 'Có công trình — đã hoàn công, đã lên sổ', unregistered: 'Có công trình — chưa hoàn công / chưa lên sổ' };
+  const DEFAULT_AGRI_RATIO = 30;
   const HAZARD_MIN = { cemetery: 50, grave: 30, religious: 30 };
   const HAZARD_WARN = { cemetery: 80, grave: 50, religious: 50 };
 
@@ -166,15 +170,19 @@
     const neg = num(raw.negotiatedPrice);
     if (neg != null && neg > 0 && neg > asking * 1.2) errors.push('Giá thương lượng lớn hơn giá chào quá 20% — kiểm tra lại');
     if (errors.length) return { ok: false, errors };
+    // Dữ liệu cũ chưa có trạng thái công trình: có DT sàn → coi như đã lên sổ (giữ nguyên kết quả cũ); không có → đất trống
+    const bStatus = BUILD_STATUS.includes(raw.buildStatus) ? raw.buildStatus : ((num(raw.constructionArea) || 0) > 0 ? 'registered' : 'none');
     const comp = {
       id: cleanId(raw.id, 'ts'),
       area: cleanStr(raw.area, 60), ward: cleanStr(raw.ward, 80), street,
       landArea, frontage: clamp(num(raw.frontage) || 0, 0, 200), roadWidth: clamp(num(raw.roadWidth) || 0, 0, 200),
       shape: SHAPES.includes(raw.shape) ? raw.shape : SHAPES[0],
       legalStatus: LEGALS.includes(raw.legalStatus) ? raw.legalStatus : LEGALS[0],
-      constructionArea: clamp(num(raw.constructionArea) || 0, 0, 1e5),
-      constructionQuality: clamp(num(raw.constructionQuality) == null ? 100 : num(raw.constructionQuality), 0, 100),
-      constructionUnitCost: clamp(num(raw.constructionUnitCost) || 0, 0, 1e9),
+      agriArea: clamp(num(raw.agriArea) || 0, 0, landArea), agriRatio: clamp(num(raw.agriRatio) == null ? DEFAULT_AGRI_RATIO : num(raw.agriRatio), 0, 100),
+      buildStatus: bStatus,
+      constructionArea: bStatus === 'none' ? 0 : clamp(num(raw.constructionArea) || 0, 0, 1e5),
+      constructionQuality: bStatus === 'none' ? 100 : clamp(num(raw.constructionQuality) == null ? 100 : num(raw.constructionQuality), 0, 100),
+      constructionUnitCost: bStatus === 'none' ? 0 : clamp(num(raw.constructionUnitCost) || 0, 0, 1e9),
       askingPrice: asking, negotiatedPrice: neg > 0 ? neg : null,
       sourceType: SOURCES.includes(raw.sourceType) ? raw.sourceType : 'Khác',
       reliabilityScore: clamp(Math.round(num(raw.reliabilityScore) || 3), 1, 5),
@@ -225,14 +233,25 @@
   }
 
   // ======================= TÍNH GIÁ =======================
-  function calcPureUnit(c) {
-    const b = (c.constructionArea || 0) * (c.constructionUnitCost || 0) * ((c.constructionQuality == null ? 100 : c.constructionQuality) / 100);
-    return c.landArea > 0 ? Math.round(Math.max(0, (c.askingPrice || 0) - b) / c.landArea) : 0;
-  }
+  // v6.1: Đơn giá đất THUẦN quy về đất Ở = (Giá chào − giá trị công trình) / diện tích quy đổi.
+  // Diện tích quy đổi = đất ở + đất không phải đất ở × tỷ lệ quy đổi (cùng cách tính với tài sản định giá).
   function effectiveArea(land, agri, ratioPct) {
     land = Math.max(0, land || 0); agri = clamp(agri || 0, 0, land); ratioPct = clamp(ratioPct == null ? 0 : ratioPct, 0, 100);
     return (land - agri) + agri * (ratioPct / 100);
   }
+  function compBuildStatus(c) { return BUILD_STATUS.includes(c && c.buildStatus) ? c.buildStatus : (((c && c.constructionArea) || 0) > 0 ? 'registered' : 'none'); }
+  function compEffectiveArea(c) { return effectiveArea(c.landArea, c.agriArea || 0, c.agriRatio == null ? DEFAULT_AGRI_RATIO : c.agriRatio); }
+  // Giá trị công trình bị trừ khỏi giá chào của TSSS: giá thị trường đã gồm nhà dù nhà đã hay chưa lên sổ → trừ cả hai; đất trống không trừ.
+  function compBuildDeduct(c) {
+    if (compBuildStatus(c) === 'none') return 0;
+    return (c.constructionArea || 0) * (c.constructionUnitCost || 0) * ((c.constructionQuality == null ? 100 : c.constructionQuality) / 100);
+  }
+  function calcPureUnit(c) {
+    const eff = compEffectiveArea(c);
+    return eff > 0 ? Math.round(Math.max(0, (c.askingPrice || 0) - compBuildDeduct(c)) / eff) : 0;
+  }
+  // Tỷ trọng đất ở trong tổng diện tích (0..1)
+  function resShare(land, agri) { land = Math.max(0, land || 0); return land > 0 ? (land - clamp(agri || 0, 0, land)) / land : 1; }
   function buildValue(area, cost, qualPct) { return Math.round(Math.max(0, area || 0) * Math.max(0, cost || 0) * (clamp(qualPct == null ? 100 : qualPct, 0, 100) / 100)); }
   function maxLoan(grand, ltvPct) { return Math.floor((grand * (clamp(ltvPct == null ? 70 : ltvPct, 0, 100) / 100)) / 1e6) * 1e6; }
 
@@ -320,7 +339,8 @@
     if (c.sourceType === OLD_SOURCE) { neg = 0; negBasis = 'hồ sơ cũ — không phải giá chào'; }
     const loc = (sub.roadWidth > 0 && c.roadWidth > 0) ? (sub.roadWidth - c.roadWidth) * 2 : 0;
     let area = 0;
-    if (sub.landArea > 0 && c.landArea > 0) { const r = sub.landArea / c.landArea; area = r < 0.67 ? 4 : r < 0.83 ? 2 : r <= 1.2 ? 0 : r <= 1.5 ? -2 : -4; }
+    const subEff = sub.effectiveArea > 0 ? sub.effectiveArea : sub.landArea, cEff = compEffectiveArea(c);
+    if (subEff > 0 && cEff > 0) { const r = subEff / cEff; area = r < 0.67 ? 4 : r < 0.83 ? 2 : r <= 1.2 ? 0 : r <= 1.5 ? -2 : -4; }
     const front = (sub.frontage > 0 && c.frontage > 0) ? clamp((sub.frontage - c.frontage) * 1.5, -10, 10) : 0;
     const shapeMap = { 'Vuông vắn': 0, 'Nở hậu': 2, 'Lô góc (2 mặt tiền)': 5, 'Thóp hậu': -5, 'Méo / không vuông': -3 };
     const legalMap = { 'Sổ đỏ/Sổ hồng riêng': 0, 'Đồng sở hữu': -5, 'Đang chờ sổ': -10, 'Giấy tờ khác': -15 };
@@ -349,6 +369,11 @@
       if (abs > 30) { hasRed = true; warnings.push(`TSSS ${i + 1}: tổng điều chỉnh tuyệt đối ${abs.toFixed(1)}% vượt 30%.`); }
       else if (abs > 25) warnings.push(`TSSS ${i + 1}: tổng điều chỉnh tuyệt đối ${abs.toFixed(1)}% vượt 25%.`);
       if (!(adjU > 0)) warnings.push(`TSSS ${i + 1}: đơn giá sau điều chỉnh không hợp lệ (giá chào thấp hơn giá trị công trình?).`);
+      if (o.subResShare != null) {
+        const cs = resShare(c.landArea, c.agriArea), d = Math.abs(cs - o.subResShare) * 100;
+        if (d > 30) warnings.push(`TSSS ${i + 1}: cơ cấu loại đất khác nhiều so với tài sản (đất ở ${Math.round(cs * 100)}% so với ${Math.round(o.subResShare * 100)}%) — nên chọn TSSS cùng loại đất, kết quả phụ thuộc nhiều vào tỷ lệ quy đổi.`);
+      }
+      if (compBuildStatus(c) !== 'none' && !(compBuildDeduct(c) > 0)) warnings.push(`TSSS ${i + 1}: có công trình nhưng chưa có đơn giá/diện tích xây dựng — đơn giá đất thuần có thể bị tính cao.`);
     }
     const valid = items.filter(x => x.adjU > 0);
     const res = { items, validPicks: valid.length, maxAbsAdj: maxAbs, spreadPct: 0, unitApplied: 0, landTotal: 0, grandTotal: 0, maxLoan: 0, warnings, hasRed, ready: false, missing: Math.max(0, MIN_PICKS - valid.length) };
@@ -437,7 +462,7 @@
   }
 
   return {
-    RADIUS_M, MIN_PICKS, ADJ_KEYS, setTimeFactor, emailKey, ADJ_LABELS, ADJ_SHORT, ADJ_LIMIT, SHAPES, LEGALS, SOURCES, OLD_SOURCE, HAZARD_MIN, HAZARD_WARN,
+    RADIUS_M, MIN_PICKS, BUILD_STATUS, BUILD_LABELS, DEFAULT_AGRI_RATIO, compBuildStatus, compEffectiveArea, compBuildDeduct, resShare, ADJ_KEYS, setTimeFactor, emailKey, ADJ_LABELS, ADJ_SHORT, ADJ_LIMIT, SHAPES, LEGALS, SOURCES, OLD_SOURCE, HAZARD_MIN, HAZARD_WARN,
     esc, normTxt, num, clamp, fmtVND, fmtShortTr, fmtShortTy, fmtPct, median, roundTo, moneyToWords,
     haversineMeters, distToGeometry, parseCoordInput, todayStr, validDateStr, daysSince, fmtDateVN,
     cleanId, cleanStr, sanitizeComp, sanitizeFrameworkRow, sanitizeHazard, sanitizeValuation, toList,
