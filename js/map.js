@@ -16,10 +16,10 @@ function initMap() {
 function updateMapTileTheme() {
   if (!S.map) return;
   if (mapTile) S.map.removeLayer(mapTile);
-  if (isSatellite) mapTile = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: '© Esri World Imagery', maxZoom: 19 });
+  if (isSatellite) mapTile = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: '© Esri World Imagery', maxZoom: 19, referrerPolicy: 'strict-origin-when-cross-origin' });
   else {
     const dark = document.documentElement.classList.contains('dark');
-    mapTile = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap contributors', maxZoom: 19, className: dark ? 'osm-dark' : '' });
+    mapTile = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap contributors', maxZoom: 19, className: dark ? 'osm-dark' : '', referrerPolicy: 'strict-origin-when-cross-origin' });
   }
   mapTile.addTo(S.map);
   const satTxt = $('sat-btn-text'); if (satTxt) satTxt.textContent = isSatellite ? 'Bản đồ' : 'Vệ tinh';

@@ -175,7 +175,7 @@ async function callGemini(parts) {
   const ctrl = new AbortController(), tid = setTimeout(() => ctrl.abort(), 60000);
   try {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(S.geminiModel || DEFAULT_GEMINI_MODEL)}:generateContent`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': S.gemini }, body: JSON.stringify({ contents: [{ parts }] }), signal: ctrl.signal
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': S.gemini }, body: JSON.stringify({ contents: [{ parts }] }), signal: ctrl.signal, referrerPolicy: 'strict-origin-when-cross-origin'
     });
     if (!res.ok) { let m = ''; try { m = (await res.json()).error.message || ''; } catch (_) { /* ignore */ } throw new Error(`Gemini lỗi ${res.status}${m ? ': ' + m.slice(0, 140) : ''}`); }
     return (await res.json())?.candidates?.[0]?.content?.parts?.[0]?.text || '';
