@@ -115,7 +115,15 @@
     return { text: best.text, fields: best.fields };
   }
 
-  const API = { fold, num, parseSoDoText, binarize, ocrSoDoFile };
+  // v5.4: đọc chữ từ ảnh chụp màn hình tin rao (nền sạch → không cần lọc nhị phân)
+  async function ocrTextFile(file, onProgress) {
+    const w = await getWorker(onProgress);
+    const c = await imageToCanvas(file, 2000);
+    const out = await w.recognize(c);
+    return { text: out && out.data ? out.data.text : '' };
+  }
+
+  const API = { fold, num, parseSoDoText, binarize, ocrSoDoFile, ocrTextFile };
   root.SVOCR = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

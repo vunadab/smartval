@@ -11,7 +11,7 @@ const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
 const ZONES = [
   { group: 'TP. Đà Nẵng — Khu vực Tam Kỳ (KGĐC NAB 2026)', items: [['Phường Tam Kỳ', 'Phường Tam Kỳ (NAB 2026)'], ['Phường Bàn Thạch', 'Phường Bàn Thạch (NAB 2026)'], ['Phường Hương Trà', 'Phường Hương Trà (NAB 2026)'], ['Phường Quảng Phú', 'Phường Quảng Phú (NAB 2026)']] },
   { group: 'TP. Đà Nẵng — Khu vực Hội An (KGĐC NAB 2026)', items: [['Phường Hội An', 'Phường Hội An (NAB 2026)'], ['Phường Hội An Đông', 'Phường Hội An Đông (NAB 2026)'], ['Phường Hội An Tây', 'Phường Hội An Tây (NAB 2026)']] },
-  { group: 'Ngoài Khung giá NAB (So sánh 2 km)', items: [['Điện Bàn', 'TX. Điện Bàn (So sánh)'], ['Thăng Bình', 'H. Thăng Bình (So sánh)'], ['Hải Châu', 'Q. Hải Châu (So sánh)'], ['Khác', 'Khu vực khác (So sánh)']] }
+  { group: 'Ngoài Khung giá NAB (So sánh 2 km)', items: [['Núi Thành', 'Núi Thành (So sánh)'], ['Phú Ninh', 'Phú Ninh (So sánh)'], ['Quế Sơn', 'Quế Sơn (So sánh)'], ['Duy Xuyên', 'Duy Xuyên (So sánh)'], ['Điện Bàn', 'TX. Điện Bàn (So sánh)'], ['Thăng Bình', 'H. Thăng Bình (So sánh)'], ['Đại Lộc', 'Đại Lộc (So sánh)'], ['Hải Châu', 'Q. Hải Châu (So sánh)'], ['Khác', 'Khu vực khác (So sánh)']] }
 ];
 const LS = { fw: 'sv52_fw', comps: 'sv52_comps', hist: 'sv52_hist', hz: 'sv52_hz', cfg: 'sv52_cfg', dark: 'sv4_dark' };
 const FORM_IDS = ['sub-title', 'sub-area-zone', 'sub-street', 'sub-area', 'sub-front', 'sub-road', 'sub-ward', 'sub-to', 'sub-thua', 'sub-agri', 'sub-agri-ratio', 'sub-shape', 'sub-legal', 'sub-structure', 'sub-ltv', 'sub-build-area', 'sub-build-cost', 'sub-build-qual', 'fw-position', 'fw-surface', 'fw-suballey', 'fw-distance'];
@@ -27,8 +27,29 @@ const S = {
   user: null, role: 'local', cloud: false,
   gemini: '', geminiModel: DEFAULT_GEMINI_MODEL, aiConsent: false, osmConsent: false, useTime: true,
   last: { mode: 'framework', unit: 0, landTotal: 0, grandTotal: 0, maxLoan: 0, conf: { level: '—', color: 'amber', reason: '' }, cmp: null, fw: null, fwRow: null, sub: null, within2km: [], marketN: 0, marketMedian: null, marketDiffPct: null, warnings: [] },
-  reportDirty: false, dataVersion: 0, renderedVersion: -1, pickMode: null, map: null
+  editingId: null, reportDirty: false, dataVersion: 0, renderedVersion: -1, pickMode: null, map: null
 };
+
+// v5.4: kiểm tra TỌA ĐỘ có khớp ĐỊA BÀN đã chọn không (cấp khu vực, bán kính ~18 km quanh trung tâm)
+const REGION_CENTERS = { 'Tam Kỳ': { lat: 15.5737, lng: 108.4745 }, 'Hội An': { lat: 15.8801, lng: 108.3380 } };
+const REGION_CHECK_M = 18000;
+function zoneRegion(zone) { const g = ZONES.find(x => x.items.some(i => i[0] === zone)); if (!g) return null; return /Tam Kỳ/.test(g.group) ? 'Tam Kỳ' : (/Hội An/.test(g.group) ? 'Hội An' : null); }
+function coordZoneWarning(zone, lat, lng) {
+  if (!(isFinite(lat) && isFinite(lng))) return null;
+  if (lat < 14.7 || lat > 16.4 || lng < 107.1 || lng > 109.1) return 'Tọa độ nằm ngoài khu vực Đà Nẵng – Quảng Nam: kiểm tra lại tọa độ.';
+  const reg = zoneRegion(zone); if (!reg) return null;
+  const d = SV.haversineMeters(lat, lng, REGION_CENTERS[reg].lat, REGION_CENTERS[reg].lng);
+  if (d <= REGION_CHECK_M) return null;
+  const other = reg === 'Tam Kỳ' ? 'Hội An' : 'Tam Kỳ', dOther = SV.haversineMeters(lat, lng, REGION_CENTERS[other].lat, REGION_CENTERS[other].lng);
+  return `Tọa độ cách trung tâm ${reg} khoảng ${(d / 1000).toFixed(0)} km${dOther <= REGION_CHECK_M ? ` (lại nằm trong khu vực ${other})` : ''} — địa bàn "${zone}" và tọa độ KHÔNG khớp nhau, kiểm tra lại trước khi dùng kết quả.`;
+}
+// Đoán địa bàn trong danh sách từ tên xã/phường đọc được (vd. "Xã Núi Thành" -> "Núi Thành")
+function matchZoneFromText(txt) {
+  const n = SV.normTxt(txt || ''); if (!n) return null;
+  const all = ZONES.flatMap(g => g.items.map(i => i[0])).filter(v => v !== 'Khác');
+  const hit = all.filter(v => n.includes(SV.normTxt(v).replace(/^phuong\s+/, ''))).sort((x, y) => y.length - x.length);
+  return hit[0] || null;
+}
 
 // ============================ TIỆN ÍCH GIAO DIỆN ============================
 function showToast(msg, ms) {
@@ -91,7 +112,7 @@ function newCase() {
   resetFormFields();
   S.subLat = S.subLng = null; S.picks = [null, null, null]; S.adjs = [SV.defaultAdj(), SV.defaultAdj(), SV.defaultAdj()];
   S.adjConfirmed = [false, false, false]; S.negBasis = ['', '', '']; S.photos = []; S.comment = ''; S.ocrFields = [];
-  S.osm = { key: '', ok: null, items: [], at: 0 }; S.manualMode = 'auto'; S.reportDirty = false;
+  S.osm = { key: '', ok: null, items: [], at: 0 }; S.manualMode = 'auto'; S.reportDirty = false; S.editingId = null; renderEditingBanner();
   $('risk-field-confirm').checked = false; $('report-comment').value = ''; $('ocr-check-banner').classList.add('hidden');
   renderPhotoGallery(); setManualMode('auto', true); populateFrameworkDropdown(); updateMapAndNearby(true); recalc();
   switchTab('valuation'); showToast('Đã tạo hồ sơ mới');
@@ -103,9 +124,17 @@ function applyCoordInput() {
   if (r.warn) showToast(r.warn, 4200);
   setSubjectCoord(r.lat, r.lng, true);
 }
+// v5.4: máy tính/laptop không có chip GPS — trình duyệt chỉ ĐOÁN vị trí theo Wi-Fi/IP nên có thể sai hàng chục km
+function gpsAccuracyOk(acc) {
+  if (acc <= 100) return true;
+  return confirm(`CẢNH BÁO: thiết bị chỉ ước đoán vị trí (sai số ±${Math.round(acc)} m), không phải GPS thật — thường gặp trên máy tính để bàn/laptop.\n\nTọa độ sai sẽ làm sai bán kính 2 km, TSSS lân cận và rà soát mồ mả.\nKhuyến nghị: dùng điện thoại tại thực địa, hoặc dán tọa độ / chọn trên bản đồ Vệ tinh.\n\nVẫn dùng vị trí này?`);
+}
 function useDeviceGPS() {
   if (!navigator.geolocation) { showToast('Thiết bị không hỗ trợ GPS'); return; }
-  navigator.geolocation.getCurrentPosition(p => { setSubjectCoord(+p.coords.latitude.toFixed(6), +p.coords.longitude.toFixed(6), true); showToast('Đã khóa tọa độ GPS (độ chính xác ±' + Math.round(p.coords.accuracy) + ' m)'); }, () => showToast('Vui lòng cấp quyền GPS'), { enableHighAccuracy: true, timeout: 12000 });
+  navigator.geolocation.getCurrentPosition(p => {
+    if (!gpsAccuracyOk(p.coords.accuracy)) { showToast('Đã hủy — hãy dán tọa độ hoặc chọn trên bản đồ', 4200); return; }
+    setSubjectCoord(+p.coords.latitude.toFixed(6), +p.coords.longitude.toFixed(6), true); showToast('Đã khóa tọa độ GPS (độ chính xác ±' + Math.round(p.coords.accuracy) + ' m)');
+  }, () => showToast('Vui lòng cấp quyền GPS'), { enableHighAccuracy: true, timeout: 12000 });
 }
 function setSubjectCoord(lat, lng, center) {
   const moved = hasCoords() ? SV.haversineMeters(S.subLat, S.subLng, lat, lng) : null;
@@ -250,6 +279,7 @@ function recalc() {
     else if (!(sub.effectiveArea > 0)) warnings.push('Chưa nhập diện tích đất tính giá.');
   }
   if (sub.areaZone && !(sub.effectiveArea > 0)) warnings.push('Chưa nhập diện tích đất.');
+  if (hasCoords()) { const zw = coordZoneWarning(sub.areaZone, S.subLat, S.subLng); if (zw) warnings.unshift(zw); }
   if (sub.agriArea > sub.landArea) warnings.push('Diện tích đất nông nghiệp lớn hơn tổng diện tích.');
 
   const freshMarketPicks = pickedComps().filter(c => c && c.sourceType !== SV.OLD_SOURCE && (compAgeDays(c) != null && compAgeDays(c) <= 90)).length;

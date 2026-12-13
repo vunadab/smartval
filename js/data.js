@@ -58,7 +58,7 @@ function showAuthMsg(msg) { const el = $('login-error'); el.textContent = msg; e
 
 async function onAuthChanged(user) {
   stopListeners(); S.user = user; S.role = 'none';
-  if (!user) { clearCloudState(); showAuthOverlay(true); setPill('Chờ đăng nhập'); renderCloudInfo(); return; }
+  if (!user) { stopIdleWatch(); clearCloudState(); showAuthOverlay(true); setPill('Chờ đăng nhập'); renderCloudInfo(); return; }
   let role = null;
   try { role = (await FB.db.ref('smartval_acl/roles/' + SV.emailKey(user.email)).once('value')).val(); }
   catch (e) { showAuthMsg('Không đọc được quyền tài khoản: ' + fbErr(e)); }
@@ -66,7 +66,7 @@ async function onAuthChanged(user) {
     showAuthMsg(`Email ${user.email} chưa được cấp quyền. Báo Admin / Trưởng phòng thêm email này vào danh sách quyền.`);
     showAuthOverlay(true); setPill('Chưa cấp quyền'); return;
   }
-  S.role = role; showAuthMsg(''); showAuthOverlay(false);
+  S.role = role; showAuthMsg(''); showAuthOverlay(false); startIdleWatch();
   $('auth-user-label').textContent = (user.email || '').split('@')[0];
   setPill(role === 'admin' ? 'Cloud · Admin' : 'Cloud'); renderCloudInfo();
   startListeners();
@@ -128,6 +128,7 @@ async function deleteRecordCloud(coll, id) {
 // ============================ CẤU HÌNH AI ============================
 function renderCloudInfo() {
   const rl = $('role-line'); if (!rl) return;
+  const bb = $('backup-btn'); if (bb) bb.classList.toggle('hidden', !!(S.cloud && !isAdmin()));
   rl.textContent = S.cloud ? (S.user ? `Đăng nhập: ${S.user.email || ''} · Quyền: ${S.role === 'admin' ? 'Admin' : (S.role === 'staff' ? 'Chuyên viên' : 'Chưa cấp')}` : 'Chưa đăng nhập') : 'Chế độ cục bộ: dữ liệu chỉ lưu trên máy này, không đồng bộ.';
   const keyEl = $('cfg-gemini'), modelEl = $('cfg-gemini-model');
   const admin = isAdmin();
@@ -197,7 +198,10 @@ async function handleScanSoDo(ev) {
     setF('sub-to', d.soTo, 'Tờ'); setF('sub-thua', d.soThua, 'Thửa');
     if (SV.num(d.dienTichDat) > 0) setF('sub-area', SV.num(d.dienTichDat), 'DT đất');
     if (SV.num(d.dienTichNongNghiep) != null) setF('sub-agri', SV.num(d.dienTichNongNghiep), 'DT đất NN');
-    if (d.phuongXa) setF('sub-ward', SV.cleanStr(d.phuongXa, 80), 'Phường/Xã');
+    if (d.phuongXa) {
+      setF('sub-ward', SV.cleanStr(d.phuongXa, 80), 'Phường/Xã');
+      const z = matchZoneFromText(d.phuongXa); if (z && !$('sub-area-zone').value) { $('sub-area-zone').value = z; $('sub-area-zone').classList.add('field-ai'); filled.push('Địa bàn: ' + z); }
+    }
     if (d.duong) setF('sub-street', SV.cleanStr(d.duong, 120), 'Đường');
     if (SV.num(d.dienTichSan) > 0) setF('sub-build-area', SV.num(d.dienTichSan), 'DT sàn');
     const b = $('ocr-check-banner'); b.classList.remove('hidden');
@@ -249,7 +253,7 @@ function openCompModal(prefill, opts) {
 function closeCompModal() { $('comp-modal').classList.add('hidden'); }
 function editComp(id) { const c = S.comps.find(x => x.id === id); if (c) openCompModal(c, { id }); }
 function cmUseSubjectCoord() { if (!hasCoords()) { showToast('Chưa có tọa độ tài sản — hãy nhập tọa độ thật của TSSS'); return; } $('cm-coord').value = `${S.subLat}, ${S.subLng}`; showToast('Đã dùng tọa độ tài sản — chỉ đúng nếu TSSS nằm ngay tại đó', 4200); }
-function cmUseGps() { if (!navigator.geolocation) { showToast('Thiết bị không hỗ trợ GPS'); return; } navigator.geolocation.getCurrentPosition(p => { $('cm-coord').value = `${p.coords.latitude.toFixed(6)}, ${p.coords.longitude.toFixed(6)}`; }, () => showToast('Vui lòng cấp quyền GPS'), { enableHighAccuracy: true, timeout: 12000 }); }
+function cmUseGps() { if (!navigator.geolocation) { showToast('Thiết bị không hỗ trợ GPS'); return; } navigator.geolocation.getCurrentPosition(p => { if (!gpsAccuracyOk(p.coords.accuracy)) return; $('cm-coord').value = `${p.coords.latitude.toFixed(6)}, ${p.coords.longitude.toFixed(6)}`; }, () => showToast('Vui lòng cấp quyền GPS'), { enableHighAccuracy: true, timeout: 12000 }); }
 function cmError(msg) { const e = $('cm-error'); e.textContent = msg; e.classList.remove('hidden'); }
 
 async function saveCompFromModal() {
@@ -311,13 +315,32 @@ async function handleFacebookScreenshot(ev) {
     openCompModal(f, { banner: `<b>AI đọc từ ảnh — hãy đối chiếu với ảnh gốc.</b> ${missing.length ? 'Chưa đọc được: ' + esc(missing.join(', ')) + '. ' : ''}${esc(notes.join('; '))} Tọa độ và ngày thông tin phải do chuyên viên nhập.` });
   } catch (e) { showToast(e.message, 5000); } finally { btn.textContent = old; ev.target.value = ''; }
 }
+function listingPrefill(r, sourceType) {
+  const f = Object.assign({ sourceType }, r.fields);
+  const z = matchZoneFromText(f.ward || ''); if (z) f.area = z;
+  return f;
+}
+function listingBanner(r, head) {
+  const miss = ['landArea', 'askingPrice', 'frontage', 'roadWidth', 'street'].filter(k => r.fields[k] == null).map(k => ({ landArea: 'diện tích', askingPrice: 'giá', frontage: 'mặt tiền', roadWidth: 'đường rộng', street: 'tên đường' }[k]));
+  return `<b>${head} — hãy kiểm tra từng ô với tin gốc.</b> ${miss.length ? 'Chưa đọc được: ' + esc(miss.join(', ')) + ' (để trống). ' : ''}${esc(r.notes.join('; '))} Tọa độ và ngày thông tin do chuyên viên nhập.`;
+}
 function parseListingText() {
   const txt = $('ai-listing-input').value.trim(); if (!txt) { showToast('Chưa dán nội dung tin rao'); return; }
-  const r = SV.parseListingText(txt), keys = Object.keys(r.fields).filter(k => ['landArea', 'frontage', 'roadWidth', 'askingPrice'].includes(k));
-  if (!keys.length) { showToast('Không bóc tách được thông số nào — hãy nhập tay', 4200); }
-  const miss = ['landArea', 'askingPrice', 'frontage', 'roadWidth'].filter(k => r.fields[k] == null).map(k => ({ landArea: 'diện tích', askingPrice: 'giá', frontage: 'mặt tiền', roadWidth: 'đường rộng' }[k]));
-  openCompModal(Object.assign({ sourceType: 'Web BĐS' }, r.fields), { banner: `<b>Bóc tách tự động từ tin rao — hãy kiểm tra từng ô.</b> ${miss.length ? 'Tin không nêu: ' + esc(miss.join(', ')) + ' (để trống). ' : ''}${esc(r.notes.join('; '))} Tên đường, tọa độ và ngày thông tin do chuyên viên nhập.` });
+  const r = SV.parseListingText(txt);
+  if (!Object.keys(r.fields).some(k => ['landArea', 'frontage', 'roadWidth', 'askingPrice'].includes(k))) { showToast('Không bóc tách được thông số nào — hãy nhập tay', 4200); }
+  openCompModal(listingPrefill(r, 'Web BĐS'), { banner: listingBanner(r, 'Bóc tách tự động từ tin rao') });
   $('ai-listing-input').value = '';
+}
+// Đọc ảnh chụp màn hình tin rao NGAY TRÊN MÁY (không gửi ảnh ra ngoài, không cần khóa AI)
+async function handleListingShot(ev) {
+  const file = ev.target.files && ev.target.files[0]; if (!file) return;
+  const btn = $('fb-img-btn'), old = btn.textContent; btn.textContent = 'Đang đọc ảnh...';
+  try {
+    const { text } = await SVOCR.ocrTextFile(file, pr => { if (pr && pr.status === 'recognizing text') btn.textContent = `Đang đọc ${Math.round((pr.progress || 0) * 100)}%`; });
+    const r = SV.parseListingText(text);
+    if (!text.trim()) { showToast('Không đọc được chữ trong ảnh — thử ảnh rõ hơn hoặc dán chữ tin rao', 5000); return; }
+    openCompModal(listingPrefill(r, 'Facebook/Zalo'), { banner: listingBanner(r, 'Đọc chữ từ ảnh chụp (OCR trên máy)') });
+  } catch (e) { showToast('Không đọc được ảnh: ' + e.message, 5000); } finally { btn.textContent = old; ev.target.value = ''; }
 }
 
 function renderLearnedNeg() {
@@ -343,37 +366,56 @@ function restoreSnapshot(sn) {
   populateFrameworkDropdown(); if (sn.fwSeg && [...$('fw-segment').options].some(o => o.value === sn.fwSeg)) $('fw-segment').value = sn.fwSeg;
   updateMapAndNearby(true); recalc();
 }
-async function saveCurrentValuation() {
+async function saveCurrentValuation(asNew) {
   const L = S.last;
   if (!(L.grandTotal > 0)) { showToast('Chưa có kết quả định giá để lưu'); return; }
   if (!canWrite()) { showToast('Tài khoản không có quyền lưu hồ sơ'); return; }
   const s = L.sub, title = s.title || `${s.street}, ${s.areaZone}`;
-  if (S.history.some(h => h.title === title && h.street === s.street && Math.round(h.total) === Math.round(L.grandTotal)) && !confirm('Đã có hồ sơ cùng tên, đường và giá trị. Lưu thêm bản mới?')) return;
-  const stamp = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-  const v = SV.sanitizeValuation({ id: 'hs-' + stamp, title, area: s.areaZone, street: s.street, mode: L.mode, conf: L.conf.level, total: L.grandTotal, unit: L.unit, date: new Date().toLocaleString('vi-VN'), by: myName(), createdByUid: myUid(), createdAt: Date.now(), snapshot: snapshotForm() });
+  // v5.4: đang mở lại một hồ sơ đã lưu -> CẬP NHẬT chính hồ sơ đó (trừ khi người dùng chọn "Lưu mới" hoặc không đủ quyền sửa)
+  const prev = !asNew && S.editingId ? S.history.find(h => h.id === S.editingId) : null;
+  const updating = !!(prev && canModify(prev));
+  if (!updating && !asNew && S.editingId) showToast('Bạn không có quyền sửa hồ sơ gốc — lưu thành hồ sơ mới');
+  if (!updating && S.history.some(h => h.title === title && h.street === s.street && Math.round(h.total) === Math.round(L.grandTotal)) && !confirm('Đã có hồ sơ cùng tên, đường và giá trị. Lưu thêm bản mới?')) return;
+  const stamp = updating ? String(prev.id).replace(/^hs-/, '') : Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  const now = Date.now();
+  const v = SV.sanitizeValuation(Object.assign({ id: 'hs-' + stamp, title, area: s.areaZone, street: s.street, mode: L.mode, conf: L.conf.level, total: L.grandTotal, unit: L.unit, date: new Date().toLocaleString('vi-VN'), by: myName(), createdByUid: myUid(), createdAt: now, snapshot: snapshotForm() },
+    updating ? { by: prev.by, createdByUid: prev.createdByUid, createdAt: prev.createdAt, rev: (prev.rev || 1) + 1, updatedAt: now, updatedBy: myName() } : { rev: 1 }));
+  const prevOld = updating ? S.comps.find(c => c.id === 'old-' + stamp) : null;
   try {
-    if (!S.cloud) S.history.unshift(v);
+    if (!S.cloud) { if (updating) { const i = S.history.findIndex(h => h.id === v.id); if (i >= 0) S.history[i] = v; else S.history.unshift(v); } else S.history.unshift(v); }
     await writeRecord('valuations', v);
     if (hasCoords() && s.areaZone) {
-      const old = SV.sanitizeComp({ id: 'old-' + stamp, area: s.areaZone, ward: s.ward, street: s.street || '(chưa nhập đường)', landArea: s.effectiveArea, frontage: s.frontage, roadWidth: s.roadWidth, shape: s.shape, legalStatus: s.legalStatus, constructionArea: s.buildArea, constructionQuality: s.buildQual, constructionUnitCost: s.buildCost, askingPrice: L.grandTotal, negotiatedPrice: null, sourceType: SV.OLD_SOURCE, reliabilityScore: 3, infoDate: SV.todayStr(), sourceNote: 'Hồ sơ thẩm định: ' + title, lat: s.lat, lng: s.lng, createdBy: myName(), createdByUid: myUid(), createdAt: Date.now(), updatedAt: Date.now() });
+      const old = SV.sanitizeComp({ id: 'old-' + stamp, area: s.areaZone, ward: s.ward, street: s.street || '(chưa nhập đường)', landArea: s.effectiveArea, frontage: s.frontage, roadWidth: s.roadWidth, shape: s.shape, legalStatus: s.legalStatus, constructionArea: s.buildArea, constructionQuality: s.buildQual, constructionUnitCost: s.buildCost, askingPrice: L.grandTotal, negotiatedPrice: null, sourceType: SV.OLD_SOURCE, reliabilityScore: 3, infoDate: SV.todayStr(), sourceNote: 'Hồ sơ thẩm định: ' + title, lat: s.lat, lng: s.lng, createdBy: (prev && prev.by) || myName(), createdByUid: (prev && prev.createdByUid) || myUid(), createdAt: (prevOld && prevOld.createdAt) || Date.now(), updatedAt: Date.now() });
       if (old.ok) await upsertComp(old.comp);
     }
   } catch (_) { return; }
-  renderHistoryList(); renderDatabaseList(); updateMapAndNearby(false); showToast('Đã lưu hồ sơ' + (hasCoords() ? ' và gắn thẻ HS cũ lên bản đồ' : ' (chưa có tọa độ nên không gắn thẻ bản đồ)'));
+  S.editingId = v.id; renderEditingBanner();
+  renderHistoryList(); renderDatabaseList(); updateMapAndNearby(false);
+  showToast((updating ? `Đã CẬP NHẬT hồ sơ (lần ${v.rev})` : 'Đã lưu hồ sơ mới') + (hasCoords() ? ' và thẻ HS cũ trên bản đồ' : ' (chưa có tọa độ nên không gắn thẻ bản đồ)'));
+}
+function renderEditingBanner() {
+  const el = $('editing-banner'), nb = $('save-new-btn'); if (!el) return;
+  const h = S.editingId ? S.history.find(x => x.id === S.editingId) : null;
+  if (!h) { el.classList.add('hidden'); if (nb) nb.classList.add('hidden'); return; }
+  const can = canModify(h);
+  el.classList.remove('hidden');
+  el.innerHTML = `<b>Đang ${can ? 'cập nhật' : 'xem'} hồ sơ:</b> ${esc(h.title)} <span class="opacity-80">· lần ${h.rev || 1}${h.updatedBy ? ' · sửa bởi ' + esc(h.updatedBy) : ''}</span>${can ? '' : ' <b>(bạn không có quyền sửa — Lưu sẽ tạo hồ sơ mới)</b>'}`;
+  if (nb) nb.classList.remove('hidden');
 }
 function renderHistoryList() {
   $('history-list').innerHTML = S.history.length ? S.history.map(h => `<div class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-1.5">
     <div class="flex flex-wrap items-start justify-between gap-2"><div class="min-w-0"><div class="font-bold text-xs break-words">${esc(h.title)}</div>
-    <div class="text-[11px] text-slate-500 mt-0.5">${esc(h.street)}, ${esc(h.area)} · ${h.mode === 'framework' ? 'Khung NAB' : 'So sánh'} · Tin cậy ${esc(h.conf)} · ${esc(h.date)}${h.by ? ' · ' + esc(h.by) : ''}</div></div>
+    <div class="text-[11px] text-slate-500 mt-0.5">${esc(h.street)}, ${esc(h.area)} · ${h.mode === 'framework' ? 'Khung NAB' : 'So sánh'} · Tin cậy ${esc(h.conf)} · ${esc(h.date)}${h.by ? ' · ' + esc(h.by) : ''}${h.rev > 1 ? ' · đã cập nhật ' + (h.rev - 1) + ' lần' : ''}</div></div>
     <span class="tnum font-extrabold text-sm text-brand-600 dark:text-blue-400">${esc(fmtVND(h.total))} đ</span></div>
     <div class="flex gap-1.5">${h.snapshot ? `<button data-id="${esc(h.id)}" onclick="openHistory(this.dataset.id)" class="h-8 px-3 rounded-xl bg-brand-600 text-white text-xs font-semibold">Mở lại</button>` : ''}
     ${canModify(h) ? `<button data-id="${esc(h.id)}" onclick="deleteValuation(this.dataset.id)" class="h-8 px-3 rounded-xl border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-semibold">Xóa</button>` : ''}</div></div>`).join('')
     : '<div class="text-xs text-slate-400 p-6 text-center border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">Chưa có hồ sơ nào được lưu.</div>';
+  renderEditingBanner();
 }
 function openHistory(id) {
   const h = S.history.find(x => x.id === id); if (!h || !h.snapshot) return;
   if (S.last.grandTotal > 0 && !confirm('Mở lại hồ sơ sẽ thay thế dữ liệu đang nhập trên màn hình. Tiếp tục?')) return;
-  restoreSnapshot(h.snapshot); switchTab('valuation'); showToast('Đã mở lại hồ sơ — ảnh hiện trạng và xác nhận thực địa cần làm lại');
+  restoreSnapshot(h.snapshot); S.editingId = h.id; renderEditingBanner(); switchTab('valuation'); showToast(canModify(h) ? 'Đã mở lại hồ sơ — bấm Lưu sẽ CẬP NHẬT hồ sơ này. Ảnh hiện trạng và xác nhận thực địa cần làm lại' : 'Đã mở lại hồ sơ (chỉ xem) — Lưu sẽ tạo hồ sơ mới');
 }
 async function deleteValuation(id) {
   const h = S.history.find(x => x.id === id); if (!h || !canModify(h)) { showToast('Không có quyền xóa hồ sơ này'); return; }
@@ -381,6 +423,7 @@ async function deleteValuation(id) {
   const oldId = 'old-' + id.replace(/^hs-/, '');
   try { await deleteRecordCloud('valuations', id); if (S.comps.some(c => c.id === oldId)) { const oc = S.comps.find(c => c.id === oldId); if (canModify(oc)) await deleteRecordCloud('comparables', oldId); } } catch (_) { return; }
   if (!S.cloud) { S.history = S.history.filter(x => x.id !== id); S.comps = S.comps.filter(c => c.id !== oldId); persistLocal(); }
+  if (S.editingId === id) S.editingId = null;
   renderHistoryList(); renderDatabaseList(); updateMapAndNearby(false);
 }
 
@@ -486,4 +529,37 @@ function handleImportFrameworkExcel(ev) {
     } catch (err) { showToast('Lỗi đọc Excel: ' + err.message, 5000); }
   };
   reader.readAsArrayBuffer(file);
+}
+
+
+// ============================ v5.4: TỰ ĐĂNG XUẤT KHI KHÔNG THAO TÁC (máy ngân hàng dùng chung) ============================
+const IDLE_LIMIT_MS = 30 * 60 * 1000, IDLE_WARN_MS = 25 * 60 * 1000;
+let idleLast = Date.now(), idleTimer = null, idleWarned = false, idleBound = false;
+function idleTouch() { idleLast = Date.now(); idleWarned = false; }
+function startIdleWatch() {
+  if (!S.cloud || !FB.auth) return;
+  idleTouch();
+  if (!idleBound) { ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(ev => window.addEventListener(ev, idleTouch, { passive: true })); idleBound = true; }
+  if (idleTimer) clearInterval(idleTimer);
+  idleTimer = setInterval(idleCheck, 20000);
+}
+async function idleCheck() {
+  const idle = Date.now() - idleLast;
+  if (idle >= IDLE_LIMIT_MS) { stopIdleWatch(); showToast('Đã tự đăng xuất do 30 phút không thao tác', 6000); try { await FB.auth.signOut(); } catch (_) { /* ignore */ } }
+  else if (idle >= IDLE_WARN_MS && !idleWarned) { idleWarned = true; showToast('Sắp tự đăng xuất sau 5 phút nếu không thao tác — hãy LƯU HỒ SƠ', 8000); }
+}
+function stopIdleWatch() { if (idleTimer) { clearInterval(idleTimer); idleTimer = null; } }
+
+// ============================ v5.4: XUẤT SAO LƯU TOÀN BỘ DỮ LIỆU ============================
+function buildBackupObject() {
+  return { app: 'SmartVal Pro', backupVersion: 1, exportedAt: new Date().toISOString(), exportedBy: S.user ? S.user.email : 'local', mode: S.cloud ? 'cloud' : 'local',
+    counts: { framework: S.fw.length, comparables: S.comps.length, valuations: S.history.length, hazards: S.hazards.length },
+    framework: S.fw, comparables: S.comps, valuations: S.history, hazards: S.hazards }; // KHÔNG gồm Gemini key / cấu hình
+}
+function exportBackup() {
+  if (S.cloud && !isAdmin()) { showToast('Chỉ Admin được xuất sao lưu'); return; }
+  const o = buildBackupObject(), name = `SmartVal-sao-luu-${new Date().toISOString().slice(0, 10)}.json`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(o, null, 1)], { type: 'application/json' })); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  showToast(`Đã xuất sao lưu: ${o.counts.framework} khung giá · ${o.counts.comparables} TSSS · ${o.counts.valuations} hồ sơ — file chứa dữ liệu nội bộ NAB, cất giữ cẩn thận`, 7000);
 }

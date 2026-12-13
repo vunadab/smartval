@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
-  <title>SmartVal Pro v5.3.0 — Thẩm định giá BĐS NAB</title>
+  <title>SmartVal Pro v5.4.0 — Thẩm định giá BĐS NAB</title>
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
   <link rel="stylesheet" href="./css/tailwind.css" />
   <link rel="stylesheet" href="./css/app.css" />
@@ -29,7 +29,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <h1 class="font-bold text-[15px] md:text-base tracking-tight whitespace-nowrap">SmartVal Pro</h1>
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-50 text-brand-600 dark:bg-brand-500/20 dark:text-blue-300 border border-brand-100 dark:border-blue-400/20 whitespace-nowrap shrink-0">v5.3.0</span>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-50 text-brand-600 dark:bg-brand-500/20 dark:text-blue-300 border border-brand-100 dark:border-blue-400/20 whitespace-nowrap shrink-0">v5.4.0</span>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Định giá BĐS TP. Đà Nẵng · Khung giá NAB 2026 &amp; Radar 2 km · <span id="hdr-mode-pill">Cục bộ</span></p>
         </div>
@@ -146,6 +146,7 @@
             </div>
           </div>
 
+          <div id="editing-banner" class="hidden text-[11px] leading-snug px-3 py-2 rounded-xl border border-amber-300 dark:border-amber-400/40 bg-amber-50 dark:bg-amber-500/10 text-amber-900 dark:text-amber-200"></div>
           <div class="flex gap-2">
             <button onclick="copyZaloSummary()" class="flex-1 h-9 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
@@ -155,6 +156,7 @@
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
               <span>Lưu hồ sơ</span>
             </button>
+            <button id="save-new-btn" onclick="saveCurrentValuation(true)" class="hidden h-9 px-3 rounded-xl border border-emerald-600 text-emerald-700 dark:text-emerald-300 text-xs font-semibold whitespace-nowrap transition" title="Giữ hồ sơ gốc, lưu bản này thành một hồ sơ riêng">Lưu mới</button>
           </div>
         </div>
       </div>
@@ -496,8 +498,8 @@
           <div class="grid grid-cols-1 gap-2">
             <button onclick="openCompModal()" class="h-10 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold">+ Nhập tay TSSS</button>
             <label class="cursor-pointer h-10 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5">
-              <span id="fb-img-btn">Quét ảnh chụp FB / Zalo (AI)</span>
-              <input type="file" accept="image/*" class="hidden" onchange="handleFacebookScreenshot(event)" />
+              <span id="fb-img-btn">Đọc ảnh chụp tin rao (trên máy)</span>
+              <input type="file" accept="image/*" class="hidden" onchange="handleListingShot(event)" />
             </label>
           </div>
           <textarea id="ai-listing-input" rows="4" maxlength="2000" placeholder="Hoặc dán chữ tin rao bán (Facebook / Batdongsan / Zalo)..." class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-sm"></textarea>
@@ -621,6 +623,7 @@
           <div class="grid grid-cols-2 gap-2">
             <button onclick="saveAiConfig()" id="save-ai-btn" class="h-9 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold">Lưu cấu hình AI</button>
             <button onclick="resyncCloud()" class="h-9 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">Tải lại từ Cloud</button>
+            <button id="backup-btn" onclick="exportBackup()" class="h-9 col-span-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">Xuất sao lưu toàn bộ dữ liệu (.json)</button>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">Ảnh tin rao khi quét sẽ được gửi tới Google Gemini (ảnh Sổ đỏ được đọc ngay trên máy, không gửi đi). Chỉ dùng khi quy định bảo mật thông tin khách hàng của NAB cho phép; app luôn yêu cầu xác nhận trước mỗi phiên.</p>
           <div id="learned-neg-box" class="p-3 rounded-xl bg-violet-50 dark:bg-violet-500/10 border border-violet-200 dark:border-violet-500/20 text-xs text-violet-900 dark:text-violet-200"></div>
@@ -736,7 +739,7 @@
         <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-brand-800 to-brand-600 text-white flex items-center justify-center shadow-md">
           <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
         </div>
-        <h2 class="font-extrabold text-lg">SmartVal Pro v5.3.0</h2>
+        <h2 class="font-extrabold text-lg">SmartVal Pro v5.4.0</h2>
         <p class="text-xs text-slate-500 dark:text-slate-400">Đăng nhập tài khoản nội bộ để tải Khung giá NAB 2026 &amp; kho TSSS</p>
       </div>
       <div class="space-y-2.5">

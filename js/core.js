@@ -216,7 +216,7 @@
     return {
       id: cleanId(raw.id, 'hs'), title: cleanStr(raw.title, 160), area: cleanStr(raw.area, 60), street: cleanStr(raw.street, 120),
       mode: raw.mode === 'compare' ? 'compare' : 'framework', conf: cleanStr(raw.conf, 20), total, unit: num(raw.unit) || 0,
-      date: cleanStr(raw.date, 40), by: cleanStr(raw.by, 120), createdByUid: cleanStr(raw.createdByUid, 128), createdAt: num(raw.createdAt) || 0, snapshot
+      date: cleanStr(raw.date, 40), by: cleanStr(raw.by, 120), createdByUid: cleanStr(raw.createdByUid, 128), createdAt: num(raw.createdAt) || 0, rev: Math.max(1, Math.round(num(raw.rev)) || 1), updatedAt: num(raw.updatedAt) || 0, updatedBy: cleanStr(raw.updatedBy, 120), snapshot
     };
   }
   function toList(v) { // Firebase trả mảng hoặc object
@@ -385,23 +385,54 @@
   }
 
   // ======================= BÓC TÁCH TIN RAO (chỉ trả về trường tìm thấy, KHÔNG tự điền giá trị mặc định) =======================
+  // v5.4: bóc tách tin rao (dán chữ hoặc chữ đọc từ ảnh chụp) — chỉ điền sẵn, chuyên viên PHẢI kiểm tra từng ô
   function parseListingText(txt) {
-    const t = String(txt || ''), out = {}, notes = [];
-    const fl = s => parseFloat(String(s).replace(/\./g, m => '.').replace(',', '.'));
-    let m = t.match(/(\d+(?:[.,]\d+)?)\s*(?:m2|m²|m\s*vuông|mét\s*vuông)/i); if (m) out.landArea = fl(m[1]);
-    m = t.match(/(?:ngang|mặt\s*tiền|mt)\s*[:=]?\s*(\d+(?:[.,]\d+)?)\s*m\b/i); if (m) out.frontage = fl(m[1]);
-    m = t.match(/(?:đường|hẻm|kiệt|lộ\s*giới)(?:\s*(?:rộng|trước\s*nhà))?\s*[:=]?\s*(\d+(?:[.,]\d+)?)\s*m\b/i); if (m) out.roadWidth = fl(m[1]);
-    m = t.match(/(\d+(?:[.,]\d+)?)\s*tỷ(?:\s*(\d{1,3})\b(?!\s*m))?/i);
-    if (m) {
-      let v = fl(m[1]) * 1e9;
-      if (m[2]) { v += parseInt(m[2], 10) * (m[2].length === 3 || parseInt(m[2], 10) > 99 ? 1e6 : 1e7); notes.push('Giá dạng "x tỷ yyy" được hiểu là yyy triệu — kiểm tra lại'); }
-      out.askingPrice = Math.round(v);
-    } else {
-      m = t.match(/(\d+(?:[.,]\d+)?)\s*(?:triệu|tr)\b(?!\s*\/)/i);
-      if (m) { out.askingPrice = Math.round(fl(m[1]) * 1e6); notes.push('Giá lấy theo "triệu" — kiểm tra có phải đơn giá/m² không'); }
+    const t = String(txt || '').replace(/ /g, ' '), out = {}, notes = [];
+    const fl = s => { s = String(s); const c = s.lastIndexOf(','), d = s.lastIndexOf('.'); if (c >= 0 && d >= 0) s = c > d ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, ''); else if (c >= 0) s = s.replace(',', '.'); else if ((s.match(/\./g) || []).length > 1) s = s.replace(/\./g, ''); return parseFloat(s); };
+    const NUM = '(\\d+(?:[.,]\\d+)?)', MU = '(?:m2|m²|m\\s*vuông|mét\\s*vuông|mét)';
+    let m;
+    // --- Diện tích đất: ưu tiên có nhãn; "5x20" cho mặt tiền + chiều sâu; tránh nhầm với diện tích sàn/xây dựng
+    const floorRe = new RegExp('(?:diện\\s*tích\\s*(?:sàn|xây\\s*dựng|sử\\s*dụng)|dt\\s*(?:sàn|xd|xây|sd)|sàn|xây\\s*dựng|xd)\\s*[:=]?\\s*' + NUM + '\\s*' + MU, 'i');
+    if ((m = t.match(floorRe))) out.constructionArea = fl(m[1]);
+    let landLabel = t.match(new RegExp('(?:diện\\s*tích(?:\\s*đất)?|dt(?:\\s*đất)?|dtsd|dtcn)\\s*[:=]?\\s*(?:' + NUM + '\\s*(?:m\\s*)?[x×*]\\s*' + NUM + '\\s*m?\\s*=\\s*)?' + NUM + '\\s*' + MU, 'i'));
+    if (landLabel && out.constructionArea != null && fl(landLabel[3]) === out.constructionArea) landLabel = null;
+    const dim = t.match(new RegExp('\\b' + NUM + '\\s*(?:m\\s*)?[x×*]\\s*' + NUM + '\\s*(?:m\\b)?', 'i'));
+    if (landLabel) out.landArea = fl(landLabel[3]);
+    else if ((m = t.match(new RegExp(NUM + '\\s*(?:m2|m²|m\\s*vuông|mét\\s*vuông)', 'ig'))) ) {
+      const all = [...t.matchAll(new RegExp(NUM + '\\s*(?:m2|m²|m\\s*vuông|mét\\s*vuông)', 'ig'))].map(x => fl(x[1])).filter(v => v !== out.constructionArea);
+      if (all.length) out.landArea = all[0];
     }
+    if (dim) {
+      const w = fl(dim[1]), l = fl(dim[2]);
+      if (w > 0 && w < 60 && l > 0 && l < 300) { out.frontage = w; if (out.landArea == null) { out.landArea = Math.round(w * l * 10) / 10; notes.push(`Diện tích suy ra từ kích thước ${w}x${l} m — kiểm tra lại`); } }
+    }
+    if (out.frontage == null && (m = t.match(new RegExp('(?:ngang|mặt\\s*tiền|mt|chiều\\s*rộng)\\s*[:=]?\\s*' + NUM + '\\s*m?\\b', 'i')))) { const v = fl(m[1]); if (v > 0 && v < 60) out.frontage = v; }
+    // --- Đường rộng / lộ giới
+    if ((m = t.match(new RegExp('(?:đường|hẻm|kiệt|lộ\\s*giới|ngõ)(?:\\s*(?:rộng|trước\\s*nhà|vào))?\\s*[:=]?\\s*' + NUM + '\\s*m\\b', 'i')))) out.roadWidth = fl(m[1]);
+    // --- Giá
+    let unitPrice = null;
+    if ((m = t.match(new RegExp(NUM + '\\s*(?:triệu|tr)\\s*/\\s*m2?', 'i')))) unitPrice = fl(m[1]) * 1e6;
+    const ty = t.match(new RegExp(NUM + '\\s*tỷ(?:\\s*(\\d{1,3})(?:\\s*(triệu|tr))?(?!\\d)(?!\\s*m))?', 'i'));
+    if (ty) {
+      let v = fl(ty[1]) * 1e9;
+      if (ty[2]) {
+        const n = parseInt(ty[2], 10), L = ty[2].length;
+        if (ty[3]) v += n * 1e6;                       // "4 tỷ 250 triệu"
+        else { v += n * (L === 1 ? 1e8 : L === 2 ? 1e7 : 1e6); notes.push(`"${ty[0].trim()}" được hiểu là ${(v / 1e9).toFixed(3).replace(/0+$/, '').replace(/\.$/, '')} tỷ — kiểm tra lại`); }
+      }
+      out.askingPrice = Math.round(v);
+    } else if (unitPrice && out.landArea) { out.askingPrice = Math.round(unitPrice * out.landArea); notes.push(`Giá = đơn giá ${(unitPrice / 1e6)} tr/m² × ${out.landArea} m² — kiểm tra có gồm nhà không`); }
+    else if ((m = t.match(new RegExp('(?:giá|gia)\\s*[:=]?\\s*' + NUM + '\\s*(?:triệu|tr)\\b(?!\\s*/)', 'i'))) || (m = t.match(new RegExp(NUM + '\\s*(?:triệu|tr)\\b(?!\\s*/)', 'i')))) { out.askingPrice = Math.round(fl(m[1]) * 1e6); notes.push('Giá lấy theo "triệu" — kiểm tra có phải đơn giá/m² không'); }
+    if (ty && unitPrice) notes.push(`Tin có cả giá tổng và đơn giá ${unitPrice / 1e6} tr/m² — đã lấy giá tổng`);
+    // --- Đường / phường (chữ HOA đầu từ)
+    const CAP = "\\p{Lu}[\\p{Ll}']*", CAPS = '(' + CAP + '(?:\\s+' + CAP + '){0,3})';
+    const stRe = new RegExp('(?:mặt\\s*tiền|mt|trục\\s*chính|phố|kiệt|hẻm|đường)\\s+(?!rộng|trước|vào|nội|bê|nhựa|bê tông|\\d)' + CAPS, 'u');
+    if ((m = t.match(stRe))) out.street = m[1].replace(/\s+(Đoạn|Gần|Ngay|Phường|Xã|Quận|Huyện|Tp|P|Giá|Diện|Sổ|Nhà|Đất|Bán|Cần)\b.*$/u, '').trim();
+    if ((m = t.match(new RegExp('(?:[Pp]hường|[Xx]ã|[Tt]hị\\s*trấn)\\s+' + CAPS, 'u')))) out.ward = (/xã/i.test(m[0]) ? 'Xã ' : /thị/i.test(m[0]) ? 'Thị trấn ' : 'Phường ') + m[1].replace(/\s+(Đoạn|Gần|Ngay|Quận|Huyện|Tp|Giá|Diện|Sổ)\b.*$/u, '').trim();
+    // --- Pháp lý, hình dáng, nguồn
     if (/sổ\s*(đỏ|hồng)\s*(riêng|chính\s*chủ)?/i.test(t)) out.legalStatus = LEGALS[0];
     if (/nở\s*hậu/i.test(t)) out.shape = 'Nở hậu'; else if (/thóp\s*hậu/i.test(t)) out.shape = 'Thóp hậu'; else if (/(lô\s*góc|2\s*mặt\s*tiền|hai\s*mặt\s*tiền)/i.test(t)) out.shape = SHAPES[2];
+    if ((m = t.match(/https?:\/\/[^\s)>\]"']+/i))) out.sourceNote = 'Nguồn: ' + m[0].slice(0, 200);
     return { fields: out, notes };
   }
 

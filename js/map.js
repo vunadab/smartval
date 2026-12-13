@@ -142,18 +142,33 @@ async function deleteHazard(id) {
   updateMapAndNearby(false);
 }
 
+
+// v5.4: thử lần lượt nhiều máy chủ Overpass; gặp lỗi 429/5xx/mạng/hết giờ thì chuyển máy chủ khác
+const OVERPASS_ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+async function fetchOverpass(q) {
+  let lastErr = null;
+  for (const url of OVERPASS_ENDPOINTS) {
+    const ctrl = new AbortController(), tid = setTimeout(() => ctrl.abort(), 14000);
+    try {
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' }, body: 'data=' + encodeURIComponent(q), signal: ctrl.signal });
+      if (!res.ok) { lastErr = new Error('Overpass HTTP ' + res.status); if (res.status === 429 || res.status >= 500) continue; throw lastErr; }
+      const data = await res.json(); if (!data || !Array.isArray(data.elements)) { lastErr = new Error('Overpass trả dữ liệu không hợp lệ'); continue; }
+      return data;
+    } catch (e) { lastErr = e.name === 'AbortError' ? new Error('hết thời gian chờ') : e; if (lastErr.message && /HTTP 4(?!29)/.test(lastErr.message)) throw lastErr; }
+    finally { clearTimeout(tid); }
+  }
+  throw new Error((lastErr && lastErr.message ? lastErr.message : 'không kết nối được') + ' (đã thử cả máy chủ dự phòng)');
+}
+
 async function runRiskScreening(manual) {
   if (!hasCoords()) { showToast('Cần tọa độ tài sản trước khi quét'); return; }
-  if (manual && !S.osmConsent) { if (!confirm('Quét OpenStreetMap sẽ gửi tọa độ tài sản tới máy chủ overpass-api.de (bên thứ ba).\nChỉ hỏi một lần trong phiên làm việc này. Tiếp tục?')) return; S.osmConsent = true; }
+  if (manual && !S.osmConsent) { if (!confirm('Quét OpenStreetMap sẽ gửi tọa độ tài sản tới máy chủ OpenStreetMap Overpass (overpass-api.de, dự phòng overpass.kumi.systems — bên thứ ba).\nChỉ hỏi một lần trong phiên làm việc này. Tiếp tục?')) return; S.osmConsent = true; }
   const btn = $('risk-scan-btn'); btn.textContent = 'Đang quét...'; btn.disabled = true;
   const key = `${S.subLat.toFixed(5)},${S.subLng.toFixed(5)}`;
   const a = `(around:100,${S.subLat},${S.subLng})`;
   const q = `[out:json][timeout:15];(nwr${a}["landuse"="cemetery"];nwr${a}["amenity"="grave_yard"];nwr${a}["cemetery"="grave"];nwr${a}["historic"="tomb"];nwr${a}["amenity"="place_of_worship"];nwr${a}["historic"="wayside_shrine"];);out geom;`;
-  const ctrl = new AbortController(), tid = setTimeout(() => ctrl.abort(), 16000);
   try {
-    const res = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' }, body: 'data=' + encodeURIComponent(q), signal: ctrl.signal });
-    if (!res.ok) throw new Error('Overpass HTTP ' + res.status);
-    const data = await res.json();
+    const data = await fetchOverpass(q);
     const items = (data.elements || []).map(el => {
       const tags = el.tags || {};
       const isCem = tags.landuse === 'cemetery' || tags.amenity === 'grave_yard';
@@ -173,7 +188,7 @@ async function runRiskScreening(manual) {
     S.osm = { key, ok: false, items: [], at: Date.now(), err: e.name === 'AbortError' ? 'hết thời gian chờ' : e.message };
     showToast('Quét OSM lỗi (' + S.osm.err + ') — hãy dùng ảnh Vệ tinh để kiểm tra trực tiếp', 4500);
   } finally {
-    clearTimeout(tid); btn.textContent = 'Quét OSM'; btn.disabled = false;
+     btn.textContent = 'Quét OSM'; btn.disabled = false;
     updateMapAndNearby(false); recalc();
   }
 }
